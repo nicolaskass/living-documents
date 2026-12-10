@@ -1,0 +1,130 @@
+---
+title: "Lesson 3 · Full Markdown"
+translated-from: ad1b70d
+leccion: 3
+tiempo: 15
+instalar: "Nothing"
+evidencia:
+  tipo: taller
+---
+
+## Why it matters
+
+The marks from lesson 1 are enough for a message. A report needs more. It has sections, a table of data, the source of something you cite and a footnote. All of that is also written with symbols, and it's still plain text.
+
+## By the end you'll be able to
+
+**Write** a page of a report in Markdown, with headings, lists, links, images, tables, quotes and footnotes.
+
+## The idea
+
+These are the marks you haven't seen yet, plus a closer look at some from lesson 1. With them you have almost everything a report uses.
+
+**Headings by level.** One `#` is the main title, two make a section, three a subsection:
+
+```markdown
+# Fieldwork report
+## Methods
+### Sampling sites
+```
+
+**Numbered lists and lists inside lists.** To put one list inside another, indent the inner items. Under a number they go three spaces in, as in the example, and under a dash, two:
+
+```markdown
+1. Punta Lara
+2. Isla Paulino
+   - shoreline
+   - tall grass
+```
+
+**Links and images.** They're written the same way, but an image has a `!` in front. The square brackets hold the link text or the image description, and the round brackets hold the address or the file:
+
+```markdown
+The data are in the [project repository](https://github.com/allisonhorst/palmerpenguins).
+
+![Map of the sampling sites](site-map.png)
+```
+
+**Tables.** Columns are separated with `|`, and a row of dashes separates the headers from the data. The `:` in that row aligns the column. With `---:` it is right-aligned, which makes numbers easier to read.
+
+```markdown
+| Site         | Individuals | Species |
+|--------------|------------:|--------:|
+| Punta Lara   |          42 |       7 |
+| Isla Paulino |          31 |       5 |
+```
+
+The vertical bars don't have to line up. It looks tidier, but it works either way. Some editors line them up for you with a shortcut.
+
+**Quotes and footnotes.** A quote, as in lesson 1, starts with `>`. A footnote has two parts: the mark in the text, `[^1]`, and the note itself, which can go anywhere in the file, for example at the end:
+
+```markdown
+> Autumn sampling underestimates species richness.
+
+We counted 73 individuals[^1].
+
+[^1]: Not counting juveniles, which couldn't be identified.
+```
+
+When the document is displayed, the note shows up numbered at the bottom of the page or the end of the document, even if it sits somewhere else in the file.
+
+**Formulas.** If your report has formulas, they go between `$` signs, in LaTeX notation: `$\bar{x} = \frac{1}{n}\sum x_i$` turns into $\bar{x} = \frac{1}{n}\sum x_i$. You won't need them in this course, but they're there.
+
+### Your .docx, turned into Markdown
+
+The editor below has a button to bring in one of your `.docx` files. A program called **pandoc** converts it to Markdown right there in your browser, and the `.docx` never leaves your computer. You'll see your original document, the Markdown that came out and how it looks.
+
+The conversion is hardly ever perfect. You'll usually need to fix something:
+
+- **Images** come out as `![](media/rId9.png){width="2.5in"}`. The mark is there, but the image file stayed inside the `.docx`, so the preview doesn't show it. The part in curly brackets is the size it had in Word, and you can delete it.
+- **Tables with merged cells** can't be written with `|` bars in Markdown. Pandoc leaves them in HTML, with tags such as `<td rowspan="2">`, and the preview shows them as text. The simplest fix is to rebuild them without merged cells, repeating the value on each row.
+- **Headings** only come out right if you used Word's "Heading 1" and "Heading 2" styles. If you made them bold and large, they become ordinary paragraphs, still bold but no longer large.
+
+The "Show changes" button compares pandoc's conversion with what you've corrected.
+
+## Exercise
+
+You're going to turn one page of a report, an assignment or any document of yours into Markdown.
+
+1. Choose how to start:
+   - **With your `.docx`:** press "Bring my .docx" and pick the file. Keep one page and delete the rest.
+   - **By hand:** delete the example text and type or paste one page of your document.
+2. Check that it has **a heading**, **a table**, **a link** and **a footnote**. If any of them is missing, add it. A three-row table is enough, and the link can point to the source of a data point.
+3. Look at the preview and fix whatever didn't come out right.
+
+::: {.ld-taller docx="si"}
+```
+# Fieldwork report · March
+
+## Sites
+
+1. Punta Lara
+2. Isla Paulino
+   - shoreline
+   - tall grass
+
+> Autumn sampling underestimates species richness.
+
+We counted 73 individuals in total.
+```
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+If the table won't come out right, paste your data into your AI assistant and ask: *"Make a Markdown table from this data, with the numbers aligned to the right."* Then look at where it put the bars and the `:`, and compare its table with the one above.
+:::
+
+## What it costs
+
+Tables. A simple one is quick to write, but one with merged cells or long paragraphs inside is awkward in Markdown, and sometimes there's no tidy way to do it. In lesson 8 you'll see other formats, such as LaTeX or Typst, that handle them better.
+
+## Done?
+
+When you press "Send", the checker makes sure your text has a heading, a table, a link and a footnote.
+
+::: ld-enviar
+:::
+
+## Keep going
+
+You can now write a page of a report in plain text. In the next lesson you start keeping a history of it. You create a GitHub account, and every change you make is recorded, with a date and a message of your own.
