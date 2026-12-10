@@ -32,7 +32,12 @@ function cargarScript(src) {
 const listas = Promise.all([
   cargarScript(new URL('vendor/markdown-it.min.js', BASE)),
   cargarScript(new URL('vendor/diff.min.js', BASE)),
+  cargarScript(new URL('vendor/temml.min.js', BASE)),
+  cargarScript(new URL('vendor/texmath.js', BASE)),
 ]).then(() => cargarScript(new URL('vendor/markdown-it-footnote.min.js', BASE)))
+// ecuaciones: Temml las pasa a MathML, que el navegador dibuja solo
+const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('vendor/Temml-Local.css', BASE)
+document.head.appendChild(css)
 
 // ---------- pandoc en el navegador ----------
 let moduloPandoc
@@ -159,7 +164,7 @@ function armar(caja) {
 
   area.value = localStorage.getItem(clave) ?? inicial
   listas.then(() => {
-    md = window.markdownit({ html: false, linkify: true, typographer: true }).use(window.markdownitFootnote)
+    md = window.markdownit({ html: false, linkify: true, typographer: true }).use(window.markdownitFootnote).use(window.texmath, { engine: window.temml, delimiters: 'dollars' })
     pintar()
   })
   return () => area.value
