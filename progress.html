@@ -19,7 +19,7 @@
     aprobadaLocal: 'Approved. Lesson {n} is marked in this browser. To save it and count it toward the certificate, log in and send it again.',
     falta: 'Almost there. This is what is missing:', yaAprobada: 'You passed this lesson on {f}.',
     bloqueada: 'To send this one, first pass lesson {n} →', revisando: 'Checking…',
-    numero: 'Your number', enlace: 'Paste the link', tallerVacio: 'Write something in the workshop first.',
+    numero: 'Your number', enlace: 'Paste the link', tallerVacio: 'Write something in the workshop first.', esEjemplo: 'That is still the example text. Replace it with something of your own.',
     empezar: 'This lesson is part of a 12-lesson path. To do it with a certificate, start with lesson 0 →',
     seguir: 'You are on lesson {n} →',
     privacidad: 'What I store', avisos: { cancelado: 'Login cancelled.', error: 'Login failed. Try again.', vinculada: 'GitHub linked to your account.', 'ya-vinculada': 'That GitHub account was already linked to another person.' }
@@ -37,7 +37,7 @@
     aprobadaLocal: 'Aprobada. La lección {n} quedó marcada en este navegador. Para que quede guardada y sume para el certificado, iniciá sesión y enviala de nuevo.',
     falta: 'Casi. Esto es lo que falta:', yaAprobada: 'Aprobaste esta lección el {f}.',
     bloqueada: 'Para enviar esta, primero aprobá la lección {n} →', revisando: 'Revisando…',
-    numero: 'Tu número', enlace: 'Pegá el enlace', tallerVacio: 'Primero escribí algo en el taller.',
+    numero: 'Tu número', enlace: 'Pegá el enlace', tallerVacio: 'Primero escribí algo en el taller.', esEjemplo: 'Ese es todavía el texto de ejemplo. Cambialo por uno tuyo.',
     empezar: 'Esta lección es parte de un recorrido de 12. Para hacerlo con certificado, empezá por la lección 0 →',
     seguir: 'Vas por la lección {n} →',
     privacidad: 'Qué guardo', avisos: { cancelado: 'Cancelaste el inicio de sesión.', error: 'No se pudo iniciar sesión. Probá de nuevo.', vinculada: 'GitHub quedó vinculado a tu cuenta.', 'ya-vinculada': 'Esa cuenta de GitHub ya estaba vinculada a otra persona.' }
@@ -137,6 +137,7 @@
       var btn = el('button', { type: 'button', class: 'btn btn-primary', text: previo ? T.reenviar : T.enviar });
       btn.addEventListener('click', function () {
         if (tipo === 'taller' && !valor().trim()) { msj.textContent = T.tallerVacio; return; }
+        if (tipo === 'taller' && window.ldTaller.esEjemplo(n)) { msj.textContent = T.esEjemplo; lista.replaceChildren(); return; }
         var cuerpo = { leccion: Number(n), respuesta: valor().slice(0, 20000), lang: EN ? 'en' : 'es' };
         btn.disabled = true; btn.textContent = T.revisando;
         // con sesión se guarda y cuenta; sin sesión solo se revisa

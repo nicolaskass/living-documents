@@ -8,14 +8,58 @@ evidencia:
   etiqueta: "¿Cuántos archivos con «final» encontraste?"
 ---
 
-Contenido de prueba.
+## Para qué te sirve
+
+`informe_final.docx`, `informe_final_v2.docx`, `informe_final_corregido_JM.docx`, `informe_FINAL_ahora_si.docx`. Si alguna vez tuviste que abrir cuatro archivos para saber cuál era el último, este curso es para vos.
+
+Antes de cambiar nada, conviene medir. En esta lección vas a ponerle un número a ese desorden. Al final del curso vas a volver a mirarlo.
+
+## Al terminar vas a poder
+
+**Identificar** cuánto te cuesta hoy manejar las versiones de tus documentos.
+
+## Cómo funciona el curso
+
+- **Son 12 lecciones cortas**, de la 0 a la 11. Cada una tiene un ejercicio de 15 minutos como máximo. Las primeras seis no piden instalar nada.
+- **No te pido que dejes Word.** Tu director, tu revista o tu jefa van a seguir recibiendo un `.docx`. Lo que cambia es de dónde sale.
+- **Cada lección termina con un envío.** Al apretar «Enviar», una corrección automática te dice qué está bien y qué falta. Nadie lo corrige a mano y no hay nota. Si falta algo, te dice qué agregar.
+- **Si querés certificado, iniciá sesión** (con Google o con GitHub). Tu avance queda guardado y cada lección se habilita cuando aprobás la anterior. Sin sesión podés hacer todo igual, y el avance queda solo en tu navegador.
+- **Si te trabás, consultá a una IA.** Es parte del método. En cada lección hay un recuadro como este:
 
 ::: {.callout-tip icon=false}
 ## 🤖 ¿Necesitás ayuda?
-Pedile a tu asistente de IA que te explique este paso. Después compará lo que te dijo con la lección.
+Pedile a tu asistente de IA (ChatGPT, Claude, el que uses) que te explique el paso en el que te trabaste. Después compará lo que te dijo con la lección. Si algo no te cierra, preguntale por qué.
 :::
+
+Si la IA no alcanza, podés preguntar en las [Discussions del curso](https://github.com/nicolaskass/living-documents/discussions). La respuesta le sirve también al que viene después.
+
+## Ejercicio
+
+1. Abrí la carpeta donde guardás tus documentos de trabajo: la tesis, los informes, las planificaciones. Si usás Google Drive o OneDrive, también vale.
+2. Buscá la palabra **final** en esa carpeta y en sus subcarpetas:
+   - **Windows:** escribí `final` en el cuadro de búsqueda de arriba a la derecha del Explorador de archivos.
+   - **macOS:** en el Finder, apretá `⌘ + F`, elegí «Esta carpeta» y escribí `final`.
+   - **Linux:** en el gestor de archivos, `Ctrl + F` y `final`.
+   - **Google Drive:** escribí `final` en el buscador de arriba.
+3. Contá cuántos archivos aparecen.
+4. Mientras mirás la lista, fijate en dos cosas: ¿podrías decir sin abrirlos cuál es el último de cada documento? ¿Sabés qué cambió entre uno y otro?
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Si no encontrás cómo buscar en tu sistema, preguntale a tu asistente de IA: *«¿Cómo busco archivos por nombre dentro de una carpeta en [tu sistema]?»*. Después hacé la búsqueda vos.
+:::
+
+## Lo que cuesta
+
+Nada. Diez minutos y un poco de vergüenza.
 
 ## ¿La hiciste?
 
 ::: ld-enviar
 :::
+
+Anotá el número en algún lado. En la lección 5 vas a ver cómo se recupera una versión vieja sin tener ni un solo archivo que diga «final».
+
+## Para seguir
+
+La próxima lección muestra algo que probablemente ya hacés sin saberlo: escribir en texto plano.

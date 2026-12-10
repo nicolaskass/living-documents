@@ -7,20 +7,73 @@ evidencia:
   tipo: taller
 ---
 
-Contenido de prueba del taller.
+## Para qué te sirve
 
-::: {.ld-taller docx="si"}
+Cuando en WhatsApp escribís `*hola*` y te aparece **hola** en negrita, estás usando un lenguaje de marcas: le ponés signos al texto y el programa decide cómo mostrarlo. Markdown es lo mismo, con unas reglas más y pensado para documentos.
+
+Esa es la base de todo el curso. Un documento en Markdown es texto plano: se abre con cualquier programa, en cualquier computadora, hoy o dentro de treinta años. Y, como vas a ver en la lección 4, un historial de cambios puede compararlo línea por línea.
+
+## Al terminar vas a poder
+
+**Reconocer** las marcas de Markdown y **escribir** un texto corto con negrita, itálica y una lista.
+
+## La idea
+
+En Word, el formato está escondido: marcás una palabra, apretás el botón de negrita y el archivo guarda esa información donde no la ves. En Markdown el formato está a la vista, escrito con signos:
+
+| Escribís | Ves |
+|---|---|
+| `**negrita**` | **negrita** |
+| `*itálica*` | *itálica* |
+| `# Título` | un título |
+| `- elemento` | un punto de una lista |
+| `1. elemento` | un punto de una lista numerada |
+| `[texto](https://ejemplo.org)` | un [enlace](https://ejemplo.org) |
+| `> cita` | una cita, con sangría |
+
+No hace falta memorizarlas. Con estas siete escribís la mayor parte de un informe, y el resto aparece en la lección 3.
+
+Las vas a encontrar en GitHub, Reddit, Discord, Obsidian y Notion, que entienden Markdown con algunas diferencias entre ellos.
+
+## Ejercicio
+
+Abajo tenés un editor: a la izquierda escribís, a la derecha ves cómo queda.
+
+1. Borrá el texto de ejemplo.
+2. Escribí un mensaje real, de los que mandarías hoy: un aviso a tu equipo, una consigna para estudiantes, un recordatorio.
+3. Tiene que tener **una palabra en negrita**, **una en itálica** y **una lista** de al menos dos puntos.
+4. Mirá el panel de la derecha mientras escribís. Si algo no se ve como esperabas, compará los signos con la tabla.
+
+::: {.ld-taller docx="no"}
 ```
-# Mi primer Markdown
+# Reunión del jueves
 
-Un texto con **negrita**, *itálica* y una lista:
+Les recuerdo que el **jueves a las 10** nos juntamos a revisar el informe.
+Traigan *una sola* versión, la última.
 
-- uno
-- dos
+Temas:
+
+- calendario de entregas
+- quién revisa cada capítulo
 ```
 :::
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Pegale un mensaje tuyo a tu asistente de IA y pedile: *«Pasá este texto a Markdown, con una palabra en negrita, otra en itálica y los temas como lista»*. Después compará lo que te devolvió con la tabla de arriba y escribilo vos en el editor.
+:::
+
+## Lo que cuesta
+
+Aprender siete marcas. Y una trampa: en WhatsApp la negrita va con un asterisco (`*así*`), y en Markdown un asterisco es itálica. La negrita lleva dos (`**así**`). Te vas a equivocar un par de veces y después te sale solo.
 
 ## ¿La hiciste?
 
+Cuando apretás «Enviar», el corrector revisa que tu texto tenga negrita, itálica y una lista.
+
 ::: ld-enviar
 :::
+
+## Para seguir
+
+En la próxima lección vas a abrir un `.docx` por dentro para ver dónde guarda Word todo eso que en Markdown está a la vista.

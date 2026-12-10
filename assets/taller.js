@@ -167,9 +167,13 @@ function armar(caja) {
     md = window.markdownit({ html: false, linkify: true, typographer: true }).use(window.markdownitFootnote).use(window.texmath, { engine: window.temml, delimiters: 'dollars' })
     pintar()
   })
-  return () => area.value
+  return { valor: () => area.value, inicial }
 }
 
 const valores = {}
 document.querySelectorAll('.ld-taller').forEach(caja => { valores[caja.dataset.lesson] = armar(caja) })
-window.ldTaller = { valor: n => (valores[n] ? valores[n]() : null) }
+window.ldTaller = {
+  valor: n => (valores[n] ? valores[n].valor() : null),
+  // ¿es el texto de ejemplo sin tocar? (espacios aparte)
+  esEjemplo: n => !!valores[n] && valores[n].valor().replace(/\s+/g, '') === valores[n].inicial.replace(/\s+/g, ''),
+}
