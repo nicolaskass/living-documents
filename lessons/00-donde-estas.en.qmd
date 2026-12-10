@@ -1,5 +1,6 @@
 ---
 title: "Lesson 0 · Where you are"
+translated-from: cad7d3f
 leccion: 0
 tiempo: 10
 instalar: "Nothing"
@@ -8,14 +9,58 @@ evidencia:
   etiqueta: "How many files with “final” did you find?"
 ---
 
-Test content.
+## Why it matters
+
+`report_final.docx`, `report_final_v2.docx`, `report_final_edited_JM.docx`, `report_FINAL_really.docx`. If you have ever opened four files to figure out which one was the latest, this course is for you.
+
+Before changing anything, it helps to measure. In this lesson you'll put a number on that mess. At the end of the course you'll look at it again.
+
+## By the end you'll be able to
+
+**Identify** how much managing versions of your documents costs you today.
+
+## How the course works
+
+- **There are 12 short lessons**, from 0 to 11. Each one has an exercise that takes 15 minutes at most. The first six need nothing installed.
+- **I'm not asking you to give up Word.** Your supervisor, your journal or your boss will keep getting a `.docx`. What changes is where it comes from.
+- **Each lesson ends with a submission.** When you press "Send", an automatic check tells you what's right and what's missing. Nobody grades it by hand and there's no mark. If something is missing, it tells you what to add.
+- **If you want a certificate, log in** (with Google or GitHub). Your progress is saved and each lesson unlocks when you pass the previous one. You can still do everything without logging in, but your progress stays only in your browser.
+- **If you get stuck, ask an AI.** It's part of the method. Every lesson has a box like this one:
 
 ::: {.callout-tip icon=false}
 ## 🤖 Need help?
-Ask your AI assistant to explain this step. Then compare what it told you with the lesson.
+Ask your AI assistant (ChatGPT, Claude, whichever you use) to explain the step where you got stuck. Then compare what it told you with the lesson. If something doesn't add up, ask it why.
 :::
+
+If the AI isn't enough, you can ask in the [course Discussions](https://github.com/nicolaskass/living-documents/discussions). The answer also helps whoever comes next.
+
+## Exercise
+
+1. Open the folder where you keep your work documents: your thesis, reports, course plans. Google Drive or OneDrive count too.
+2. Search for the word **final** in that folder and its subfolders:
+   - **Windows:** type `final` in the search box at the top right of File Explorer.
+   - **macOS:** in Finder, press `⌘ + F`, choose "This folder" and type `final`.
+   - **Linux:** in the file manager, `Ctrl + F` and `final`.
+   - **Google Drive:** type `final` in the search bar at the top.
+3. Count how many files show up.
+4. Look at the list and ask yourself two things. Could you tell, without opening them, which is the latest version of each document? Do you know what changed between one and the next?
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+If you don't know how to search on your system, ask your AI assistant: *"How do I search for files by name inside a folder on [your system]?"*. Then run the search yourself.
+:::
+
+## What it costs
+
+Nothing. Ten minutes and a little embarrassment.
 
 ## Done?
 
 ::: ld-enviar
 :::
+
+Write the number down somewhere. In lesson 5 you'll see how to get an old version back without a single file called "final".
+
+## Keep going
+
+The next lesson shows something you probably already do without knowing it: writing plain text.

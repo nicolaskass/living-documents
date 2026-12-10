@@ -1,5 +1,6 @@
 ---
 title: "Lesson 1 · You already write plain text"
+translated-from: cad7d3f
 leccion: 1
 tiempo: 10
 instalar: "Nothing"
@@ -7,20 +8,73 @@ evidencia:
   tipo: taller
 ---
 
-Workshop test content.
+## Why it matters
 
-::: {.ld-taller docx="si"}
+When you type `*hello*` in WhatsApp and get **hello** in bold, you're using a markup language: you add symbols to the text and the app decides how to show it. Markdown is the same idea, with a few more rules and made for documents.
+
+That's the foundation of the whole course. A Markdown document is plain text. It opens in any program, on any computer, today or thirty years from now. And as you'll see in lesson 4, a change history can compare it line by line.
+
+## By the end you'll be able to
+
+**Recognize** Markdown marks and **write** a short text with bold, italics and a list.
+
+## The idea
+
+In Word, formatting is hidden. You select a word, press the bold button and the file stores that information where you can't see it. In Markdown, formatting is in plain sight, written with symbols:
+
+| You type | You see |
+|---|---|
+| `**bold**` | **bold** |
+| `*italics*` | *italics* |
+| `# Heading` | a heading |
+| `- item` | a bullet point |
+| `1. item` | a numbered item |
+| `[text](https://example.org)` | a [link](https://example.org) |
+| `> quote` | an indented quote |
+
+You don't need to memorize them. With these seven you can write most of a report, and you'll learn the rest in lesson 3.
+
+You'll find them on GitHub, Reddit, Discord, Obsidian and Notion, which understand Markdown with some differences between them.
+
+## Exercise
+
+Below is an editor. You write on the left and see the result on the right.
+
+1. Delete the example text.
+2. Write a real message, the kind you'd send today: a note to your team, instructions for students, a reminder.
+3. It must have **one word in bold**, **one in italics** and **a list** with at least two items.
+4. Watch the right panel as you type. If something doesn't look the way you expected, compare the symbols with the table.
+
+::: {.ld-taller docx="no"}
 ```
-# My first Markdown
+# Thursday meeting
 
-Some text with **bold**, *italics* and a list:
+A reminder that we're meeting **Thursday at 10** to go over the report.
+Please bring just one copy, the *latest* version.
 
-- one
-- two
+Topics:
+
+- submission schedule
+- who reviews each chapter
 ```
 :::
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+Paste one of your messages into your AI assistant and ask: *"Turn this text into Markdown, with one word in bold, another in italics and the topics as a list"*. Then compare what you got with the table above and type it yourself in the editor.
+:::
+
+## What it costs
+
+Learning seven marks. And one trap: in WhatsApp bold takes one asterisk (`*like this*`), while in Markdown one asterisk means italics. Bold takes two (`**like this**`). You'll get it wrong a couple of times and then it becomes automatic.
 
 ## Done?
 
+When you press "Send", the checker makes sure your text has bold, italics and a list.
+
 ::: ld-enviar
 :::
+
+## Keep going
+
+In the next lesson you'll open a `.docx` from the inside to see where Word keeps everything that Markdown shows in plain sight.
