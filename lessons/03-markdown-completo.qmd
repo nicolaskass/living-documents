@@ -1,0 +1,129 @@
+---
+title: "Lección 3 · Markdown completo"
+leccion: 3
+tiempo: 15
+instalar: "Nada"
+evidencia:
+  tipo: taller
+---
+
+## Para qué te sirve
+
+Con las marcas de la lección 1 escribís un mensaje. Un informe pide más. Lleva secciones, una tabla con datos, la fuente de donde sacaste algo y una nota al pie. Todo eso también se escribe con signos, y sigue siendo texto plano.
+
+## Al terminar vas a poder
+
+**Escribir** en Markdown una página de un informe con títulos, listas, enlaces, imágenes, tablas, citas y notas al pie.
+
+## La idea
+
+Estas son las marcas que faltaban, y algunas de la lección 1 con más detalle. Con ellas tenés casi todo lo que usa un informe.
+
+**Títulos por nivel.** Un `#` es el título principal, dos son una sección, tres una subsección:
+
+```markdown
+# Informe de campaña
+## Métodos
+### Sitios de muestreo
+```
+
+**Listas numeradas y listas adentro de listas.** Para meter una lista adentro de otra, sangrá los elementos de adentro. Debajo de un número van tres espacios, como en el ejemplo, y debajo de un guion, dos:
+
+```markdown
+1. Punta Lara
+2. Isla Paulino
+   - orilla
+   - pajonal
+```
+
+**Enlaces e imágenes.** Se escriben igual, pero la imagen lleva un `!` adelante. Entre corchetes va el texto del enlace o la descripción de la imagen, y entre paréntesis la dirección o el archivo:
+
+```markdown
+Los datos están en el [repositorio del proyecto](https://github.com/allisonhorst/palmerpenguins).
+
+![Mapa de los sitios de muestreo](mapa-sitios.png)
+```
+
+**Tablas.** Las columnas se separan con `|` y una fila de guiones separa los títulos de los datos. Los `:` en esa fila alinean la columna. Con `---:` queda a la derecha, que es como se leen los números.
+
+```markdown
+| Sitio        | Individuos | Especies |
+|--------------|-----------:|---------:|
+| Punta Lara   |         42 |        7 |
+| Isla Paulino |         31 |        5 |
+```
+
+No hace falta que las barras queden alineadas. Es más prolijo, pero funciona igual. Algunos editores las alinean con un atajo.
+
+**Citas y notas al pie.** La cita, como en la lección 1, empieza con `>`. La nota al pie tiene dos partes: la marca en el texto, `[^1]`, y la nota, que puede ir en cualquier lugar del archivo, por ejemplo al final:
+
+```markdown
+> Los muestreos de otoño subestiman la riqueza de especies.
+
+Contamos 73 individuos[^1].
+
+[^1]: Sin contar los juveniles, que no se pudieron identificar.
+```
+
+Al mostrar el documento, la nota aparece numerada al final de la página o del documento, aunque en el archivo esté en otro lado.
+
+**Fórmulas.** Si tu informe tiene fórmulas, van entre signos `$`, con la notación de LaTeX: `$\bar{x} = \frac{1}{n}\sum x_i$` se ve como $\bar{x} = \frac{1}{n}\sum x_i$. No las vas a necesitar en este curso, pero existen.
+
+### Tu .docx, pasado a Markdown
+
+En el editor de abajo tenés un botón para traer un `.docx` tuyo. Un programa que se llama **pandoc** lo convierte a Markdown ahí mismo, en tu navegador, y el `.docx` no sale de tu computadora. Vas a ver tu documento original, el Markdown que salió y cómo queda.
+
+La conversión casi nunca es perfecta. Lo normal es que tengas que arreglar algo:
+
+- **Las imágenes** quedan como `![](media/rId9.png){width="2.5in"}`. La marca está, pero el archivo de la imagen quedó adentro del `.docx`, así que en la vista previa no se ve. El agregado entre llaves es el tamaño que tenía en Word: lo podés borrar.
+- **Las tablas con celdas combinadas** no se pueden hacer con barras `|` en Markdown. Pandoc las deja escritas en HTML, con etiquetas como `<td rowspan="2">`, y la vista previa las muestra como texto. Lo más simple es rehacerlas sin combinar celdas, repitiendo el dato en cada fila.
+- **Los títulos** salen bien solo si en Word usaste los estilos «Título 1», «Título 2». Si los hiciste con negrita y letra grande, quedan como párrafos comunes, con la negrita y sin el tamaño.
+
+Con el botón «Ver cambios» comparás lo que pandoc convirtió con lo que corregiste vos.
+
+## Ejercicio
+
+Vas a pasar a Markdown una página de un informe, un trabajo práctico o cualquier documento tuyo.
+
+1. Elegí cómo empezar:
+   - **Con tu `.docx`:** apretá «Traer mi .docx» y elegí el archivo. Quedate con una página y borrá el resto.
+   - **A mano:** borrá el texto de ejemplo y escribí o pegá una página de tu documento.
+2. Revisá que tenga **un título**, **una tabla**, **un enlace** y **una nota al pie**. Si tu página no tiene alguna, agregala. Una tabla de tres filas alcanza, y el enlace puede ser a la fuente de un dato.
+3. Mirá la vista previa y corregí lo que no quedó bien.
+
+::: {.ld-taller docx="si"}
+```
+# Informe de campaña · marzo
+
+## Sitios
+
+1. Punta Lara
+2. Isla Paulino
+   - orilla
+   - pajonal
+
+> Los muestreos de otoño subestiman la riqueza de especies.
+
+Contamos 73 individuos en total.
+```
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Si la tabla no te sale, pegale los datos a tu asistente de IA y pedile: *«Armá una tabla en Markdown con estos datos, con los números alineados a la derecha»*. Después mirá dónde puso las barras y los `:` y compará con la tabla de arriba.
+:::
+
+## Lo que cuesta
+
+Las tablas. Una tabla simple se escribe rápido, pero una con celdas combinadas o con párrafos largos adentro es incómoda en Markdown, y a veces no hay forma prolija de hacerla. En la lección 8 vas a ver otros formatos, como LaTeX o Typst, que las resuelven mejor.
+
+## ¿La hiciste?
+
+Cuando apretás «Enviar», el corrector revisa que tu texto tenga un título, una tabla, un enlace y una nota al pie.
+
+::: ld-enviar
+:::
+
+## Para seguir
+
+Ya escribís una página de informe en texto plano. En la próxima lección empezás a guardarle un historial. Creás una cuenta en GitHub y cada cambio que hagas va a quedar registrado, con fecha y con un mensaje tuyo.

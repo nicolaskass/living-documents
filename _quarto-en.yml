@@ -10,6 +10,8 @@ website:
         text: "Lesson 1"
       - href: lessons/02-adentro-docx.qmd
         text: "Lesson 2"
+      - href: lessons/03-markdown-completo.qmd
+        text: "Lesson 3"
   page-footer:
     center:
       - text: "What I store"
@@ -21,7 +23,7 @@ lecciones:
   - { num: 0, zona: 1, archivo: "00-donde-estas", titulo: "Where you are" }
   - { num: 1, zona: 1, archivo: "01-texto-plano", titulo: "You already write plain text" }
   - { num: 2, zona: 1, archivo: "02-adentro-docx", titulo: "What's inside a .docx" }
-  - { num: 3, zona: 1, titulo: "Full Markdown" }
+  - { num: 3, zona: 1, archivo: "03-markdown-completo", titulo: "Full Markdown" }
   - { num: 4, zona: 1, titulo: "Your first history" }
   - { num: 5, zona: 1, titulo: "Compare and go back" }
   - { num: 6, zona: 2, titulo: "On your computer" }
