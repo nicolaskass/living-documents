@@ -15,6 +15,9 @@
     invita: 'Log in to save your progress and get a certificate at the end:',
     error: 'Could not send. Try again in a moment.',
     vencida: 'Your session expired. Log in again.',
+    numero: 'Your number', enlace: 'Paste the link', tallerVacio: 'Write something in the workshop first.',
+    empezar: 'This lesson is part of a 12-lesson path. To do it with a certificate, start with lesson 0 →',
+    seguir: 'You are on lesson {n} →',
     privacidad: 'What I store', avisos: { cancelado: 'Login cancelled.', error: 'Login failed. Try again.', vinculada: 'GitHub linked to your account.', 'ya-vinculada': 'That GitHub account was already linked to another person.' }
   } : {
     login: 'Iniciar sesión', salir: 'Salir', con: 'Seguir con ', vincular: 'Vincular GitHub',
@@ -26,6 +29,9 @@
     invita: 'Iniciá sesión para guardar tu avance y pedir el certificado al final:',
     error: 'No se pudo enviar. Probá de nuevo en un rato.',
     vencida: 'Tu sesión venció. Volvé a iniciar sesión.',
+    numero: 'Tu número', enlace: 'Pegá el enlace', tallerVacio: 'Primero escribí algo en el taller.',
+    empezar: 'Esta lección es parte de un recorrido de 12. Para hacerlo con certificado, empezá por la lección 0 →',
+    seguir: 'Vas por la lección {n} →',
     privacidad: 'Qué guardo', avisos: { cancelado: 'Cancelaste el inicio de sesión.', error: 'No se pudo iniciar sesión. Probá de nuevo.', vinculada: 'GitHub quedó vinculado a tu cuenta.', 'ya-vinculada': 'Esa cuenta de GitHub ya estaba vinculada a otra persona.' }
   };
   var raiz = (function () {
@@ -100,28 +106,63 @@
     document.querySelectorAll('.ld-envio').forEach(function (caja) {
       var n = caja.dataset.lesson, clave = 'ld-lesson-' + n;
       var previo = yo && yo.envios[n];
-      var txt = el('textarea', { class: 'form-control', rows: '3', maxlength: '2000', 'aria-label': T.pregunta, placeholder: T.pregunta });
-      if (previo) txt.value = previo.respuesta || '';
+      var tipo = caja.dataset.tipo || 'texto', etiqueta = caja.dataset.etiqueta || '';
+      var txt = null;
+      if (tipo === 'numero') txt = el('input', { type: 'number', min: '0', class: 'form-control ld-corto', 'aria-label': etiqueta || T.numero });
+      else if (tipo === 'enlace') txt = el('input', { type: 'url', class: 'form-control', 'aria-label': etiqueta || T.enlace, placeholder: etiqueta || T.enlace });
+      else if (tipo !== 'taller') txt = el('textarea', { class: 'form-control', rows: '3', maxlength: '2000', 'aria-label': etiqueta || T.pregunta, placeholder: etiqueta || T.pregunta });
+      if (previo && txt) txt.value = previo.respuesta || '';
+      var valor = function () { return tipo === 'taller' ? ((window.ldTaller && window.ldTaller.valor(n)) || '') : txt.value; };
       var msj = el('p', { class: 'ld-msj', role: 'status' });
       if (previo) msj.textContent = T.ya.replace('{f}', fecha(previo.creado));
       else if (localStorage.getItem(clave) === '1') msj.textContent = T.okLocal.replace('{n}', n);
       var btn = el('button', { type: 'button', class: 'btn btn-primary', text: previo ? T.reenviar : T.enviar });
       btn.addEventListener('click', function () {
+        if (tipo === 'taller' && !valor().trim()) { msj.textContent = T.tallerVacio; return; }
         localStorage.setItem(clave, '1');
+        marcar(n);
         if (window.umami) window.umami.track('lesson-done', { lesson: n, lang: EN ? 'en' : 'es', sesion: token ? 'si' : 'no' });
         if (!token) { msj.textContent = T.okLocal.replace('{n}', n); return; }
         btn.disabled = true; btn.textContent = T.enviando;
-        api('POST', '/api/envios', { leccion: Number(n), respuesta: txt.value, lang: EN ? 'en' : 'es' })
+        api('POST', '/api/envios', { leccion: Number(n), respuesta: valor().slice(0, 20000), lang: EN ? 'en' : 'es' })
           .then(function () { msj.textContent = T.okSesion.replace('{n}', n); btn.textContent = T.reenviar; })
           .catch(function (e) { msj.textContent = e.message === '401' ? T.vencida : T.error; btn.textContent = T.enviar; })
           .then(function () { btn.disabled = false; });
       });
       caja.innerHTML = '';
-      caja.appendChild(txt);
+      if (txt && (tipo === 'numero' || tipo === 'enlace') && etiqueta) caja.appendChild(el('label', { class: 'form-label', text: etiqueta }));
+      if (txt) caja.appendChild(txt);
       caja.appendChild(el('div', { class: 'ld-acciones' }, [btn, el('a', { href: raiz + 'privacidad.html', class: 'ld-chico', text: T.privacidad })]));
       caja.appendChild(msj);
       if (!yo) caja.appendChild(el('p', { class: 'ld-chico' }, [document.createTextNode(T.invita + ' '), botonesLogin()]));
     });
+  }
+
+  // 3b. Curva: lecciones hechas; aviso de recorrido
+  function marcar(n) {
+    var li = document.querySelector('.ld-curva li[data-lesson="' + n + '"]');
+    if (li) li.classList.add('ld-hecha');
+  }
+  function recorrido(yo) {
+    var hechas = {};
+    Object.keys(localStorage).forEach(function (k) { if (k.indexOf('ld-lesson-') === 0 && localStorage.getItem(k) === '1') hechas[k.slice(10)] = 1; });
+    if (yo) Object.keys(yo.envios).forEach(function (k) { hechas[k] = 1; });
+    Object.keys(hechas).forEach(marcar);
+    var caja = document.querySelector('.ld-recorrido');
+    if (!caja) return;
+    var n = Number(caja.dataset.lesson), sig = 0;
+    while (hechas[sig]) sig++;
+    var enlace = function (k) { var a = document.querySelector('.ld-curva li[data-lesson="' + k + '"] a'); return a ? a.href : null; };
+    var texto = null, destino = null;
+    if (!yo && n > 0 && !hechas[0]) { texto = T.empezar; destino = enlace(0); }
+    else if (yo && sig !== n && sig < 12) { texto = T.seguir.replace('{n}', sig); destino = enlace(sig); }
+    if (texto && destino) caja.appendChild(el('a', { class: 'alert alert-light d-block ld-aviso-recorrido', href: destino, text: texto }));
+  }
+  if (document.querySelector('.ld-taller')) {
+    var libs = document.querySelector('script[src*="site_libs"]');
+    var s = document.createElement('script'); s.type = 'module';
+    s.src = new URL('../assets/taller.js', libs ? libs.src.replace(/site_libs\/.*/, 'site_libs/') : location.href).href;
+    document.body.appendChild(s);
   }
 
   // 4. Página de privacidad: botón para borrar los datos propios
@@ -140,7 +181,7 @@
   }
 
   function arrancar(yo) {
-    barra(yo); bloques(yo); borrado();
+    barra(yo); bloques(yo); recorrido(yo); borrado();
     if (aviso && T.avisos[aviso]) {
       var a = el('div', { class: 'alert alert-info ld-aviso', role: 'status', text: T.avisos[aviso] });
       var main = document.querySelector('main') || document.body;

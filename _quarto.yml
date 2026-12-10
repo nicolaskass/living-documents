@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - assets/
 
 website:
   site-url: https://nicolaskass.github.io/living-documents
@@ -12,6 +14,8 @@ format:
     toc: true
     include-in-header: umami.html
     include-after-body: progress.html
+    filters:
+      - leccion.lua
 
 babelquarto:
   languagelinks: navbar

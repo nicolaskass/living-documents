@@ -1,0 +1,26 @@
+---
+title: "Lesson 1 · You already write plain text"
+leccion: 1
+tiempo: 10
+instalar: "Nothing"
+evidencia:
+  tipo: taller
+---
+
+Workshop test content.
+
+::: {.ld-taller docx="si"}
+```
+# My first Markdown
+
+Some text with **bold**, *italics* and a list:
+
+- one
+- two
+```
+:::
+
+## Done?
+
+::: ld-enviar
+:::

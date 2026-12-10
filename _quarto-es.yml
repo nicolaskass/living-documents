@@ -5,9 +5,25 @@ website:
         text: Inicio
       - href: lessons/00-donde-estas.qmd
         text: "Lección 0"
+      - href: lessons/01-texto-plano.qmd
+        text: "Lección 1"
   page-footer:
     center:
       - text: "Qué guardo"
         href: privacidad.qmd
       - text: "Preguntas"
         href: https://github.com/nicolaskass/living-documents/discussions
+
+lecciones:
+  - { num: 0, zona: 1, archivo: "00-donde-estas", titulo: "Dónde estás" }
+  - { num: 1, zona: 1, archivo: "01-texto-plano", titulo: "Ya escribís texto plano" }
+  - { num: 2, zona: 1, titulo: "Qué hay adentro de un .docx" }
+  - { num: 3, zona: 1, titulo: "Markdown completo" }
+  - { num: 4, zona: 1, titulo: "Primer historial" }
+  - { num: 5, zona: 1, titulo: "Comparar y volver atrás" }
+  - { num: 6, zona: 2, titulo: "En tu compu" }
+  - { num: 7, zona: 2, titulo: "Word como salida" }
+  - { num: 8, zona: 2, titulo: "Más allá de Markdown" }
+  - { num: 9, zona: 2, titulo: "Colaborar" }
+  - { num: 10, zona: 3, titulo: "Los números salen del análisis" }
+  - { num: 11, zona: 3, titulo: "Tu propio sitio o libro" }

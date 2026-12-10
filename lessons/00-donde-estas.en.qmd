@@ -1,6 +1,11 @@
 ---
 title: "Lesson 0 · Where you are"
-lesson: 0
+leccion: 0
+tiempo: 10
+instalar: "Nothing"
+evidencia:
+  tipo: numero
+  etiqueta: "How many files with “final” did you find?"
 ---
 
 Test content.
@@ -12,4 +17,5 @@ Ask your AI assistant to explain this step. Then compare what it told you with t
 
 ## Done?
 
-<div class="ld-envio" data-lesson="0"></div>
+::: ld-enviar
+:::

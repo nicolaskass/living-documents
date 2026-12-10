@@ -1,0 +1,57 @@
+---
+# Plantilla de lección. Copiala como NN-nombre.qmd (y NN-nombre.en.qmd para el inglés).
+# Quarto no publica archivos que empiezan con guion bajo.
+title: "Lección N · Título"
+leccion: N
+tiempo: 15                 # minutos, 15 como máximo
+instalar: "Nada"           # o qué hace falta instalar
+evidencia:
+  tipo: texto              # numero | texto | enlace | taller
+  etiqueta: ""             # la pregunta del campo; vacío usa la de siempre
+# Agregar la lección al catálogo `lecciones:` de _quarto-es.yml y _quarto-en.yml (con `archivo:`)
+# y a la barra de navegación.
+---
+
+<!-- El encabezado con la curva, el tiempo y «qué hace falta» lo arma leccion.lua solo. -->
+
+## Para qué te sirve
+
+<!-- Dos o tres líneas que parten de un problema real con Word. -->
+
+## Al terminar vas a poder
+
+<!-- Un verbo de Bloom: identificar, reconocer, explicar, escribir, crear, comparar… -->
+
+## La idea
+
+<!-- El concepto, corto, con un ejemplo y la comparación con Word. -->
+
+## Ejercicio
+
+<!-- 15 minutos como máximo, paso a paso. Donde la gente se traba, el recuadro: -->
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Pedile a tu asistente de IA que … Después compará lo que te devolvió con la lección.
+:::
+
+<!-- Si la lección usa el taller (editor con vista previa). Con docx="si" se puede traer un .docx:
+::: {.ld-taller docx="no"}
+```
+Texto inicial del editor
+```
+:::
+-->
+
+## Lo que cuesta
+
+<!-- Honesto: qué es incómodo o qué no se resuelve. -->
+
+## ¿La hiciste?
+
+::: ld-enviar
+:::
+
+## Para seguir
+
+<!-- Preguntas frecuentes de la lección, Discussions y la lección siguiente. -->

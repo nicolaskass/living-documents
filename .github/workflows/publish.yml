@@ -28,6 +28,15 @@ jobs:
           packages: github::ropensci-review-tools/babelquarto
       - name: Render (all languages)
         run: Rscript -e 'babelquarto::render_website(preview = FALSE)'
+      # pandoc para navegador (taller de la lección 3): 62 MB, no va en git
+      - name: Bajar pandoc.wasm
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download 3.14 --repo jgm/pandoc --pattern 'pandoc-3.14-wasm.zip' --dir /tmp
+          unzip -q /tmp/pandoc-3.14-wasm.zip -d /tmp
+          mkdir -p _site/pandoc
+          cp /tmp/pandoc-3.14-wasm/pandoc.wasm /tmp/pandoc-3.14-wasm/COPYING.md _site/pandoc/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -1,0 +1,26 @@
+---
+title: "Lección 1 · Ya escribís texto plano"
+leccion: 1
+tiempo: 10
+instalar: "Nada"
+evidencia:
+  tipo: taller
+---
+
+Contenido de prueba del taller.
+
+::: {.ld-taller docx="si"}
+```
+# Mi primer Markdown
+
+Un texto con **negrita**, *itálica* y una lista:
+
+- uno
+- dos
+```
+:::
+
+## ¿La hiciste?
+
+::: ld-enviar
+:::

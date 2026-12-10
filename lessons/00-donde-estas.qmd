@@ -1,6 +1,11 @@
 ---
 title: "Lección 0 · Dónde estás"
-lesson: 0
+leccion: 0
+tiempo: 10
+instalar: "Nada"
+evidencia:
+  tipo: numero
+  etiqueta: "¿Cuántos archivos con «final» encontraste?"
 ---
 
 Contenido de prueba.
@@ -12,4 +17,5 @@ Pedile a tu asistente de IA que te explique este paso. Después compará lo que 
 
 ## ¿La hiciste?
 
-<div class="ld-envio" data-lesson="0"></div>
+::: ld-enviar
+:::
