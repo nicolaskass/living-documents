@@ -35,6 +35,19 @@ No hace falta memorizarlas. Con estas siete escribís la mayor parte de un infor
 
 Las vas a encontrar en GitHub, Reddit, Discord, Obsidian y Notion, que entienden Markdown con algunas diferencias entre ellos.
 
+### ¿Y el botón de negrita?
+
+Word y Google Docs son editores: programas para escribir que guardan o exportan a `.docx`. Para texto plano también hay editores. El más simple es el Bloc de notas, que no te ayuda en nada. Pero hay otros que se parecen mucho más a Word. Apretás `Ctrl + B` y aparece la negrita, y ves el texto con formato mientras escribís.
+
+En la lección 6 vas a elegir uno, según para qué lo quieras:
+
+- **Obsidian**, para escribir: notas, borradores, capítulos. Funciona así desde que lo instalás.
+- **VS Code**, para el recorrido completo: el `.docx` que sale de tu texto, los datos, el historial. Con una extensión, `Ctrl + B` también pone negrita.
+
+![VS Code con la extensión Markdown All in One. A la izquierda, el texto con sus marcas: «Isla Paulino» quedó en negrita con `Ctrl + B`. A la derecha, la vista previa.](img/vscode-negrita.png){fig-alt="Captura de VS Code: a la izquierda un informe en Markdown con una línea en negrita; a la derecha, el mismo informe con formato: título, lista, tabla y cita."}
+
+Seguís teniendo el botón, y lo que escribís queda guardado como texto plano.
+
 ## Ejercicio
 
 Abajo tenés un editor: a la izquierda escribís, a la derecha ves cómo queda.
