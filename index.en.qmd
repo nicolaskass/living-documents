@@ -1,0 +1,7 @@
+---
+title: "Living documents"
+---
+
+*Test site. The real content isn't here yet.*
+
+A living document is written once, takes its numbers from the data and remembers its history.

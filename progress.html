@@ -1,0 +1,13 @@
+<script>
+// Avance guardado en el navegador; evento anónimo a Umami si está cargado.
+document.querySelectorAll('input.ld-done').forEach(function (cb) {
+  var key = 'ld-lesson-' + cb.dataset.lesson;
+  cb.checked = localStorage.getItem(key) === '1';
+  cb.addEventListener('change', function () {
+    localStorage.setItem(key, cb.checked ? '1' : '0');
+    if (cb.checked && window.umami) {
+      window.umami.track('lesson-done', { lesson: cb.dataset.lesson, lang: document.documentElement.lang });
+    }
+  });
+});
+</script>

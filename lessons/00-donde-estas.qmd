@@ -1,0 +1,13 @@
+---
+title: "Lección 0 · Dónde estás"
+lesson: 0
+---
+
+Contenido de prueba.
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Pedile a tu asistente de IA que te explique este paso. Después compará lo que te dijo con la lección.
+:::
+
+<label><input type="checkbox" class="ld-done" data-lesson="0"> La hice</label>

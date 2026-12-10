@@ -1,0 +1,7 @@
+website:
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - href: lessons/00-donde-estas.qmd
+        text: "Lección 0"

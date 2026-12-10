@@ -1,0 +1,8 @@
+website:
+  title: "Living documents"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: lessons/00-donde-estas.qmd
+        text: "Lesson 0"

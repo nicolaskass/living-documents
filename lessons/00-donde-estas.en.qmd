@@ -1,0 +1,13 @@
+---
+title: "Lesson 0 · Where you are"
+lesson: 0
+---
+
+Test content.
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+Ask your AI assistant to explain this step. Then compare what it told you with the lesson.
+:::
+
+<label><input type="checkbox" class="ld-done" data-lesson="0"> Done</label>

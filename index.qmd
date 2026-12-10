@@ -1,0 +1,7 @@
+---
+title: "Documentos vivos"
+---
+
+*Sitio de prueba. El contenido real todavía no está.*
+
+Un documento vivo se escribe una vez, toma sus números de los datos y recuerda su historia.

@@ -1,0 +1,25 @@
+project:
+  type: website
+
+website:
+  site-url: https://nicolaskass.github.io/living-documents
+  title: "Documentos vivos"
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    include-after-body: progress.html
+
+babelquarto:
+  languagelinks: navbar
+  languagecodes:
+  - name: en
+    text: "English"
+  - name: es
+    text: "Español"
+  mainlanguage: 'es'
+  languages: ['en']
+title-en: "Living documents"
+lang: es
