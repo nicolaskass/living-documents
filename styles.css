@@ -45,3 +45,9 @@
 .ld-diff { white-space: pre-wrap; font-family: var(--bs-font-monospace, monospace); font-size: .85rem; }
 .ld-diff ins { background: #d1f7c4; text-decoration: none; }
 .ld-diff del { background: #ffd6d6; }
+
+/* Corrección automática */
+.ld-checks { list-style: none; padding: 0; margin: .2rem 0 0; font-size: .95rem; }
+.ld-checks:empty { display: none; }
+.ld-ok { color: #2b8a0e; }
+.ld-no { color: #c0392b; }
