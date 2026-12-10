@@ -10,6 +10,7 @@ format:
     theme: cosmo
     css: styles.css
     toc: true
+    include-in-header: umami.html
     include-after-body: progress.html
 
 babelquarto:
