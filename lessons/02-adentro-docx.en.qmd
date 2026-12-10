@@ -1,0 +1,105 @@
+---
+title: "Lesson 2 · What's inside a .docx"
+translated-from: afc15a2
+leccion: 2
+tiempo: 15
+instalar: "Nothing"
+evidencia:
+  tipo: texto
+  etiqueta: "Paste a piece of document.xml where one of your sentences shows up"
+---
+
+## Why it matters
+
+In the last lesson you saw that in Markdown the formatting is in plain sight. In this one you'll see where Word hides it. You'll also see the difference the rest of the course rests on. Other programs can work with a plain text file, and almost none can work with a `.docx`.
+
+## By the end you'll be able to
+
+**Explain** why a program like git can't compare two `.docx` files, and why it can compare two plain text files.
+
+## The idea
+
+Inside, a `.docx` is a compressed folder in `.zip` format, with several files in it. The text lives in one called `word/document.xml`, mixed with tags. This sentence:
+
+> The **March** sampling was done at Punta Lara and Isla Paulino.
+
+looks like this inside a `.docx` (trimmed a little):
+
+```xml
+<w:r><w:t xml:space="preserve">The</w:t></w:r>
+<w:r><w:t xml:space="preserve"> </w:t></w:r>
+<w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t xml:space="preserve">March</w:t></w:r>
+<w:r><w:t xml:space="preserve"> </w:t></w:r>
+<w:r><w:t xml:space="preserve">sampling was done at Punta Lara and Isla Paulino.</w:t></w:r>
+```
+
+The bold on "March" is that `<w:b />`. And a single sentence got split into five pieces. I made this `.docx` with a program that adds very little markup. One saved by Word usually has even more tags.
+
+In Markdown, the same sentence is one line:
+
+```markdown
+The **March** sampling was done at Punta Lara and Isla Paulino.
+```
+
+### Why that difference matters so much
+
+It looks like a technical detail, but it changes what you can do. **Any program** can read a plain text file. Here are two real examples. I set up two folders: one with two reports in `.md` and another with the same reports in `.docx`.
+
+**Search all your files at once.** The `grep` command searches for text across a whole folder, instantly:
+
+```
+$ grep -r "Punta Lara" reports/
+reports/april.md:In April we went back to Punta Lara.
+reports/march.md:The **March** sampling was done at Punta Lara and Isla Paulino.
+```
+
+It found the phrase in both `.md` files. In the `.docx` files it found nothing, even though they say the same thing, because the text is compressed inside the `.zip`.
+
+**See exactly what changed.** I changed "Isla Paulino" to "Isla Martín García" in both files and asked git to show me the difference:
+
+```
+-The **March** sampling was done at Punta Lara and Isla Paulino.
++The **March** sampling was done at Punta Lara and Isla Martín García.
+
+Binary files a/march.docx and b/march.docx differ
+```
+
+For the `.md`, git tells you which line changed and how. For the `.docx`, only that it "differs". It's the same with your `report_final_v2.docx`. You know something changed, but not what.
+
+With plain text you can also replace a word in a hundred files at once, count how many times you cite an author, or build the final `.docx` or a PDF with one command. With a `.docx` you have to open Word, one file at a time.
+
+### What if I ask an AI?
+
+You can ask an AI to search your documents, and sometimes it'll work. But it works differently. `grep` gives the exact same result every time, in a second, for free. An AI has to read all the documents every time you ask. That costs more, and the answer can change from one time to the next. The AIs that actually work with files, such as coding assistants, use `grep` and similar commands on plain text. So plain text works better for them too.
+
+## Exercise
+
+You're going to open one of your `.docx` files from the inside. **Work on a copy**, not the original.
+
+1. Copy any `.docx` of yours to a new folder.
+2. Change its extension from `.docx` to `.zip`:
+   - **Windows:** first make extensions visible. In Windows 11 File Explorer, **View → Show → File name extensions**. In Windows 10, the **View** tab, **File name extensions** box. Then rename the file and accept the warning.
+   - **macOS:** rename it in Finder and, when asked, choose **Use .zip**.
+3. Open the `.zip`. On Windows it opens like a folder. On macOS, double-clicking unzips it into a new folder.
+4. Go into the `word` folder and open `document.xml` with Notepad, with TextEdit, or by dragging it into your browser.
+5. Search (`Ctrl + F` or `⌘ + F`) for a sentence from your document. See which tags it's wrapped in. If you find a word in bold, look for `<w:b`.
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+If the XML looks unreadable, paste a piece into your AI assistant and ask: *"What does each tag in this Word XML mean?"* Then look for the tags it named in your own file.
+:::
+
+## What it costs
+
+Nothing, apart from renaming a file and some time looking at tags. The only catch is that Windows hides extensions by default, so you have to turn them on once.
+
+## Done?
+
+Paste a piece of `document.xml` where a sentence from your document shows up. The checker makes sure it has a Word text tag (`<w:t`).
+
+::: ld-enviar
+:::
+
+## Keep going
+
+The next lesson covers the rest of Markdown: headings, lists, links, images, tables and footnotes. You'll also be able to bring your own `.docx` and see it converted.
