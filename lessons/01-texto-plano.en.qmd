@@ -1,6 +1,6 @@
 ---
 title: "Lesson 1 · You already write plain text"
-translated-from: cad7d3f
+translated-from: f4445d3
 leccion: 1
 tiempo: 10
 instalar: "Nothing"
@@ -35,6 +35,19 @@ In Word, formatting is hidden. You select a word, press the bold button and the 
 You don't need to memorize them. With these seven you can write most of a report, and you'll learn the rest in lesson 3.
 
 You'll find them on GitHub, Reddit, Discord, Obsidian and Notion, which understand Markdown with some differences between them.
+
+### What about the bold button?
+
+Word and Google Docs are editors: programs for writing that save or export to `.docx`. Plain text has editors too. The simplest is Notepad, which doesn't help you at all. But others feel much more like Word. You press `Ctrl + B` and the text turns bold. In Obsidian you see the formatting in the text itself as you type, and in VS Code in a preview next to it.
+
+In lesson 6 you'll pick one, depending on what you want it for:
+
+- **Obsidian**, for writing: notes, drafts, chapters. `Ctrl + B` works as soon as you install it.
+- **VS Code**, for the whole workflow: the `.docx` that comes out of your text, the data, the history. With an extension, `Ctrl + B` also makes text bold.
+
+![VS Code with the Markdown All in One extension. On the left, the text with its marks, where `Ctrl + B` made "Isla Paulino" bold. On the right, the preview.](img/vscode-negrita.png){fig-alt="Screenshot of VS Code: on the left a report in Markdown with one line in bold; on the right, the same report formatted, with a heading, a list, a table and a quote."}
+
+So you keep the button, and the file stays plain text.
 
 ## Exercise
 
