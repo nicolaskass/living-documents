@@ -10,4 +10,6 @@ Test content.
 Ask your AI assistant to explain this step. Then compare what it told you with the lesson.
 :::
 
-<label><input type="checkbox" class="ld-done" data-lesson="0"> Done</label>
+## Done?
+
+<div class="ld-envio" data-lesson="0"></div>

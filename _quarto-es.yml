@@ -5,3 +5,9 @@ website:
         text: Inicio
       - href: lessons/00-donde-estas.qmd
         text: "Lección 0"
+  page-footer:
+    center:
+      - text: "Qué guardo"
+        href: privacidad.qmd
+      - text: "Preguntas"
+        href: https://github.com/nicolaskass/living-documents/discussions

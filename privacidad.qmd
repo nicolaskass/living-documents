@@ -1,0 +1,34 @@
+---
+title: "Qué guardo y para qué"
+---
+
+El curso se puede hacer entero sin iniciar sesión. Si iniciás sesión con Google o con GitHub, guardo un poco de información para seguir tu avance y poder darte el certificado al final.
+
+## Si iniciás sesión
+
+- **Tu nombre, tu mail y tu usuario de GitHub**, si entrás con GitHub. Me los pasa Google o GitHub cuando aceptás. Tu contraseña nunca pasa por acá.
+- **Lo que enviás en cada lección:** el número de lección, lo que escribas en el cuadro (si escribís algo) y la fecha.
+
+Uso tu mail solo para cosas del curso, como el certificado. No lo comparto con nadie ni lo uso para publicidad.
+
+## Si no iniciás sesión
+
+Tu avance queda guardado solo en tu navegador. No me llega nada que te identifique.
+
+## Visitas
+
+Cuento visitas con [Umami](https://umami.is), instalado en un servidor propio. No usa cookies ni guarda datos personales. Solo cuenta cuántas personas entran, a qué página, desde qué país y desde qué sitio llegaron (por ejemplo, LinkedIn).
+
+## Dónde queda y cuánto tiempo
+
+Todo queda en un servidor propio, alquilado a Hetzner. Lo guardo mientras el curso esté activo o hasta que pidas que lo borre.
+
+## Ver, corregir o borrar tus datos
+
+Tenés derecho a ver, corregir y borrar tus datos (Ley 25.326 de Protección de los Datos Personales). Para borrarlos ahora, con la sesión iniciada:
+
+<button type="button" class="btn btn-outline-danger ld-borrar" data-confirmar="¿Borrar tu cuenta, tus envíos y tu avance? No se puede deshacer." data-listo="Listo: tus datos se borraron.">Borrar mis datos</button>
+
+Para cualquier otra consulta, escribime en las [Discussions del curso](https://github.com/nicolaskass/living-documents/discussions). Si no te respondo, podés reclamar ante la Agencia de Acceso a la Información Pública, que es la autoridad de control de la ley.
+
+Responsable: Nicolás Kass.

@@ -1,1 +1,9 @@
-/* css styles */
+/* Bloque de envío por lección */
+.ld-envio { margin: 1rem 0 2rem; }
+.ld-envio textarea { margin-bottom: .6rem; }
+.ld-acciones { display: flex; align-items: center; gap: 1rem; }
+.ld-msj { margin-top: .6rem; font-weight: 500; }
+.ld-msj:empty { display: none; }
+.ld-chico { font-size: .9rem; color: #6c757d; }
+.ld-logins button { margin: .25rem .4rem .25rem 0; }
+.ld-aviso { margin-top: 1rem; }

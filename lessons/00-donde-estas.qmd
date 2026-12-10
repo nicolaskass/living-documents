@@ -10,4 +10,6 @@ Contenido de prueba.
 Pedile a tu asistente de IA que te explique este paso. Después compará lo que te dijo con la lección.
 :::
 
-<label><input type="checkbox" class="ld-done" data-lesson="0"> La hice</label>
+## ¿La hiciste?
+
+<div class="ld-envio" data-lesson="0"></div>

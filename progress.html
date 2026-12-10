@@ -1,13 +1,153 @@
 <script>
-// Avance guardado en el navegador; evento anónimo a Umami si está cargado.
-document.querySelectorAll('input.ld-done').forEach(function (cb) {
-  var key = 'ld-lesson-' + cb.dataset.lesson;
-  cb.checked = localStorage.getItem(key) === '1';
-  cb.addEventListener('change', function () {
-    localStorage.setItem(key, cb.checked ? '1' : '0');
-    if (cb.checked && window.umami) {
-      window.umami.track('lesson-done', { lesson: cb.dataset.lesson, lang: document.documentElement.lang });
+// Sesión y envíos del curso. El servidor vive en livingdocs.t3.com.ar (VPS de T³).
+// Sin sesión: el envío queda en este navegador y suma un evento anónimo a Umami.
+// Con sesión (Google o GitHub): se guarda en el servidor y cuenta para el certificado.
+(function () {
+  var API = 'https://livingdocs.t3.com.ar';
+  var EN = (document.documentElement.lang || '').indexOf('en') === 0;
+  var T = EN ? {
+    login: 'Log in', salir: 'Log out', con: 'Continue with ', vincular: 'Link GitHub',
+    pregunta: 'What are you taking away from this lesson? (optional)',
+    enviar: 'Send', reenviar: 'Send again', enviando: 'Sending…',
+    okSesion: 'Sent. Lesson {n} is done and counts toward your certificate.',
+    okLocal: 'Done. Lesson {n} is marked in this browser. To save it and count it toward the certificate, log in and send it again.',
+    ya: 'You sent this lesson on {f}.',
+    invita: 'Log in to save your progress and get a certificate at the end:',
+    error: 'Could not send. Try again in a moment.',
+    vencida: 'Your session expired. Log in again.',
+    privacidad: 'What I store', avisos: { cancelado: 'Login cancelled.', error: 'Login failed. Try again.', vinculada: 'GitHub linked to your account.', 'ya-vinculada': 'That GitHub account was already linked to another person.' }
+  } : {
+    login: 'Iniciar sesión', salir: 'Salir', con: 'Seguir con ', vincular: 'Vincular GitHub',
+    pregunta: '¿Qué te llevás de esta lección? (opcional)',
+    enviar: 'Enviar', reenviar: 'Enviar de nuevo', enviando: 'Enviando…',
+    okSesion: 'Enviada. La lección {n} quedó registrada y suma para el certificado.',
+    okLocal: 'Listo. La lección {n} quedó marcada en este navegador. Para que quede guardada y sume para el certificado, iniciá sesión y enviala de nuevo.',
+    ya: 'Enviaste esta lección el {f}.',
+    invita: 'Iniciá sesión para guardar tu avance y pedir el certificado al final:',
+    error: 'No se pudo enviar. Probá de nuevo en un rato.',
+    vencida: 'Tu sesión venció. Volvé a iniciar sesión.',
+    privacidad: 'Qué guardo', avisos: { cancelado: 'Cancelaste el inicio de sesión.', error: 'No se pudo iniciar sesión. Probá de nuevo.', vinculada: 'GitHub quedó vinculado a tu cuenta.', 'ya-vinculada': 'Esa cuenta de GitHub ya estaba vinculada a otra persona.' }
+  };
+  var raiz = (function () {
+    // raíz del sitio (con /en/ si corresponde), para el enlace a privacidad
+    var a = document.querySelector('a.navbar-brand');
+    return a ? a.href.replace(/index\.html$/, '') : '/living-documents/';
+  })();
+
+  // 1. Token que vuelve del inicio de sesión en el fragmento (#ld-token=…)
+  var aviso = '';
+  if (location.hash.indexOf('ld-') !== -1) {
+    var h = new URLSearchParams(location.hash.slice(1));
+    if (h.get('ld-token')) localStorage.setItem('ld-token', h.get('ld-token'));
+    aviso = h.get('ld-aviso') || '';
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  var token = localStorage.getItem('ld-token');
+
+  function api(metodo, ruta, cuerpo) {
+    return fetch(API + ruta, {
+      method: metodo,
+      headers: Object.assign({ Authorization: 'Bearer ' + token }, cuerpo ? { 'Content-Type': 'application/json' } : {}),
+      body: cuerpo ? JSON.stringify(cuerpo) : undefined
+    }).then(function (r) {
+      if (r.status === 401) { localStorage.removeItem('ld-token'); token = null; throw new Error('401'); }
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    });
+  }
+  function login(prov, extra) {
+    location.href = API + '/auth/' + prov + '?volver=' + encodeURIComponent(location.href.split('#')[0]) + (extra || '');
+  }
+  function el(tag, attrs, hijos) {
+    var e = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === 'text') e.textContent = attrs[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); }
+    (hijos || []).forEach(function (h) { if (h) e.appendChild(h); });
+    return e;
+  }
+  function botonesLogin() {
+    return el('span', { class: 'ld-logins' }, ['google', 'github'].map(function (p) {
+      return el('button', { type: 'button', class: 'btn btn-sm btn-outline-secondary', text: T.con + (p === 'google' ? 'Google' : 'GitHub'), onclick: function () { login(p); } });
+    }));
+  }
+  function fecha(iso) { return new Date(iso).toLocaleDateString(EN ? 'en-GB' : 'es-AR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+
+  // 2. Barra de navegación
+  function barra(yo) {
+    var nav = document.querySelector('#navbarCollapse .navbar-nav:last-of-type') || document.querySelector('.navbar-nav');
+    if (!nav) return;
+    var li = el('li', { class: 'nav-item dropdown ld-sesion' });
+    var menu = el('ul', { class: 'dropdown-menu dropdown-menu-end' });
+    var item = function (texto, fn) { menu.appendChild(el('li', {}, [el('a', { class: 'dropdown-item', href: '#', text: texto, onclick: function (e) { e.preventDefault(); fn(); } })])); };
+    var titulo;
+    if (yo) {
+      titulo = yo.nombre || (yo.cuentas[0] && yo.cuentas[0].usuario) || '👤';
+      var tieneGh = yo.cuentas.some(function (c) { return c.proveedor === 'github'; });
+      if (!tieneGh) item(T.vincular, function () { api('POST', '/api/vincular').then(function (r) { login('github', '&vincular=' + encodeURIComponent(r.codigo)); }); });
+      item(T.privacidad, function () { location.href = raiz + 'privacidad.html'; });
+      item(T.salir, function () { api('POST', '/api/salir').catch(function () {}).then(function () { localStorage.removeItem('ld-token'); location.reload(); }); });
+    } else {
+      titulo = T.login;
+      item(T.con + 'Google', function () { login('google'); });
+      item(T.con + 'GitHub', function () { login('github'); });
     }
-  });
-});
+    li.appendChild(el('a', { class: 'nav-link dropdown-toggle', href: '#', role: 'button', 'data-bs-toggle': 'dropdown', 'aria-expanded': 'false', text: titulo }));
+    li.appendChild(menu);
+    nav.appendChild(li);
+  }
+
+  // 3. Bloque de envío en cada lección: <div class="ld-envio" data-lesson="N"></div>
+  function bloques(yo) {
+    document.querySelectorAll('.ld-envio').forEach(function (caja) {
+      var n = caja.dataset.lesson, clave = 'ld-lesson-' + n;
+      var previo = yo && yo.envios[n];
+      var txt = el('textarea', { class: 'form-control', rows: '3', maxlength: '2000', 'aria-label': T.pregunta, placeholder: T.pregunta });
+      if (previo) txt.value = previo.respuesta || '';
+      var msj = el('p', { class: 'ld-msj', role: 'status' });
+      if (previo) msj.textContent = T.ya.replace('{f}', fecha(previo.creado));
+      else if (localStorage.getItem(clave) === '1') msj.textContent = T.okLocal.replace('{n}', n);
+      var btn = el('button', { type: 'button', class: 'btn btn-primary', text: previo ? T.reenviar : T.enviar });
+      btn.addEventListener('click', function () {
+        localStorage.setItem(clave, '1');
+        if (window.umami) window.umami.track('lesson-done', { lesson: n, lang: EN ? 'en' : 'es', sesion: token ? 'si' : 'no' });
+        if (!token) { msj.textContent = T.okLocal.replace('{n}', n); return; }
+        btn.disabled = true; btn.textContent = T.enviando;
+        api('POST', '/api/envios', { leccion: Number(n), respuesta: txt.value, lang: EN ? 'en' : 'es' })
+          .then(function () { msj.textContent = T.okSesion.replace('{n}', n); btn.textContent = T.reenviar; })
+          .catch(function (e) { msj.textContent = e.message === '401' ? T.vencida : T.error; btn.textContent = T.enviar; })
+          .then(function () { btn.disabled = false; });
+      });
+      caja.innerHTML = '';
+      caja.appendChild(txt);
+      caja.appendChild(el('div', { class: 'ld-acciones' }, [btn, el('a', { href: raiz + 'privacidad.html', class: 'ld-chico', text: T.privacidad })]));
+      caja.appendChild(msj);
+      if (!yo) caja.appendChild(el('p', { class: 'ld-chico' }, [document.createTextNode(T.invita + ' '), botonesLogin()]));
+    });
+  }
+
+  // 4. Página de privacidad: botón para borrar los datos propios
+  function borrado() {
+    var b = document.querySelector('.ld-borrar');
+    if (!b) return;
+    if (!token) { b.hidden = true; return; }
+    b.addEventListener('click', function () {
+      if (!confirm(b.dataset.confirmar)) return;
+      api('DELETE', '/api/yo').then(function () {
+        localStorage.removeItem('ld-token');
+        Object.keys(localStorage).forEach(function (k) { if (k.indexOf('ld-lesson-') === 0) localStorage.removeItem(k); });
+        b.replaceWith(el('p', { text: b.dataset.listo }));
+      }).catch(function () { alert(T.error); });
+    });
+  }
+
+  function arrancar(yo) {
+    barra(yo); bloques(yo); borrado();
+    if (aviso && T.avisos[aviso]) {
+      var a = el('div', { class: 'alert alert-info ld-aviso', role: 'status', text: T.avisos[aviso] });
+      var main = document.querySelector('main') || document.body;
+      main.insertBefore(a, main.firstChild);
+    }
+  }
+  if (token) api('GET', '/api/yo').then(arrancar).catch(function () { arrancar(null); });
+  else arrancar(null);
+})();
 </script>

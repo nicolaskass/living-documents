@@ -1,0 +1,34 @@
+---
+title: "What I store and why"
+---
+
+You can do the whole course without logging in. If you log in with Google or GitHub, I keep a little information to follow your progress and give you the certificate at the end.
+
+## If you log in
+
+- **Your name, your email and your GitHub username**, if you log in with GitHub. Google or GitHub hand them over when you accept. Your password never comes through here.
+- **What you send in each lesson:** the lesson number, whatever you write in the box (if anything) and the date.
+
+I use your email only for course matters, like the certificate. I don't share it with anyone or use it for advertising.
+
+## If you don't log in
+
+Your progress stays in your browser only. Nothing that identifies you reaches me.
+
+## Visits
+
+I count visits with [Umami](https://umami.is), running on my own server. It uses no cookies and stores no personal data. It only records how many people visit, which page, from which country and which site they came from (LinkedIn, for example).
+
+## Where it lives and for how long
+
+Everything stays on my own server, rented from Hetzner. I keep it while the course is active or until you ask me to delete it.
+
+## See, correct or delete your data
+
+You have the right to see, correct and delete your data (Argentine Personal Data Protection Law 25,326). To delete it now, while logged in:
+
+<button type="button" class="btn btn-outline-danger ld-borrar" data-confirmar="Delete your account, your submissions and your progress? This cannot be undone." data-listo="Done: your data has been deleted.">Delete my data</button>
+
+For anything else, write to me in the [course Discussions](https://github.com/nicolaskass/living-documents/discussions). If I don't answer, you can complain to Argentina's Agency for Access to Public Information, the authority that enforces the law.
+
+Controller: Nicolás Kass.
