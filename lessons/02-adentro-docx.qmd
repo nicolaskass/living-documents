@@ -1,0 +1,104 @@
+---
+title: "Lección 2 · Qué hay adentro de un .docx"
+leccion: 2
+tiempo: 15
+instalar: "Nada"
+evidencia:
+  tipo: texto
+  etiqueta: "Pegá un pedazo del document.xml donde aparezca una frase tuya"
+---
+
+## Para qué te sirve
+
+En la lección anterior viste que en Markdown el formato está a la vista. En esta vas a ver dónde lo esconde Word. Y vas a ver la diferencia en la que se apoya el resto del curso. Con un archivo de texto plano pueden trabajar otros programas, y con un `.docx`, casi ninguno.
+
+## Al terminar vas a poder
+
+**Explicar** por qué un programa como git no puede comparar dos `.docx`, y por qué sí puede comparar dos archivos de texto plano.
+
+## La idea
+
+Por dentro, un `.docx` es una carpeta comprimida en formato `.zip`, con varios archivos adentro. El texto está en uno que se llama `word/document.xml`, mezclado con etiquetas. Esta frase:
+
+> El muestreo de **marzo** se hizo en Punta Lara y en Isla Paulino.
+
+adentro de un `.docx` queda así (lo recorté un poco):
+
+```xml
+<w:r><w:t xml:space="preserve">El muestreo de</w:t></w:r>
+<w:r><w:t xml:space="preserve"> </w:t></w:r>
+<w:r><w:rPr><w:b /><w:bCs /></w:rPr><w:t xml:space="preserve">marzo</w:t></w:r>
+<w:r><w:t xml:space="preserve"> </w:t></w:r>
+<w:r><w:t xml:space="preserve">se hizo en Punta Lara y en Isla Paulino.</w:t></w:r>
+```
+
+La negrita de «marzo» es ese `<w:b />`. Y una sola frase quedó partida en cinco pedazos. Este `.docx` lo generé con un programa que escribe poco. Uno guardado por Word suele tener todavía más etiquetas.
+
+En Markdown, la misma frase es una línea:
+
+```markdown
+El muestreo de **marzo** se hizo en Punta Lara y en Isla Paulino.
+```
+
+### Por qué esa diferencia importa tanto
+
+Parece un detalle técnico, pero cambia lo que podés hacer. Un archivo de texto plano lo puede leer **cualquier programa**. Dos ejemplos reales, con dos carpetas iguales: una con dos informes en `.md` y otra con los mismos informes en `.docx`.
+
+**Buscar en todos tus archivos a la vez.** El comando `grep` busca un texto en una carpeta entera, en un instante:
+
+```
+$ grep -r "Punta Lara" informes/
+informes/abril.md:En abril volvimos a Punta Lara.
+informes/marzo.md:El muestreo de **marzo** se hizo en Punta Lara y en Isla Paulino.
+```
+
+Encontró la frase en los dos `.md`. En los `.docx` no encontró nada, aunque dicen lo mismo, porque el texto está comprimido adentro del `.zip`.
+
+**Ver exactamente qué cambió.** Cambié «Isla Paulino» por «Isla Martín García» en los dos archivos y le pedí a git que me mostrara la diferencia:
+
+```
+-El muestreo de **marzo** se hizo en Punta Lara y en Isla Paulino.
++El muestreo de **marzo** se hizo en Punta Lara y en Isla Martín García.
+
+Binary files a/marzo.docx and b/marzo.docx differ
+```
+
+Del `.md`, git te dice qué línea cambió y cómo. Del `.docx`, solo que «es distinto». Es lo mismo que te pasa a vos con `informe_final_v2.docx`: sabés que cambió algo, pero no qué.
+
+Con texto plano también podés reemplazar una palabra en cien archivos de una vez, contar cuántas veces citás a un autor, armar el `.docx` final o un PDF con un comando. Sobre un `.docx` hay que abrir Word, archivo por archivo.
+
+### ¿Y si se lo pido a una IA?
+
+Podés pedirle a una IA que busque en tus documentos, y a veces va a andar. Pero no es el mismo proceso. `grep` da siempre el mismo resultado, exacto, en un segundo y gratis. Una IA tiene que leer los documentos enteros cada vez que le preguntás. Eso cuesta mucho más, y la respuesta puede variar. Y las IA que trabajan con archivos de verdad, como las que se usan para programar, hacen su trabajo justamente con `grep` y comandos parecidos sobre texto plano, así que también a ellas les rinde más.
+
+## Ejercicio
+
+Vas a abrir un `.docx` tuyo por dentro. **Trabajá sobre una copia**, no sobre el original.
+
+1. Copiá un `.docx` cualquiera tuyo a una carpeta nueva.
+2. Cambiale la extensión de `.docx` a `.zip`:
+   - **Windows:** primero hacé que se vean las extensiones. En el Explorador de Windows 11, menú **Ver** (o **Vista**) **→ Mostrar → Extensiones de nombre de archivo**. En Windows 10, pestaña **Vista**, casilla **Extensiones de nombre de archivo**. Después renombrá el archivo y aceptá el aviso.
+   - **macOS:** renombralo en el Finder y, cuando pregunte, elegí **Usar .zip**.
+3. Abrí el `.zip`. En Windows se abre como una carpeta; en macOS, con doble clic se descomprime en una carpeta nueva.
+4. Entrá a la carpeta `word` y abrí `document.xml` con el Bloc de notas, con TextEdit o arrastrándolo al navegador.
+5. Buscá (`Ctrl + F` o `⌘ + F`) una frase de tu documento. Fijate en qué etiquetas quedó metida, y si encontrás una palabra en negrita, buscá el `<w:b`.
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Si el XML te resulta ilegible, pegale un pedazo a tu asistente de IA y preguntale: *«¿Qué significa cada etiqueta de este XML de Word?»*. Después buscá en tu archivo las etiquetas que te nombró.
+:::
+
+## Lo que cuesta
+
+Nada: un cambio de nombre y un rato mirando etiquetas. Lo único es que en Windows las extensiones vienen escondidas, y hay que mostrarlas una vez.
+
+## ¿La hiciste?
+
+Pegá un pedazo del `document.xml` donde aparezca una frase de tu documento. El corrector revisa que tenga una etiqueta de texto de Word (`<w:t`).
+
+::: ld-enviar
+:::
+
+## Para seguir
+
+La próxima lección completa Markdown: títulos, listas, enlaces, imágenes, tablas y notas al pie. Y vas a poder traer tu propio `.docx` y verlo convertido.
