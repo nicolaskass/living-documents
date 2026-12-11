@@ -1,0 +1,92 @@
+---
+title: "Lección 7 · Word como salida"
+leccion: 7
+tiempo: 20
+instalar: "Quarto"
+evidencia:
+  tipo: enlace
+  etiqueta: "Pegá el enlace a tu repositorio (github.com/tu-usuario/mi-informe)"
+---
+
+## Para qué te sirve
+
+Escribís en texto plano, pero tu director, la revista o la oficina de posgrado te piden un `.docx`. No hace falta volver a Word. El `.docx` se arma a partir de tu archivo, con el formato de una plantilla, cada vez que lo necesitás.
+
+## Al terminar vas a poder
+
+**Generar** un `.docx` con plantilla a partir de tu archivo en Markdown, y **convertir** un `.docx` tuyo a Markdown.
+
+## La idea
+
+Desde ahora, el `.docx` es una **salida**, algo que se genera como un PDF. Tu documento es el `.md`. Si hay que cambiar algo, lo cambiás en el `.md` y volvés a generar el `.docx`. Nunca editás el `.docx` a mano, porque la próxima vez que lo generes se pierde lo que le hayas hecho.
+
+El programa que lo arma se llama **Quarto**. Adentro trae **pandoc**, el mismo que en la lección 3 convertía tu `.docx` en el navegador.
+
+El formato viene de una **plantilla**: un `.docx` vacío donde están definidos los estilos (la letra del texto, la de los títulos, los márgenes, el tamaño de página). Quarto toma tu texto, le aplica esos estilos y te da el `.docx`. Para cambiar el formato de todo el documento, cambiás la plantilla y el texto queda igual.
+
+Para el curso armé una plantilla genérica: [plantilla.docx](https://nicolaskass.github.io/living-documents/assets/plantilla.docx). Es A4, con márgenes de 2,5 cm, el texto en Georgia y los títulos en Arial, en verde.
+
+## Ejercicio
+
+**Instalar.**
+
+1. Bajá Quarto de [quarto.org/docs/get-started](https://quarto.org/docs/get-started/) e instalalo.
+2. En VS Code, abrí tu repositorio `mi-informe` y una terminal (**Terminal → New Terminal**). Escribí `quarto --version`. Si responde con un número, está instalado. Si VS Code ya estaba abierto mientras instalabas, cerralo y abrilo de nuevo.
+
+**Generar el `.docx`.**
+
+3. Bajá [plantilla.docx](https://nicolaskass.github.io/living-documents/assets/plantilla.docx) y guardala en la carpeta del repositorio, al lado de `informe.md`.
+4. Agregá esto al principio de `informe.md`, con tu título. Si tu archivo empezaba con un título con `#`, borralo, porque ahora el título va acá.
+
+   ```yaml
+   ---
+   title: "Informe de campaña · abril"
+   format:
+     docx:
+       reference-doc: plantilla.docx
+   ---
+   ```
+
+   Ese bloque entre las dos líneas de guiones se llama **encabezado YAML**. No es parte del texto. Le dice a Quarto el título y cómo armar el documento.
+5. En la terminal, escribí:
+
+   ```
+   quarto render informe.md
+   ```
+
+   Aparece `informe.docx` en la carpeta. Abrilo en Word. Tiene tu texto con el formato de la plantilla, con la tabla y las notas al pie en su lugar.
+6. Cambiá algo en `informe.md`, guardá y volvé a correr `quarto render informe.md`. El `.docx` se arma de nuevo con el cambio. En Windows, si Word lo tiene abierto, cerralo antes, porque si no Quarto no lo puede reemplazar.
+7. Hacé un commit con `informe.md`, `plantilla.docx` e `informe.docx`, y apretá **Sync Changes**.
+
+**Con un documento tuyo (optativo).** Copiá un `.docx` tuyo a la carpeta y, en la terminal:
+
+```
+quarto pandoc mi-documento.docx -s -o mi-documento.md --extract-media=img
+```
+
+Con `-s`, el título del documento queda en un encabezado YAML al principio del `.md`. Con `--extract-media=img`, las imágenes salen del `.docx` y quedan en la carpeta `img/media`, así que esta vez sí se ven. Después agregá al encabezado que ya tiene el `.md` las líneas `format:` del paso 4 (sin repetir las líneas de guiones) y generá el `.docx` con la plantilla.
+
+::: {.callout-note}
+## Tu propia plantilla
+Si tu facultad o la revista tiene una plantilla en Word, podés usarla. Lo que cuenta son los **estilos**, y el texto que tenga adentro se ignora. Abrí `plantilla.docx` en Word y, en el panel de estilos, modificá **Normal**, **Texto independiente** (el que pandoc usa para los párrafos), **Título 1**, **Título 2** y los que quieras, con clic derecho → **Modificar**. Guardala con otro nombre y poné ese nombre en `reference-doc:`.
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Si `quarto render` muestra un error, copialo y pegáselo a tu asistente de IA junto con el encabezado de tu archivo: *«Uso Quarto para generar un .docx desde este Markdown y me dio este error. ¿Qué está mal?»*. Muchas veces es un espacio de más en el encabezado, porque la sangría importa.
+:::
+
+## Lo que cuesta
+
+Dos cosas. Los comentarios y el control de cambios de Word no pasan bien a Markdown: al convertir, pandoc acepta los cambios pendientes y deja afuera los comentarios, así que conviene resolverlos antes. Y la plantilla lleva un rato la primera vez, pero después sirve para todos tus documentos.
+
+## ¿La hiciste?
+
+Pegá el enlace a tu repositorio. El corrector revisa que sea tuyo y que tenga un archivo `.docx`. Necesitás tener GitHub vinculado, como en la lección 4.
+
+::: ld-enviar
+:::
+
+## Para seguir
+
+Markdown y Word no son las únicas opciones. En la próxima lección generás el mismo documento como PDF y como página web, y ves cuándo conviene cada formato.
