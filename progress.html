@@ -6,6 +6,7 @@
   var API = 'https://livingdocs.t3.com.ar';
   var EN = (document.documentElement.lang || '').indexOf('en') === 0;
   var T = EN ? {
+    copiar: 'Copy', copiado: 'Copied',
     login: 'Log in', salir: 'Log out', con: 'Continue with ', vincular: 'Link GitHub',
     pregunta: 'What are you taking away from this lesson? (optional)',
     enviar: 'Send', reenviar: 'Send again', enviando: 'Sending…',
@@ -24,6 +25,7 @@
     seguir: 'You are on lesson {n} →',
     privacidad: 'What I store', avisos: { cancelado: 'Login cancelled.', error: 'Login failed. Try again.', vinculada: 'GitHub linked to your account.', 'ya-vinculada': 'That GitHub account was already linked to another person.' }
   } : {
+    copiar: 'Copiar', copiado: 'Copiado',
     login: 'Iniciar sesión', salir: 'Salir', con: 'Seguir con ', vincular: 'Vincular GitHub',
     pregunta: '¿Qué te llevás de esta lección? (opcional)',
     enviar: 'Enviar', reenviar: 'Enviar de nuevo', enviando: 'Enviando…',
@@ -176,6 +178,31 @@
     var li = document.querySelector('.ld-curva li[data-lesson="' + n + '"]');
     if (li) li.classList.add('ld-hecha');
   }
+  // Recuadros «¿Necesitás ayuda?» (🤖): la frase para el asistente, en una caja con botón de copiar
+  function prompts() {
+    document.querySelectorAll('.callout em').forEach(function (em) {
+      var cab = em.closest('.callout').querySelector('.callout-title-container, .callout-header');
+      if (!cab || cab.textContent.indexOf('🤖') < 0) return;
+      var m = em.textContent.trim().match(/^[«"“]([\s\S]+?)[»"”]\.?$/);
+      if (!m) return;
+      var frase = m[1].trim();
+      var b = el('button', { type: 'button', class: 'btn btn-sm btn-outline-secondary ld-copiar', text: T.copiar });
+      b.addEventListener('click', function () {
+        var listo = function () { b.textContent = T.copiado; setTimeout(function () { b.textContent = T.copiar; }, 2000); };
+        var aMano = function () {   // plan B: navegadores sin permiso para el portapapeles
+          var t = el('textarea', { class: 'visually-hidden' }); t.value = frase; document.body.appendChild(t);
+          t.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          t.remove(); if (ok) listo();
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(frase).then(listo, aMano); else aMano();
+      });
+      var caja = el('span', { class: 'ld-prompt' }, [el('span', { class: 'ld-prompt-texto', text: frase }), b]);
+      var sig = em.nextSibling;
+      em.replaceWith(caja);
+      if (sig && sig.nodeType === 3) sig.textContent = sig.textContent.replace(/^[\s.]+/, ' ');
+    });
+  }
+
   function recorrido(yo) {
     var hechas = {};
     Object.keys(localStorage).forEach(function (k) { if (k.indexOf('ld-lesson-') === 0 && localStorage.getItem(k) === '1') hechas[k.slice(10)] = 1; });
@@ -214,7 +241,7 @@
   }
 
   function arrancar(yo) {
-    barra(yo); bloques(yo); recorrido(yo); borrado();
+    barra(yo); bloques(yo); recorrido(yo); borrado(); prompts();
     if (aviso && T.avisos[aviso]) {
       var a = el('div', { class: 'alert alert-info ld-aviso', role: 'status', text: T.avisos[aviso] });
       var main = document.querySelector('main') || document.body;
