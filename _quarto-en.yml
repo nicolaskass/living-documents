@@ -4,14 +4,16 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: lessons/00-donde-estas.qmd
-        text: "Lesson 0"
-      - href: lessons/01-texto-plano.qmd
-        text: "Lesson 1"
-      - href: lessons/02-adentro-docx.qmd
-        text: "Lesson 2"
-      - href: lessons/03-markdown-completo.qmd
-        text: "Lesson 3"
+      - text: "Lessons"
+        menu:
+          - href: lessons/00-donde-estas.qmd
+            text: "0 · Where you are"
+          - href: lessons/01-texto-plano.qmd
+            text: "1 · You already write plain text"
+          - href: lessons/02-adentro-docx.qmd
+            text: "2 · What's inside a .docx"
+          - href: lessons/03-markdown-completo.qmd
+            text: "3 · Full Markdown"
   page-footer:
     center:
       - text: "What I store"

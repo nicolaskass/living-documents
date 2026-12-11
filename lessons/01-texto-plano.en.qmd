@@ -32,7 +32,7 @@ In Word, formatting is hidden. You select a word, press the bold button and the 
 | `[text](https://example.org)` | a [link](https://example.org) |
 | `> quote` | an indented quote |
 
-You don't need to memorize them. With these seven you can write most of a report, and you'll learn the rest in lesson 3.
+You don't need to memorize them. With these seven you can write most of a message or a note, and you'll learn the rest in lesson 3.
 
 You'll find them on GitHub, Reddit, Discord, Obsidian and Notion, which understand Markdown with some differences between them.
 

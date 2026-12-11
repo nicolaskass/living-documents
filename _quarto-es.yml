@@ -3,14 +3,16 @@ website:
     left:
       - href: index.qmd
         text: Inicio
-      - href: lessons/00-donde-estas.qmd
-        text: "Lección 0"
-      - href: lessons/01-texto-plano.qmd
-        text: "Lección 1"
-      - href: lessons/02-adentro-docx.qmd
-        text: "Lección 2"
-      - href: lessons/03-markdown-completo.qmd
-        text: "Lección 3"
+      - text: "Lecciones"
+        menu:
+          - href: lessons/00-donde-estas.qmd
+            text: "0 · Dónde estás"
+          - href: lessons/01-texto-plano.qmd
+            text: "1 · Ya escribís texto plano"
+          - href: lessons/02-adentro-docx.qmd
+            text: "2 · Qué hay adentro de un .docx"
+          - href: lessons/03-markdown-completo.qmd
+            text: "3 · Markdown completo"
   page-footer:
     center:
       - text: "Qué guardo"

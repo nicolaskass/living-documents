@@ -31,7 +31,7 @@ En Word, el formato está escondido: marcás una palabra, apretás el botón de 
 | `[texto](https://ejemplo.org)` | un [enlace](https://ejemplo.org) |
 | `> cita` | una cita, con sangría |
 
-No hace falta memorizarlas. Con estas siete escribís la mayor parte de un informe, y el resto aparece en la lección 3.
+No hace falta memorizarlas. Con estas siete escribís la mayor parte de un mensaje o una nota, y el resto aparece en la lección 3.
 
 Las vas a encontrar en GitHub, Reddit, Discord, Obsidian y Notion, que entienden Markdown con algunas diferencias entre ellos.
 
