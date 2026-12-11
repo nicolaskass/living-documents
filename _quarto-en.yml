@@ -24,6 +24,8 @@ website:
             text: "7 · Word as an output"
           - href: lessons/08-mas-alla-markdown.qmd
             text: "8 · Beyond Markdown"
+          - href: lessons/09-colaborar.qmd
+            text: "9 · Collaborate"
   page-footer:
     center:
       - text: "What I store"
@@ -41,6 +43,6 @@ lecciones:
   - { num: 6, zona: 2, archivo: "06-en-tu-compu", titulo: "On your computer" }
   - { num: 7, zona: 2, archivo: "07-word-salida", titulo: "Word as an output" }
   - { num: 8, zona: 2, archivo: "08-mas-alla-markdown", titulo: "Beyond Markdown" }
-  - { num: 9, zona: 2, titulo: "Collaborate" }
+  - { num: 9, zona: 2, archivo: "09-colaborar", titulo: "Collaborate" }
   - { num: 10, zona: 3, titulo: "Numbers come from the analysis" }
   - { num: 11, zona: 3, titulo: "Your own site or book" }

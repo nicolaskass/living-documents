@@ -1,0 +1,93 @@
+---
+title: "Lección 9 · Colaborar"
+leccion: 9
+tiempo: 20
+instalar: "Nada"
+evidencia:
+  tipo: enlace
+  etiqueta: "Pegá el enlace a tu pull request (github.com/nicolaskass/living-documents/pull/…)"
+---
+
+## Para qué te sirve
+
+Casi nada se escribe solo y suele haber coautores, un director o revisores. En esta lección ves las dos formas de trabajar con otros. Con quien también usa git, le proponés cambios en su repositorio. Con quien sigue en Word, le mandás un `.docx`, te lo devuelve corregido y traés sus cambios a tu texto plano.
+
+## Al terminar vas a poder
+
+**Proponer** un cambio en un repositorio ajeno con un pull request, e **integrar** las correcciones de alguien que trabaja en Word.
+
+## La idea
+
+### Proponer un cambio: el pull request
+
+En un repositorio ajeno no podés hacer commits, porque no es tuyo. Lo que hacés es una propuesta. GitHub copia el repositorio a tu cuenta (esa copia se llama **fork**), hacés el cambio en tu copia y le pedís al dueño que lo sume al suyo. Ese pedido es un **pull request**.
+
+El dueño ve el diff de tu propuesta, puede dejarte comentarios en una línea concreta, como los comentarios al margen de Word, y cuando le parece bien, la acepta con un botón. Es la forma habitual de contribuir al software libre en GitHub, y sirve igual para un documento con coautores.
+
+### Con quien sigue en Word
+
+No hace falta que tu director aprenda git. El recorrido es este:
+
+1. Generás el `.docx` con Quarto, como en la lección 7, y se lo mandás.
+2. Lo corrige con el **control de cambios** de Word activado y te lo devuelve.
+3. Lo pasás a Markdown con pandoc, encima de tu `informe.md`. Pandoc acepta todas las marcas del control de cambios: los cambios llegan aplicados, como texto común.
+4. VS Code te muestra el diff: cada cambio de tu director, al lado de tu versión. Con la flechita de la lección 6 decidís cuáles quedan y cuáles no.
+
+Así se ve en el diff una corrección, después de pasarla por pandoc. Tu director cambió 75 por 77 y agregó una oración:
+
+```diff
+-Volvimos a Punta Lara y a Isla Paulino.
+-Contamos 75 individuos en total.
++Volvimos a Punta Lara y a Isla Paulino. Contamos 77 individuos en total. Faltan los datos del pajonal.
+```
+
+Las dos líneas de arriba quedaron en una sola: eso lo hizo pandoc, no tu director. En la segunda parte del ejercicio está todo lo que cambia pandoc por su cuenta.
+
+## Ejercicio
+
+**Primera parte: tu nombre en la lista de egresados.** El repositorio de este curso tiene una carpeta `egresados` con un archivo de texto por persona.
+
+1. Entrá a [github.com/nicolaskass/living-documents](https://github.com/nicolaskass/living-documents) y abrí la carpeta `egresados`.
+2. Apretá **Add file → Create new file**. Como el repositorio no es tuyo, GitHub te avisa que tu cambio va a ir a una copia en tu cuenta, que es el fork. Si te pide hacerlo antes de seguir, apretá **Fork this repository**.
+3. Llamá al archivo con tu usuario de GitHub, terminado en `.txt` (por ejemplo `tu-usuario.txt`), y escribí adentro tu nombre como querés que aparezca. Arriba del nombre tiene que figurar la carpeta `egresados`; si no está, escribí `egresados/` antes del nombre.
+4. Apretá **Commit changes…** y después **Propose changes**.
+5. En la página siguiente, apretá **Create pull request**, escribí un mensaje corto si querés, y otra vez **Create pull request**.
+6. Copiá la dirección de la página del pull request. Cuando lo acepte, vas a ver tu archivo en la carpeta `egresados`.
+
+**Segunda parte: una corrección desde Word (optativa).** Hacela con alguien de verdad, o haciendo vos de director.
+
+1. Hacé un commit de todo lo que tengas, para tener a dónde volver.
+2. Generá el `.docx` con `quarto render informe.md --to docx` y mandáselo a alguien que lo corrija en Word con el control de cambios activado (**Revisar → Control de cambios**).
+3. Guardá el que te devuelve en la carpeta del repositorio, por ejemplo como `informe-corregido.docx`, y en la terminal escribí:
+
+   ```
+   quarto pandoc informe-corregido.docx -s --wrap=none -o informe.md
+   ```
+
+4. En el panel de git de VS Code, apretá `informe.md`. Vas a ver cada cambio. Los que querés, dejalos. Los que no, deshacelos con la flechita entre las dos columnas.
+5. Hacé un commit con un mensaje como «Integro las correcciones de la directora».
+
+::: {.callout-warning}
+## Lo que pandoc cambia de más
+Al volver de Word, pandoc escribe el Markdown a su manera. Saca las comillas del título, junta en una línea las oraciones de un mismo párrafo, escribe las tablas con otra sintaxis (se ven igual en el documento) y, sobre todo, reemplaza el encabezado YAML por uno que solo tiene el título: el `format:` con tu plantilla desaparece. Esos cambios también aparecen en el diff, mezclados con los de tu director, y los deshacés con la flechita como cualquier otro, empezando por el encabezado. Los comentarios al margen tampoco pasan, así que leelos en Word antes de convertir.
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Si el diff tiene muchos cambios y no sabés cuáles son de tu director, copialo y pegáselo a tu asistente de IA: *«Este diff mezcla correcciones de contenido con cambios de formato. ¿Cuáles cambian lo que dice el texto?»*. Después decidí vos en VS Code qué queda. Si el texto es inédito o confidencial, no lo pegues en un servicio externo.
+:::
+
+## Lo que cuesta
+
+El ida y vuelta con Word tiene fricción. Hay que pedirle al otro que use el control de cambios, convertir y separar las correcciones del ruido de formato, y resolver los comentarios a mano. Con dos o tres coautores en Word se vuelve trabajoso. Por eso vale la pena mostrarles el flujo de GitHub: quizás alguno se anime a corregir directamente con un pull request.
+
+## ¿La hiciste?
+
+Pegá el enlace a tu pull request. El corrector revisa que sea un pull request al repositorio del curso y que lo hayas abierto vos. No hace falta esperar a que lo acepte. Necesitás tener GitHub vinculado, como en la lección 4.
+
+::: ld-enviar
+:::
+
+## Para seguir
+
+En la próxima lección los números de tu texto dejan de copiarse a mano y salen directamente del análisis de los datos.
