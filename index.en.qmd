@@ -1,7 +1,43 @@
 ---
 title: "Living documents"
+subtitle: "A free course on writing your research documents in plain text, with git and Quarto"
+translated-from: 17c68f1
+toc: false
 ---
 
-*Test site. The real content isn't here yet.*
+`report_final.docx`, `report_final_v2.docx`, `report_final_corrected_JM.docx`. If you've ever opened three files to find out which one was the latest, or redrawn a chart by hand because one data point changed, this course is for you.
 
-A living document is written once, takes its numbers from the data and remembers its history.
+I'm not asking you to give up Word. Your supervisor, your journal or your boss will keep getting a `.docx`, and what changes is where it comes from.
+
+[Start with lesson 0 →](lessons/00-donde-estas.qmd){.btn .btn-primary}
+
+## What a living document is
+
+It's a document that:
+
+- **is written once and comes out in many formats:** the `.docx`, the PDF and the web page all come from the same file;
+- **takes its numbers from the data:** if a data point changes, the number in the text changes;
+- **redraws its charts:** with new data, the figure is rebuilt on its own;
+- **turns into other pieces too:** a presentation, a site or a book, from the same content;
+- **remembers its history:** every version, who changed what and why, and how to go back.
+
+By the end of the course, your document does all five.
+
+## The 12 lessons
+
+::: ld-mapa
+:::
+
+Each lesson has a short exercise, 10 to 30 minutes long. The whole course takes about four hours, at your own pace. The first six need nothing installed and run in the browser. After that you install git, VS Code and Quarto, and in lesson 10, R (or Python, if you already use it).
+
+## How it works
+
+- **Every lesson ends with a submission.** An automatic check tells you what's right and what's missing. There's no grade and nobody marks it by hand.
+- **If you want a certificate, log in** with Google or GitHub. Your progress is saved and, when you finish lesson 11, you get a certificate of completion. You can do everything without logging in too, and your progress stays in your browser.
+- **If you get stuck, ask an AI.** It's part of the method, and each lesson tells you what to ask it. If that isn't enough, ask in the [course Discussions](https://github.com/nicolaskass/living-documents/discussions).
+
+## Who made it
+
+I'm Nicolás Kass, a biologist who has taught at the Universidad Nacional de La Plata (Argentina) since 2010. I write my papers, my thesis and my classes in plain text, and I made this course for people who want to do the same without a computing background.
+
+The course is free. The lessons are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you can use and adapt them if you credit the source, but you can't sell them. The example code is MIT-licensed: copy it into your thesis without asking. The data I keep is explained in [What I store and why](privacidad.qmd).
