@@ -214,6 +214,11 @@
     while (hechas[sig]) sig++;
     var enlace = function (k) { var a = document.querySelector('.ld-curva li[data-lesson="' + k + '"] a'); return a ? a.href : null; };
     var texto = null, destino = null;
+    if (caja.dataset.inicio) {   // portada: si ya empezaste, el enlace a la que sigue
+      if (Object.keys(hechas).length && sig < 12) { texto = T.seguir.replace('{n}', sig); destino = enlace(sig); }
+      if (texto && destino) caja.appendChild(el('a', { class: 'alert alert-light d-block ld-aviso-recorrido', href: destino, text: texto }));
+      return;
+    }
     if (!yo && n > 0 && !hechas[0]) { texto = T.empezar; destino = enlace(0); }
     else if (yo && sig !== n && sig < 12) { texto = T.seguir.replace('{n}', sig); destino = enlace(sig); }
     if (texto && destino) caja.appendChild(el('a', { class: 'alert alert-light d-block ld-aviso-recorrido', href: destino, text: texto }));

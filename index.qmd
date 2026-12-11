@@ -1,7 +1,42 @@
 ---
 title: "Documentos vivos"
+subtitle: "Un curso gratuito para escribir tus documentos de investigación en texto plano, con git y Quarto"
+toc: false
 ---
 
-*Sitio de prueba. El contenido real todavía no está.*
+`informe_final.docx`, `informe_final_v2.docx`, `informe_final_corregido_JM.docx`. Si alguna vez abriste tres archivos para saber cuál era el último, o rehiciste un gráfico a mano porque cambió un dato, este curso es para vos.
 
-Un documento vivo se escribe una vez, toma sus números de los datos y recuerda su historia.
+No te pido que dejes Word. Tu director, tu revista o tu jefa van a seguir recibiendo un `.docx`, y lo que cambia es de dónde sale.
+
+[Empezar por la lección 0 →](lessons/00-donde-estas.qmd){.btn .btn-primary}
+
+## Qué es un documento vivo
+
+Es un documento que:
+
+- **se escribe una vez y sale en muchos formatos:** del mismo archivo salen el `.docx`, el PDF y la página web;
+- **toma los números de los datos:** si cambia un dato, cambia el número en el texto;
+- **rehace sus gráficos:** con datos nuevos, la figura se vuelve a armar sola;
+- **da origen a otras piezas:** una presentación, un sitio o un libro, con el mismo contenido;
+- **recuerda su historia:** cada versión, quién cambió qué y por qué, y cómo volver atrás.
+
+Al terminar el curso, tu documento hace las cinco cosas.
+
+## Las 12 lecciones
+
+::: ld-mapa
+:::
+
+Cada lección tiene un ejercicio corto, de 10 a 30 minutos. Todo el curso lleva unas cuatro horas, y lo hacés a tu ritmo. Las seis primeras no piden instalar nada y se hacen en el navegador. Después instalás git, VS Code y Quarto, y en la lección 10, R (o Python, si ya lo usás).
+
+## Cómo funciona
+
+- **Cada lección termina con un envío.** Una corrección automática te dice qué está bien y qué falta. No hay nota ni nadie que corrija a mano.
+- **Si querés certificado, iniciá sesión** con Google o con GitHub. Tu avance queda guardado y, al terminar la 11, recibís una constancia. Sin sesión podés hacer todo igual, y el avance queda en tu navegador.
+- **Si te trabás, consultá a una IA.** Es parte del método, y cada lección te dice qué preguntarle. Si no alcanza, preguntá en las [Discussions del curso](https://github.com/nicolaskass/living-documents/discussions).
+
+## Quién lo hace
+
+Soy Nicolás Kass, biólogo y docente en la Universidad Nacional de La Plata desde 2010. Escribo mis papers, mi tesis y mis clases en texto plano, y armé este curso para quien quiere lo mismo sin venir de la informática.
+
+El curso es gratis. Las lecciones tienen licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es): podés usarlas y adaptarlas citando la fuente, pero no venderlas. El código de ejemplo tiene licencia MIT: copialo a tu tesis sin preguntar. Qué datos guardo, en [Qué guardo y para qué](privacidad.qmd).

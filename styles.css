@@ -24,6 +24,12 @@
 .ld-actual { display: flex; align-items: center; gap: .3rem; }
 .ld-actual .ld-num { border-color: #2780e3; background: #2780e3; color: #fff; }
 .ld-aca { font-size: .8rem; color: #2780e3; font-weight: 600; }
+/* Portada: el mapa con títulos */
+.ld-mapa { gap: 1rem 2.5rem; margin: 1rem 0; }
+.ld-mapa .ld-zona-2, .ld-mapa .ld-zona-3 { transform: none; }
+.ld-mapa ol { flex-direction: column; gap: .45rem; }
+.ld-mapa .ld-paso a { display: flex; align-items: center; gap: .55rem; color: inherit; }
+.ld-mapa .ld-paso a:hover .ld-titulo { color: #2780e3; }
 .ld-datos { color: #6c757d; font-size: .9rem; margin: .2rem 0 1rem; }
 .ld-aviso-recorrido { text-decoration: none; margin-bottom: 1rem; }
 .ld-corto { max-width: 12rem; }

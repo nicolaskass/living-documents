@@ -16,6 +16,8 @@
 --   * `::: ld-taller` (adentro, opcional, un bloque de código con el texto inicial)
 --     -> editor de Markdown con vista previa (lo completa assets/taller.js).
 --     Con `docx="si"` suma el botón para traer un .docx.
+--   * `::: ld-mapa` + `:::`  -> en la portada, las 12 lecciones por zona, con título
+--     (progress.html marca las hechas y ofrece seguir donde quedaste).
 
 local meta = {}
 
@@ -75,6 +77,30 @@ local function curva(n)
   return pandoc.RawBlock('html', table.concat(partes, '\n'))
 end
 
+local function mapa()
+  local partes = { '<nav class="ld-curva ld-mapa" aria-label="' .. (en() and 'Lessons' or 'Lecciones') .. '">' }
+  local nombres = en() and ZONAS.en or ZONAS.es
+  for z = 1, 3 do
+    local items = {}
+    for _, l in ipairs(meta.lecciones or {}) do
+      if (tonumber(txt(l.zona)) or 1) == z then
+        local k = txt(l.num)
+        table.insert(items, string.format(
+          '<li class="ld-paso" data-lesson="%s"><a href="lessons/%s.html"><span class="ld-num">%s</span><span class="ld-titulo">%s</span></a></li>',
+          esc(k), esc(txt(l.archivo)), esc(k), esc(txt(l.titulo))))
+      end
+    end
+    if #items > 0 then
+      table.insert(partes, '<div class="ld-zona ld-zona-' .. z .. '"><span class="ld-zona-nombre">' .. esc(nombres[z]) .. '</span><ol>')
+      table.insert(partes, table.concat(items, '\n'))
+      table.insert(partes, '</ol></div>')
+    end
+  end
+  table.insert(partes, '</nav>')
+  table.insert(partes, '<div class="ld-recorrido" data-inicio="1"></div>')
+  return pandoc.RawBlock('html', table.concat(partes, '\n'))
+end
+
 local function evidencia()
   local e = meta.evidencia or {}
   return txt(e.tipo) ~= '' and txt(e.tipo) or 'texto', txt(e.etiqueta)
@@ -87,6 +113,9 @@ local function Div(d)
     return pandoc.RawBlock('html', string.format(
       '<div class="ld-envio" data-lesson="%s" data-tipo="%s" data-etiqueta="%s"></div>',
       esc(n), esc(tipo), esc(etiqueta)))
+  end
+  if d.classes:includes('ld-mapa') then
+    return mapa()
   end
   if d.classes:includes('ld-taller') then
     local inicial = ''
