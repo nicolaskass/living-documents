@@ -1,0 +1,128 @@
+---
+title: "Lección 10 · Los números salen del análisis"
+leccion: 10
+engine: markdown
+tiempo: 30
+instalar: "R (o Python)"
+evidencia:
+  tipo: enlace
+  etiqueta: "Pegá el enlace a tu repositorio (github.com/tu-usuario/mi-informe)"
+---
+
+## Para qué te sirve
+
+En un informe hecho en Word, los números se copian a mano desde el análisis: el total de individuos, un promedio, una figura pegada como imagen. Si aparece un dato nuevo o corregís uno, hay que rehacer el análisis y salir a buscar cada número por el texto. El que se escapa queda mal sin que nadie lo note. En esta lección los números del texto y los gráficos se calculan a partir de los datos cada vez que generás el documento.
+
+## Al terminar vas a poder
+
+**Vincular** un análisis en R (o en Python) con el texto, para que los números y los gráficos se actualicen cuando cambian los datos.
+
+## La idea
+
+Un archivo `.qmd` es un Markdown que, además de texto, puede tener **código**. Cuando le pedís a Quarto que genere el documento, primero corre el código y después pone los resultados en su lugar.
+
+El código va en dos lugares. Un **bloque** de código, entre tres comillas invertidas, hace el trabajo pesado. Lee los datos, calcula y dibuja un gráfico. Y un **número en línea**, entre comillas invertidas simples, mete un resultado en medio de una oración. En R se escribe así:
+
+```` markdown
+```{r}
+#| include: false
+pinguinos <- read.csv("pinguinos.csv")
+```
+
+Medimos `r nrow(pinguinos)` pingüinos.
+````
+
+En el `.docx` dice «Medimos 344 pingüinos.». El 344 sale de contar las filas del archivo de datos. Si mañana el archivo tiene una fila más, el documento dice 345 la próxima vez que lo generes. La línea `#| include: false` le dice a Quarto que corra el bloque pero que no lo muestre en el documento.
+
+Los datos son los de los pingüinos de la península antártica ([palmerpenguins](https://allisonhorst.github.io/palmerpenguins/), de dominio público): 344 pingüinos de tres especies, con su isla, las medidas del pico y la aleta, el peso, el sexo y el año. Es un `.csv`, una tabla en texto plano: cada renglón es un pingüino y las columnas van separadas por comas. Lo podés abrir con VS Code o con Excel.
+
+No hace falta saber programar en R para esta lección. Alcanza con copiar los bloques y entender qué número sale de cada uno.
+
+## Ejercicio
+
+1. **Instalá R.** Bajalo de [cran.r-project.org](https://cran.r-project.org) (*Download R for Windows → base*, o *Download R for macOS* y el instalador que corresponde a tu Mac: Apple silicon o Intel) e instalalo con las opciones que trae.
+2. Abrí R y, en la consola, escribí esto y apretá Enter. Eso instala lo que Quarto necesita para correr código de R:
+
+   ```
+   install.packages("rmarkdown")
+   ```
+
+   Si te pregunta de qué servidor bajar los paquetes, elegí cualquiera (el primero, *0-Cloud*, anda bien). Si pregunta si querés usar una biblioteca personal, decí que sí. Después cerrá R; si pregunta si guarda el espacio de trabajo, decí que no.
+
+3. Bajá [pinguinos.csv](https://nicolaskass.github.io/living-documents/assets/pinguinos.csv) y guardalo en la carpeta de tu repositorio de la lección 6.
+4. En VS Code, creá un archivo nuevo, `pinguinos.qmd`, con este contenido:
+
+   ```` markdown
+   ---
+   title: "Pingüinos de Palmer"
+   format: docx
+   ---
+
+   ```{r}
+   #| include: false
+   pinguinos <- read.csv("pinguinos.csv")
+   papua <- pinguinos[pinguinos$species == "Gentoo", ]
+   ```
+
+   Medimos `r nrow(pinguinos)` pingüinos de tres especies. Los `r nrow(papua)` papúa pesaron en promedio `r round(mean(papua$body_mass_g, na.rm = TRUE))` g.
+
+   ```{r}
+   #| echo: false
+   #| fig-cap: "Peso según la especie."
+   boxplot(body_mass_g ~ species, data = pinguinos, xlab = "", ylab = "Peso (g)")
+   ```
+   ````
+
+5. Si VS Code estaba abierto mientras instalabas R, cerralo y abrilo de nuevo para que lo encuentre. En la terminal de VS Code, escribí `quarto render pinguinos.qmd` y abrí el `pinguinos.docx`. Tiene que decir «Medimos 344 pingüinos de tres especies. Los 124 papúa pesaron en promedio 5076 g.», con un gráfico abajo.
+6. Ahora llegan datos nuevos: un papúa más. Abrí `pinguinos.csv` en VS Code, andá al final del archivo, al renglón vacío de abajo de todo, y pegá esto:
+
+   ```
+   "Gentoo","Biscoe",50.1,15.2,222,6100,"male",2010
+   ```
+
+7. Volvé a generar el documento (en Windows, cerrá antes el `.docx` en Word). Ahora dice 345 pingüinos, 125 papúa y 5084 g, y el gráfico se dibujó de nuevo con el dato nuevo, sin que toques el texto.
+8. Hacé un commit con `pinguinos.qmd` y `pinguinos.csv` y sincronizá (*Sync Changes*). El `.docx` lo podés subir o no, porque se genera de nuevo cuando quieras.
+
+::: {.callout-note collapse="true"}
+## ¿Usás Python?
+Lo mismo se hace en Python. En vez de R, instalá Python ([python.org](https://www.python.org/downloads/)) y, en la terminal, `py -m pip install jupyter pandas matplotlib` en Windows o `pip3 install jupyter pandas matplotlib` en macOS (con el instalador de python.org). Salteá el paso 2 y, en el paso 4, usá estos bloques en lugar de los de R:
+
+```` markdown
+```{python}
+#| include: false
+import pandas as pd
+pinguinos = pd.read_csv("pinguinos.csv")
+papua = pinguinos[pinguinos["species"] == "Gentoo"]
+```
+
+Medimos `{python} len(pinguinos)` pingüinos de tres especies. Los `{python} len(papua)` papúa pesaron en promedio `{python} round(papua["body_mass_g"].mean())` g.
+
+```{python}
+#| echo: false
+#| fig-cap: "Peso según la especie."
+pinguinos.boxplot(column="body_mass_g", by="species", grid=False, ylabel="Peso (g)");
+```
+````
+
+El resto del ejercicio es igual.
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Como el análisis y el texto son archivos de texto plano, un asistente de IA los puede leer enteros. Pegale el renglón de encabezado del `.csv` y pedile la línea que te falta: *«Tengo un .csv con estas columnas. Escribime un número en línea de R para Quarto que dé el largo promedio del pico de los papúa, redondeado a un decimal.»*. Revisá el número que da contra uno que conozcas antes de dejarlo en el texto.
+:::
+
+## Lo que cuesta
+
+Hay que instalar R o Python y aprender lo mínimo para leer un bloque de código. Cuando el código falla, el documento no se genera y el error aparece en la terminal, casi siempre en inglés. La primera vez lleva más tiempo que copiar el número a mano, pero lo recuperás cuando cambian los datos.
+
+## ¿La hiciste?
+
+Pegá el enlace a tu repositorio. El corrector revisa que tenga un `.csv` y un `.qmd` con al menos un número en línea, de R o de Python.
+
+::: ld-enviar
+:::
+
+## Para seguir
+
+Tu documento ya toma los números de los datos. En la última lección lo publicás como un sitio web y le sumás las citas de Zotero.

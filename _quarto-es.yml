@@ -25,6 +25,8 @@ website:
             text: "8 · Más allá de Markdown"
           - href: lessons/09-colaborar.qmd
             text: "9 · Colaborar"
+          - href: lessons/10-numeros-analisis.qmd
+            text: "10 · Los números salen del análisis"
   page-footer:
     center:
       - text: "Qué guardo"
@@ -43,5 +45,5 @@ lecciones:
   - { num: 7, zona: 2, archivo: "07-word-salida", titulo: "Word como salida" }
   - { num: 8, zona: 2, archivo: "08-mas-alla-markdown", titulo: "Más allá de Markdown" }
   - { num: 9, zona: 2, archivo: "09-colaborar", titulo: "Colaborar" }
-  - { num: 10, zona: 3, titulo: "Los números salen del análisis" }
+  - { num: 10, zona: 3, archivo: "10-numeros-analisis", titulo: "Los números salen del análisis" }
   - { num: 11, zona: 3, titulo: "Tu propio sitio o libro" }
