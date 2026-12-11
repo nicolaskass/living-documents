@@ -49,7 +49,7 @@ Las dos líneas de arriba quedaron en una sola: eso lo hizo pandoc, no tu direct
 
 1. Entrá a [github.com/nicolaskass/living-documents](https://github.com/nicolaskass/living-documents) y abrí la carpeta `egresados`.
 2. Apretá **Add file → Create new file**. Como el repositorio no es tuyo, GitHub te avisa que tu cambio va a ir a una copia en tu cuenta, que es el fork. Si te pide hacerlo antes de seguir, apretá **Fork this repository**.
-3. Llamá al archivo con tu usuario de GitHub, terminado en `.txt` (por ejemplo `tu-usuario.txt`), y escribí adentro tu nombre como querés que aparezca. Arriba del nombre tiene que figurar la carpeta `egresados`; si no está, escribí `egresados/` antes del nombre.
+3. Llamá al archivo con tu usuario de GitHub, terminado en `.txt` (por ejemplo `tu-usuario.txt`), y escribí adentro tu nombre como querés que aparezca. Justo antes del casillero del nombre tiene que figurar `egresados /`; si no está, escribí `egresados/` al principio del nombre.
 4. Apretá **Commit changes…** y después **Propose changes**.
 5. En la página siguiente, apretá **Create pull request**, escribí un mensaje corto si querés, y otra vez **Create pull request**.
 6. Copiá la dirección de la página del pull request. Cuando lo acepte, vas a ver tu archivo en la carpeta `egresados`.
