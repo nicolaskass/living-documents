@@ -1,0 +1,98 @@
+---
+title: "Lesson 8 · Beyond Markdown"
+translated-from: 487ef56
+leccion: 8
+tiempo: 15
+instalar: "Nothing (you already have Quarto)"
+evidencia:
+  tipo: enlace
+  etiqueta: "Paste the link to your repository (github.com/your-username/my-report)"
+---
+
+## Why it matters
+
+The same file that gave you the `.docx` can also give you a neat PDF and a web page. You just add a few lines to the header, without rewriting anything. And when a journal asks you for LaTeX, you'll know what it is and why you don't need to start there.
+
+## By the end you'll be able to
+
+**Generate** the same document as a PDF and as a web page, and **choose** between Markdown, LaTeX, Typst and HTML depending on the case.
+
+## The idea
+
+Markdown is one of several markup languages. The others are more powerful and more complicated. Here is the same heading and the same bold word in four of them:
+
+| Language | Heading | Bold |
+|---|---|---|
+| Markdown | `# Sites` | `**March**` |
+| LaTeX | `\section{Sites}` | `\textbf{March}` |
+| Typst | `= Sites` | `*March*` |
+| HTML | `<h1>Sites</h1>` | `<strong>March</strong>` |
+
+In Typst, bold takes a single asterisk, as in WhatsApp.
+
+You don't need to learn the other three. Quarto writes them for you. When you ask it for a PDF with `typst`, it translates your Markdown into **Typst**, and Typst builds the PDF. When you ask it for a web page with `html`, it translates it into **HTML**, and you carry on writing in Markdown.
+
+Here is a piece of the Typst that Quarto wrote from the report in the earlier lessons:
+
+```
+= Sites
+We went back to Punta Lara and Isla Paulino. We counted 75 individuals in total#footnote[Not counting juveniles.].
+
+#table(
+  columns: 2,
+  align: (auto,right,),
+  table.header([Site], [Individuals],),
+  table.hline(),
+  [Punta Lara], [42],
+  [Isla Paulino], [33],
+)
+```
+
+### Which one to use
+
+- **Markdown with Quarto**, nearly always. You write in a simple format and produce a `.docx`, a PDF or a web page, depending on who asks.
+- **Typst**, for a carefully designed PDF, such as a thesis, a poster or a course syllabus. It comes with Quarto and builds the PDF without installing anything else.
+- **LaTeX**, when the journal gives you its template in LaTeX, which is common in mathematics, physics, computer science and statistics, and in some biology journals. Its way of writing formulas is the same one you used in lesson 3 between `$` signs. You have to install it separately (`quarto install tinytex`), and it takes time to learn. With `pdf` in `format:`, Quarto lets you write in Markdown and generate the PDF with LaTeX.
+- **HTML**, for publishing on the web. Every browser reads it, and with Quarto you can also build whole websites, like this course. That's lesson 11.
+
+## Exercise
+
+1. Open `report.md` in VS Code and replace the `format:` in the header with this:
+
+   ```yaml
+   format:
+     docx:
+       reference-doc: template.docx
+     typst:
+       papersize: a4
+     html:
+       embed-resources: true
+   ```
+
+   `docx`, `typst` and `html` must be at the same level, because indentation has meaning in YAML. The `papersize: a4` line makes the PDF come out in A4; otherwise it comes out in US Letter.
+2. In the terminal, type `quarto render report.md`. Three files now appear: `report.docx`, `report.pdf` and `report.html`.
+3. Open the PDF and the web page (double-click `report.html` and it opens in your browser). It's the same text, with the table and the footnote, in three formats.
+4. If you want to see the Typst that Quarto writes, run `quarto render report.md --to typst -M keep-typ:true` and open `report.typ`.
+5. Make a commit with the new files and click **Sync Changes**.
+
+With `embed-resources: true`, the web page is a single file that you can email like a PDF. Without that line, Quarto puts a folder next to it with what the page needs.
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+If you want to change something in the PDF (the font, the margins, the line spacing), ask your AI assistant: *"I'm using Quarto with the typst format. What do I need to add to the YAML header so the PDF uses a 12-point font and 3 cm margins?"* Try what it gives you and check whether the PDF changed the way you expected.
+:::
+
+## What it costs
+
+Typst is new and has few journal templates. LaTeX has templates for many journals, but it takes a long time to learn and its error messages are hard to read. That's why it's best to write in Markdown and let Quarto do the translating, and to get into LaTeX only when a journal requires it.
+
+## Done?
+
+Paste the link to your repository. The checker confirms that it's yours and that it contains a `.pdf` file and an `.html` file. You need GitHub linked, as in lesson 4.
+
+::: ld-enviar
+:::
+
+## Keep going
+
+So far you've worked on your own. In the next lesson you'll propose a change to someone else's repository, this course's, and see how to work with someone who still uses Word.
