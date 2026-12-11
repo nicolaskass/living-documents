@@ -1,0 +1,87 @@
+---
+title: "Lección 5 · Comparar y volver atrás"
+leccion: 5
+tiempo: 15
+instalar: "Nada"
+evidencia:
+  tipo: enlace
+  etiqueta: "Pegá el enlace al commit donde recuperaste el párrafo (github.com/…/commit/…)"
+---
+
+## Para qué te sirve
+
+Te piden «la versión que mandaste en marzo», o te das cuenta de que borraste un párrafo que estaba bien. Con copias sueltas abrís cinco archivos y comparás a ojo. Con un historial, ves qué cambió entre dos momentos y recuperás lo que borraste en pocos minutos.
+
+## Al terminar vas a poder
+
+**Comparar** dos versiones de un archivo y **recuperar** un texto que borraste.
+
+## La idea
+
+La lista de diferencias entre dos versiones se llama **diff**. GitHub la muestra con colores:
+
+```diff
+ ## Sitios
+
+-Contamos 73 individuos en total.
++Contamos 75 individuos en total.
++
++La diferencia con marzo se debe a dos juveniles identificados en abril.
+```
+
+Las líneas en rojo, con un `-` adelante, son las que se sacaron. Las verdes, con un `+`, las que se agregaron. Las que no tienen color están igual en las dos versiones y aparecen para que sepas dónde estás. Si cambiaste una sola palabra, GitHub la resalta adentro de la línea.
+
+Se puede comparar cualquier par de momentos del historial, aunque no sean seguidos. Cada commit tiene un código único, por ejemplo `a1b2c3d`, y con dos de esos códigos armás la dirección de la comparación.
+
+Lo que borraste **no se pierde**, siempre que ya estuviera guardado en un commit. Sigue en el historial, en todos los commits anteriores al que lo sacó. Para recuperarlo, lo copiás de una versión vieja y hacés un commit nuevo que lo vuelve a poner. El historial queda completo, con el commit que lo borró y el que lo recuperó.
+
+::: {.callout-tip}
+## Un truco para que los diffs se lean mejor
+Git compara por líneas. Si escribís un párrafo entero en un solo renglón y cambiás una coma, el diff te marca el párrafo entero. Si escribís **una oración por renglón**, el diff marca solo la oración que cambió. En Markdown no se nota, porque los renglones seguidos se juntan en un solo párrafo cuando se muestra el documento.
+:::
+
+## Ejercicio
+
+Vas a usar el repositorio de la lección 4.
+
+**Primera parte: comparar.**
+
+1. En tu repositorio, apretá **Commits** para ver el historial.
+2. Apretá el mensaje de cualquiera de tus commits. Vas a ver el diff de ese commit, lo que cambió respecto del anterior.
+3. Ahora compará el primer commit con el último. En el historial, al lado de cada commit está su código y un botón para copiarlo. Copiá los dos y armá esta dirección en el navegador, con tu usuario y tus códigos:
+
+   ```
+   https://github.com/tu-usuario/mi-informe/compare/CÓDIGO-DEL-PRIMERO...CÓDIGO-DEL-ÚLTIMO
+   ```
+
+   Ahí ves todo lo que cambió entre las dos versiones, junto.
+
+**Segunda parte: volver atrás.**
+
+4. Abrí `informe.md`, apretá el lápiz, **borrá un párrafo entero** y hacé un commit con el mensaje «Saco el párrafo de…».
+5. Abrí ese commit desde el historial. El párrafo que borraste aparece en rojo.
+6. Copialo. Si al pegarlo aparece un `-` al principio, borralo.
+7. Volvé a `informe.md`, apretá el lápiz, pegá el párrafo donde estaba y hacé un commit con el mensaje «Recupero el párrafo de…».
+8. Abrí ese último commit y copiá la dirección de la página. Es la que vas a pegar abajo.
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Si un diff te confunde, copialo y pegáselo a tu asistente de IA con la pregunta: *«Explicame línea por línea qué cambió en este diff»*. Después volvé a mirarlo en GitHub y fijate si los colores coinciden con lo que te explicó.
+:::
+
+## Lo que cuesta
+
+Leer un diff lleva práctica. Las primeras veces los colores y los signos distraen y cuesta ubicar dónde está el cambio, pero después de unos cuantos diffs se lee rápido.
+
+Copiar y pegar para recuperar algo es la forma manual. En la lección 6 vas a ver que tu editor muestra el diff al lado del archivo y te deja deshacer un cambio con un clic.
+
+## ¿La hiciste?
+
+Pegá el enlace al commit donde recuperaste el párrafo. El corrector revisa que el repositorio sea tuyo, que el commit no sea el primero y que agregue texto. Necesitás tener GitHub vinculado, como en la lección 4.
+
+::: ld-enviar
+:::
+
+## Para seguir
+
+Hasta acá hiciste todo en el navegador, sin instalar nada. En la próxima lección empieza la segunda parte del curso. Instalás un editor de texto plano y tu repositorio pasa a estar también en tu computadora.

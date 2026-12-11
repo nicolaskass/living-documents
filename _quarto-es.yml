@@ -15,6 +15,8 @@ website:
             text: "3 · Markdown completo"
           - href: lessons/04-primer-historial.qmd
             text: "4 · Primer historial"
+          - href: lessons/05-comparar-volver.qmd
+            text: "5 · Comparar y volver atrás"
   page-footer:
     center:
       - text: "Qué guardo"
@@ -28,7 +30,7 @@ lecciones:
   - { num: 2, zona: 1, archivo: "02-adentro-docx", titulo: "Qué hay adentro de un .docx" }
   - { num: 3, zona: 1, archivo: "03-markdown-completo", titulo: "Markdown completo" }
   - { num: 4, zona: 1, archivo: "04-primer-historial", titulo: "Primer historial" }
-  - { num: 5, zona: 1, titulo: "Comparar y volver atrás" }
+  - { num: 5, zona: 1, archivo: "05-comparar-volver", titulo: "Comparar y volver atrás" }
   - { num: 6, zona: 2, titulo: "En tu compu" }
   - { num: 7, zona: 2, titulo: "Word como salida" }
   - { num: 8, zona: 2, titulo: "Más allá de Markdown" }
