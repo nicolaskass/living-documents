@@ -1,0 +1,122 @@
+---
+title: "Lesson 11 · Your own site or book"
+translated-from: e765d30
+leccion: 11
+engine: markdown
+tiempo: 30
+instalar: "Nothing"
+evidencia:
+  tipo: enlace
+  etiqueta: "Paste your site's address (https://your-username.github.io/my-report/)"
+---
+
+## Why it matters
+
+A `.docx` or a PDF gets sent by email and goes stale in everyone's inbox. A site has a single address, and whoever visits always sees the latest version, with numbers that come from the data and citations with their reference list. In this lesson you turn your repository into a two-page site, published for free on GitHub Pages, with the same commit and Sync routine as always.
+
+## By the end you'll be able to
+
+**Publish** your document as a site with Quarto and GitHub Pages, **cite** from a references file, and **tell** when a Jupyter notebook is the better choice.
+
+## The idea
+
+### A project instead of a file
+
+Until now you generated one file at a time: `quarto render penguins.qmd`. For a site, Quarto needs to know which pages make it up and where the result goes. You write that once in a `_quarto.yml` file, in the repository folder. With that file the folder becomes a **project**, and `quarto render`, with no file name, generates all the pages together.
+
+The result goes to a `docs` folder. GitHub Pages can publish whatever is in that folder, so every time you run `quarto render`, commit and Sync, the site updates within a minute or two.
+
+The same goes for a book. With `type: book` instead of `type: website`, each chapter is a file and Quarto builds the table of contents, the numbering and a single reference list, so you can write a thesis this way.
+
+### Citations
+
+References go in a `.bib` file, plain text again. Each reference has a **key**, such as `gorman2014`, and in the text you cite it with that key in square brackets:
+
+```markdown
+The data are openly available [@horst2020].
+@gorman2014 measured adults of all three species.
+```
+
+Quarto writes "(Horst et al. 2020)" and "Gorman et al. (2014)", and adds the reference list with the full entries at the end of the page. If you delete a citation, the reference drops off the list, and if you switch styles, they all change.
+
+### Jupyter
+
+If you use Python, you may already know **Jupyter notebooks** (`.ipynb`): cells of code and text, with the output under each cell. They're good for exploring data and looking at results. But an `.ipynb` also stores the outputs and charts inside it, and its text diff is hard to read, so comparing versions as in lesson 5 doesn't get you far. One way to split the work is to explore in the notebook and write the document in a `.qmd`. Quarto can also publish an `.ipynb` as one more page of the site, if you add it to the `render:` list in `_quarto.yml`.
+
+## Exercise
+
+1. Download [references.bib](https://nicolaskass.github.io/living-documents/assets/references.bib) and save it in your repository folder, next to `penguins.qmd`. It has two references, with the keys `gorman2014` and `horst2020`.
+2. In VS Code, create a `_quarto.yml` file with this content. Indentation matters, and it has to be spaces.
+
+   ```yaml
+   project:
+     type: website
+     output-dir: docs
+     render:
+       - index.qmd
+       - penguins.qmd
+
+   website:
+     title: "Palmer penguins"
+     navbar:
+       left:
+         - href: index.qmd
+           text: Home
+         - href: penguins.qmd
+           text: Results
+
+   format: html
+   bibliography: references.bib
+   lang: en
+   ```
+
+3. Create `index.qmd`, the home page:
+
+   ```markdown
+   ---
+   title: "Palmer penguins"
+   ---
+
+   Three penguin species of the genus *Pygoscelis* breed on the islands near Palmer Station, on the Antarctic Peninsula. @gorman2014 measured adults of all three over three seasons, and the data are openly available [@horst2020].
+
+   The [Results](penguins.qmd) page has the numbers, calculated from the data.
+   ```
+
+4. In `penguins.qmd`, delete the `format: docx` line from the header. If you leave it, that page comes out as a `.docx` instead of a page of the site.
+5. In the terminal, type `quarto render`, with no file name. This creates the `docs` folder. To see it before publishing, type `quarto preview` and the site opens in your browser. To stop the preview, press Ctrl+C in the terminal.
+6. Commit everything, including the `docs` folder, and sync (*Sync Changes*).
+7. On GitHub, in your repository, go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, the **main** branch and the **/docs** folder, and click **Save**.
+8. Wait a minute or two and reload that page. Your site's address shows up at the top, something like `https://your-username.github.io/my-report/`. Open it and check that the home page has the two citations and the reference list, and that *Results* has the numbers and the chart.
+
+From now on, to update the site you change whatever you want and run `quarto render`, commit and Sync again.
+
+::: {.callout-note collapse="true"}
+## Optional: your references from Zotero
+If you use Zotero, you can generate the `.bib` from your library and have it kept up to date while Zotero is open.
+
+1. Install the **Better BibTeX** extension ([retorque.re/zotero-better-bibtex](https://retorque.re/zotero-better-bibtex/installation/)) and restart Zotero. It gives each reference a stable key, such as `gormanEcologicalSexualDimorphism2014` (you can change the key format in its preferences).
+2. Right-click a collection → **Export Collection…**, choose the **Better BibTeX** format and tick **Keep updated**.
+3. Save it as `references.bib` in the repository folder, in place of the one you downloaded.
+
+Every time you add a reference to that collection, Zotero updates the file. You can see the keys in Zotero's *Citation Key* column (turn it on by right-clicking the column headers). The exercise cites `gorman2014` and `horst2020`, so if you switch `.bib` files, change those keys in `index.qmd` to match your references.
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+If `quarto render` shows an error in `_quarto.yml`, it's almost always the indentation. Paste the file and the error into your AI assistant: *"I get this error when I run quarto render with this _quarto.yml. Which line is wrong and what does the fixed version look like?"*
+:::
+
+## What it costs
+
+Besides your own files, the repository stores the generated site in `docs`, and every `quarto render` changes lots of files in that folder, so the history fills up with changes you didn't write. There are ways to publish without keeping `docs` in the repository, such as a Quarto command or GitHub Actions, but they add steps. And the site is public, like the repository, so don't upload anything unpublished that you're not ready to show.
+
+## Done?
+
+Paste your site's address. The checker looks for a site on your `github.io` account that responds.
+
+::: ld-enviar
+:::
+
+## Keep going
+
+You've finished the course. Your document keeps its history in a repository, takes its numbers from the data, comes out as a `.docx` or PDF when someone asks for one, and now as a site too. Try it with your own writing, for example your next report.
