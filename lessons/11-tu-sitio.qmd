@@ -1,0 +1,121 @@
+---
+title: "Lección 11 · Tu propio sitio o libro"
+leccion: 11
+engine: markdown
+tiempo: 30
+instalar: "Nada"
+evidencia:
+  tipo: enlace
+  etiqueta: "Pegá la dirección de tu sitio (https://tu-usuario.github.io/mi-informe/)"
+---
+
+## Para qué te sirve
+
+Un `.docx` o un PDF se manda por mail y queda viejo en la casilla de cada uno. Un sitio tiene una sola dirección: quien entra ve siempre la última versión, con los números que salen de los datos y las citas con su lista de referencias. En esta lección convertís tu repositorio en un sitio de dos páginas, publicado gratis en GitHub Pages, con el mismo flujo de commit y Sync de siempre.
+
+## Al terminar vas a poder
+
+**Publicar** tu documento como un sitio con Quarto y GitHub Pages, **citar** con un archivo de referencias y **distinguir** cuándo conviene un notebook de Jupyter.
+
+## La idea
+
+### Un proyecto en vez de un archivo
+
+Hasta ahora generabas un archivo por vez: `quarto render pinguinos.qmd`. Para un sitio, Quarto necesita saber qué páginas lo forman y adónde va el resultado. Eso se escribe una sola vez en un archivo `_quarto.yml`, en la carpeta del repositorio. Con ese archivo, la carpeta pasa a ser un **proyecto**, y `quarto render`, sin nombre de archivo, genera todas las páginas juntas.
+
+El resultado va a una carpeta `docs`. GitHub Pages puede publicar lo que haya en esa carpeta: cada vez que hacés `quarto render`, commit y Sync, el sitio se actualiza en uno o dos minutos.
+
+Lo mismo sirve para un libro. Con `type: book` en vez de `type: website`, cada capítulo es un archivo y Quarto arma el índice, la numeración y una sola lista de referencias, y sirve para escribir una tesis.
+
+### Citas
+
+Las referencias van en un archivo `.bib`, otra vez texto plano. Cada referencia tiene una **clave**, como `gorman2014`, y en el texto la citás con esa clave entre corchetes:
+
+```markdown
+Los datos son de acceso abierto [@horst2020].
+@gorman2014 midieron adultos de las tres especies.
+```
+
+Quarto escribe «(Horst et al. 2020)» y «Gorman et al. (2014)», y al final de la página agrega la lista de referencias con el formato completo. Si borrás una cita, la referencia desaparece de la lista. Si cambiás de estilo, cambian todas.
+
+### Jupyter
+
+Si usás Python, quizás ya conocés los **notebooks de Jupyter** (`.ipynb`): celdas de código y de texto, con el resultado debajo de cada celda. Sirven para explorar datos, probar y mirar. Pero un `.ipynb` guarda adentro también los resultados y los gráficos, y su diff de texto es difícil de leer, así que comparar versiones como en la lección 5 sirve poco. Una forma de repartir el trabajo es explorar en el notebook y escribir el documento en un `.qmd`. Quarto también puede publicar un `.ipynb` como una página más del sitio, si lo agregás a la lista `render:` del `_quarto.yml`.
+
+## Ejercicio
+
+1. Bajá [referencias.bib](https://nicolaskass.github.io/living-documents/assets/referencias.bib) y guardalo en la carpeta de tu repositorio, junto a `pinguinos.qmd`. Tiene dos referencias, con las claves `gorman2014` y `horst2020`.
+2. En VS Code, creá el archivo `_quarto.yml` con este contenido. La sangría importa, y tiene que ser con espacios.
+
+   ```yaml
+   project:
+     type: website
+     output-dir: docs
+     render:
+       - index.qmd
+       - pinguinos.qmd
+
+   website:
+     title: "Pingüinos de Palmer"
+     navbar:
+       left:
+         - href: index.qmd
+           text: Inicio
+         - href: pinguinos.qmd
+           text: Resultados
+
+   format: html
+   bibliography: referencias.bib
+   lang: es
+   ```
+
+3. Creá `index.qmd`, la página de inicio:
+
+   ```markdown
+   ---
+   title: "Pingüinos de Palmer"
+   ---
+
+   Tres especies de pingüinos del género *Pygoscelis* crían en las islas cercanas a la estación Palmer, en la península antártica. @gorman2014 midieron adultos de las tres durante tres temporadas, y los datos son de acceso abierto [@horst2020].
+
+   En [Resultados](pinguinos.qmd) están los números, calculados a partir de los datos.
+   ```
+
+4. En `pinguinos.qmd`, borrá el renglón `format: docx` del encabezado. Si lo dejás, esa página sale como `.docx` y no como página del sitio.
+5. En la terminal, escribí `quarto render`, sin nombre de archivo. Se crea la carpeta `docs`. Para verlo antes de publicar, escribí `quarto preview` y se abre el sitio en el navegador. Para cortar la vista previa, apretá Ctrl+C en la terminal.
+6. Hacé commit de todo, incluida la carpeta `docs`, y sincronizá (*Sync Changes*).
+7. En GitHub, en tu repositorio, andá a **Settings → Pages**. En *Build and deployment*, elegí **Deploy from a branch**, la rama **main** y la carpeta **/docs**, y apretá **Save**.
+8. Esperá uno o dos minutos y recargá esa página. Arriba aparece la dirección de tu sitio, algo como `https://tu-usuario.github.io/mi-informe/`. Abrila y fijate que estén la página de inicio con las dos citas y la lista de referencias, y en *Resultados* los números y el gráfico.
+
+Desde ahora, para actualizar el sitio cambiás lo que quieras y repetís `quarto render`, commit y Sync.
+
+::: {.callout-note collapse="true"}
+## Optativo: tus referencias desde Zotero
+Si usás Zotero, podés generar el `.bib` desde tu biblioteca y que se mantenga al día mientras Zotero esté abierto.
+
+1. Instalá la extensión **Better BibTeX** ([retorque.re/zotero-better-bibtex](https://retorque.re/zotero-better-bibtex/installation/)) y reiniciá Zotero. Le pone a cada referencia una clave estable, como `gormanEcologicalSexualDimorphism2014` (el formato de las claves se cambia en sus preferencias).
+2. Hacé clic derecho sobre una colección → **Export Collection…**, elegí el formato **Better BibTeX** y marcá **Keep updated**.
+3. Guardalo como `referencias.bib` en la carpeta del repositorio, en lugar del que bajaste.
+
+Cada vez que agregues una referencia a esa colección, Zotero actualiza el archivo. Las claves las ves en la columna *Citation Key* de Zotero (se activa con clic derecho sobre los encabezados de columna). Las citas del ejercicio usan `gorman2014` y `horst2020`: si cambiás de `.bib`, cambiá también esas claves en `index.qmd` por las de tus referencias.
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Si `quarto render` da un error en `_quarto.yml`, casi siempre es la sangría. Pegale el archivo y el error a tu asistente de IA: *«Este _quarto.yml da este error al hacer quarto render. ¿Qué renglón está mal y cómo queda corregido?»*.
+:::
+
+## Lo que cuesta
+
+El repositorio guarda, además de tus archivos, el sitio generado en `docs`, y cada `quarto render` cambia muchos archivos de esa carpeta: el historial se llena de cambios que no escribiste vos. Hay formas de publicar sin guardar `docs` en el repositorio, como un comando de Quarto o GitHub Actions, pero suman pasos. Y el sitio es público, como el repositorio: no subas un texto inédito que todavía no querés mostrar.
+
+## ¿La hiciste?
+
+Pegá la dirección de tu sitio. El corrector revisa que sea un sitio de tu cuenta en `github.io` y que responda.
+
+::: ld-enviar
+:::
+
+## Para seguir
+
+Terminaste el curso. Tu documento tiene su historial en un repositorio, toma los números de los datos, sale como `.docx` o PDF cuando alguien lo pide y ahora también como sitio. Probalo con un texto tuyo, por ejemplo el próximo informe.
