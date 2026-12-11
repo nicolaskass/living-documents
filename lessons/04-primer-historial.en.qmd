@@ -1,0 +1,88 @@
+---
+title: "Lesson 4 · Your first history"
+translated-from: 0898c71
+leccion: 4
+tiempo: 15
+instalar: "Nothing (a GitHub account)"
+evidencia:
+  tipo: enlace
+  etiqueta: "Paste the link to your repository's history (github.com/…/commits/main)"
+---
+
+## Why it matters
+
+Right now, to keep an old version, you save a copy under another name: `report_v2.docx`, `report_final.docx`, `report_final_corrected.docx`. A week later you don't know what changed between them, or which one is the right one.
+
+With a history, the file keeps the same name. Every time you change it, what changed, when and why is recorded, and you can go back to any earlier point.
+
+## By the end you'll be able to
+
+**Create** a repository and **save** changes with messages (commits) from your browser.
+
+## The idea
+
+A **repository** is a folder with a memory: it keeps your files and every change you've made to them. The program that keeps that memory is called **git**. **GitHub** is a website where you can keep your repositories online and use git from your browser, without installing anything.
+
+Each change you save is a **commit**. A commit is like a snapshot of your files at that moment, with three extra details: who made it, when, and a short message you write yourself. The list of commits is the **history**.
+
+Instead of this:
+
+```
+report_v2.docx
+report_final.docx
+report_final_corrected.docx
+report_final_corrected_DEFINITIVE.docx
+```
+
+you have a single file, `report.md`, and a history like this:
+
+```
+Add the note about juveniles               2 minutes ago
+Fix the total number of individuals        1 hour ago
+Add the April table                        yesterday
+First version of the report                3 days ago
+```
+
+The message is what you'll read when you're looking for a change. Write what you changed, as if you were telling someone: "Add the April table", "Fix the total number of individuals". In a month's time, "changes" or "fixes" won't tell you anything.
+
+Git can store any file, but with plain text it does much more. As you saw in lesson 2, it can compare two versions of a `.md` file line by line. With a `.docx`, all it knows is that the file "differs".
+
+## Exercise
+
+You're going to create a repository, save the text from lesson 3 in it and change it twice more.
+
+1. **Create an account** at [github.com/signup](https://github.com/signup). Choose your username carefully, because it appears in the addresses of your repositories and, in lesson 11, in the address of your site. If you don't want your email address to show in your commits, go to **Settings → Emails** before you carry on and turn on **Keep my email addresses private**.
+2. **Create a repository.** At the top right, click **+** → **New repository**. Give it a name, such as `my-report`, leave it **Public** and click **Create repository**.
+3. **Create the file.** In the empty repository, look for the **creating a new file** link (or, if the repository already has files, **Add file → Create new file**). Call it `report.md` and paste in the text you wrote in lesson 3. If you don't have it to hand, any Markdown text will do.
+4. **Make your first commit.** Click **Commit changes…**, write a message, such as "First version of the report", and confirm with **Commit changes**.
+5. **Change it twice more.** Open `report.md`, click the pencil (**Edit this file**), change something and make another commit with a message that says what you changed. Do it once more with a different change.
+6. **Look at the history.** On the repository page, click **Commits** (or the clock, above the list of files). Your three commits are there, each with its message and date. If you added a README when you created the repository, you'll see four.
+
+::: {.callout-note}
+## Anyone can see a public repository
+For the course it's best to make it public, so the checker can look at it. Don't upload unpublished data or anything you wouldn't show, because whatever you delete later can still be seen in the history.
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+If GitHub shows you something different from what it says here (it changes often), take a screenshot, paste it into your AI assistant and ask: *"I'm on GitHub and I want to create a new file in my repository and make a commit. Where do I click?"*
+:::
+
+## What it costs
+
+Two things. Creating one more account, and getting used to writing a message every time you save. At first it feels like paperwork, but the day you need to know what you changed three weeks ago, you'll see what it's for.
+
+You're doing all this by hand, in the browser, to understand what a commit is. In lesson 6 you'll see your editor do it with one button, or even on its own.
+
+## Done?
+
+For this lesson you need GitHub linked. In the top-right menu, choose **Continue with GitHub**. If you've already logged in with Google, **Link GitHub** is in the menu with your name.
+
+Paste the link to your repository's history. The checker confirms that the repository is yours and has at least three commits.
+
+::: ld-enviar
+:::
+
+## Keep going
+
+You now have a history. In the next lesson you'll use it to compare two versions and see what changed, and to recover a paragraph you deleted.
