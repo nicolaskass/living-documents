@@ -1,6 +1,6 @@
 ---
 title: "Lesson 0 · Where you are"
-translated-from: cad7d3f
+translated-from: 2fe765f
 leccion: 0
 tiempo: 10
 instalar: "Nothing"
@@ -21,7 +21,7 @@ Before changing anything, it helps to measure. In this lesson you'll put a numbe
 
 ## How the course works
 
-- **There are 12 short lessons**, from 0 to 11. Each one has an exercise that takes 15 minutes at most. The first six need nothing installed.
+- **There are 12 short lessons**, from 0 to 11. Each one has an exercise that takes 10 to 30 minutes. The first six need nothing installed.
 - **I'm not asking you to give up Word.** Your supervisor, your journal or your boss will keep getting a `.docx`. What changes is where it comes from.
 - **Each lesson ends with a submission.** When you press "Send", an automatic check tells you what's right and what's missing. Nobody grades it by hand and there's no mark. If something is missing, it tells you what to add.
 - **If you want a certificate, log in** (with Google or GitHub). Your progress is saved and each lesson unlocks when you pass the previous one. You can still do everything without logging in, but your progress stays only in your browser.
