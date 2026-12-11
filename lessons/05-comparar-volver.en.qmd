@@ -1,0 +1,88 @@
+---
+title: "Lesson 5 · Compare and go back"
+translated-from: 15af194
+leccion: 5
+tiempo: 15
+instalar: "Nothing"
+evidencia:
+  tipo: enlace
+  etiqueta: "Paste the link to the commit where you recovered the paragraph (github.com/…/commit/…)"
+---
+
+## Why it matters
+
+Someone asks you for "the version you sent in March", or you realise you deleted a paragraph that was fine. With loose copies, you open five files and compare them by eye. With a history, you see what changed between two points in time and get back what you deleted in a few minutes.
+
+## By the end you'll be able to
+
+**Compare** two versions of a file and **recover** text you deleted.
+
+## The idea
+
+The list of differences between two versions is called a **diff**. GitHub shows it in colour:
+
+```diff
+ ## Sites
+
+-We counted 73 individuals in total.
++We counted 75 individuals in total.
++
++The difference from March is due to two juveniles identified in April.
+```
+
+The red lines, with a `-` in front, are the ones that were removed. The green ones, with a `+`, are the ones that were added. The lines without colour are the same in both versions and are there so you know where you are. If you changed a single word, GitHub highlights it within the line.
+
+You can compare any two points in the history, even if they aren't next to each other. Each commit has a unique code, such as `a1b2c3d`, and with two of those codes you can build the address of the comparison.
+
+What you deleted **isn't lost**, as long as it had already been saved in a commit. It's still in the history, in every commit before the one that removed it. To recover it, you copy it from an old version and make a new commit that puts it back. The history stays complete, with both the commit that deleted it and the one that recovered it.
+
+::: {.callout-tip}
+## A trick to make diffs easier to read
+Git compares line by line. If you write a whole paragraph on a single line and change a comma, the diff marks the whole paragraph. If you write **one sentence per line**, the diff marks only the sentence that changed. In Markdown you won't notice, because consecutive lines are joined into one paragraph when the document is displayed.
+:::
+
+## Exercise
+
+You'll use the repository from lesson 4.
+
+**Part one: compare.**
+
+1. In your repository, click **Commits** to see the history.
+2. Click the message of any of your commits. You'll see the diff for that commit, which shows what changed since the previous one.
+3. Now compare the first commit with the last one. In the history, next to each commit there's its code and a button to copy it. Copy both and type this address into your browser, using your username and your codes:
+
+   ```
+   https://github.com/your-username/my-report/compare/FIRST-CODE...LAST-CODE
+   ```
+
+   There you see everything that changed between the two versions, all in one place.
+
+**Part two: go back.**
+
+4. Open `report.md`, click the pencil, **delete a whole paragraph** and make a commit with the message "Remove the paragraph about…".
+5. Open that commit from the history. The paragraph you deleted shows up in red.
+6. Copy it. If a `-` appears at the start when you paste it, delete it.
+7. Go back to `report.md`, click the pencil, paste the paragraph where it was and make a commit with the message "Restore the paragraph about…".
+8. Open that last commit and copy the page address. That's the one you'll paste below.
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+If a diff confuses you, copy it into your AI assistant and ask: *"Explain line by line what changed in this diff."* Then look at it again on GitHub and check whether the colours match what it told you.
+:::
+
+## What it costs
+
+Reading a diff takes practice. The first few times, the colours and symbols get in the way and it's hard to spot where the change is, but after a few diffs you read them quickly.
+
+Copying and pasting to recover something is the manual way. In lesson 6 you'll see your editor show the diff next to the file and let you undo a change with one click.
+
+## Done?
+
+Paste the link to the commit where you recovered the paragraph. The checker confirms that the repository is yours, that the commit isn't the first one and that it adds text. You need GitHub linked, as in lesson 4.
+
+::: ld-enviar
+:::
+
+## Keep going
+
+So far you've done everything in the browser, without installing anything. The next lesson starts the second part of the course. You'll install a plain-text editor, and your repository will also live on your computer.
