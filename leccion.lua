@@ -28,8 +28,8 @@ end
 local function en() return txt(meta.lang):sub(1, 2) == 'en' end
 
 local ZONAS = {
-  es = { 'Sin instalar nada', 'Instalar dos cosas', 'Investigar' },
-  en = { 'Nothing to install', 'Install two things', 'Research' },
+  es = { 'Sin instalar nada', 'Instalar tres cosas', 'Investigar' },
+  en = { 'Nothing to install', 'Install three things', 'Research' },
 }
 
 local function curva(n)

@@ -20,7 +20,7 @@ Antes de cambiar nada, conviene medir. En esta lección vas a ponerle un número
 
 ## Cómo funciona el curso
 
-- **Son 12 lecciones cortas**, de la 0 a la 11. Cada una tiene un ejercicio de 15 minutos como máximo. Las primeras seis no piden instalar nada.
+- **Son 12 lecciones cortas**, de la 0 a la 11. Cada una tiene un ejercicio de 10 a 30 minutos. Las primeras seis no piden instalar nada.
 - **No te pido que dejes Word.** Tu director, tu revista o tu jefa van a seguir recibiendo un `.docx`. Lo que cambia es de dónde sale.
 - **Cada lección termina con un envío.** Al apretar «Enviar», una corrección automática te dice qué está bien y qué falta. Nadie lo corrige a mano y no hay nota. Si falta algo, te dice qué agregar.
 - **Si querés certificado, iniciá sesión** (con Google o con GitHub). Tu avance queda guardado y cada lección se habilita cuando aprobás la anterior. Sin sesión podés hacer todo igual, y el avance queda solo en tu navegador.
