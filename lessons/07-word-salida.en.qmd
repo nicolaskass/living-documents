@@ -1,0 +1,93 @@
+---
+title: "Lesson 7 · Word as an output"
+translated-from: cfb0a77
+leccion: 7
+tiempo: 20
+instalar: "Quarto"
+evidencia:
+  tipo: enlace
+  etiqueta: "Paste the link to your repository (github.com/your-username/my-report)"
+---
+
+## Why it matters
+
+You write in plain text, but your supervisor, the journal or the postgraduate office asks for a `.docx`. You don't need to go back to Word. The `.docx` is built from your file, formatted with a template, whenever you need it.
+
+## By the end you'll be able to
+
+**Generate** a `.docx` with a template from your Markdown file, and **convert** one of your `.docx` files to Markdown.
+
+## The idea
+
+From now on, the `.docx` is an **output**, something you generate, like a PDF. Your document is the `.md` file. If something needs changing, you change it in the `.md` and generate the `.docx` again. You never edit the `.docx` by hand, because the next time you generate it, whatever you did to it is lost.
+
+The program that builds it is called **Quarto**. It comes with **pandoc** inside, the same program that converted your `.docx` in the browser in lesson 3.
+
+The formatting comes from a **template**, an empty `.docx` where the styles are defined (the font for the text, the font for the headings, the margins, the page size). Quarto takes your text, applies those styles and gives you the `.docx`. To change the formatting of the whole document, you change the template and the text stays as it is.
+
+I've made a generic template for the course: [template.docx](https://nicolaskass.github.io/living-documents/assets/template.docx). It's A4, with 2.5 cm margins, the text in Georgia and the headings in green Arial.
+
+## Exercise
+
+**Install.**
+
+1. Download Quarto from [quarto.org/docs/get-started](https://quarto.org/docs/get-started/) and install it.
+2. In VS Code, open your `my-report` repository and a terminal (**Terminal → New Terminal**). Type `quarto --version`. If it prints a number, it's installed. If VS Code was already open while you were installing, close it and open it again.
+
+**Generate the `.docx`.**
+
+3. Download [template.docx](https://nicolaskass.github.io/living-documents/assets/template.docx) and save it in the repository folder, next to `report.md`.
+4. Add this to the start of `report.md`, with your own title. If your file started with a `#` heading, delete it, because the title now goes here.
+
+   ```yaml
+   ---
+   title: "Fieldwork report · April"
+   format:
+     docx:
+       reference-doc: template.docx
+   ---
+   ```
+
+   The block between the two lines of dashes is called a **YAML header**. It isn't part of the text. It tells Quarto the title and how to build the document.
+5. In the terminal, type:
+
+   ```
+   quarto render report.md
+   ```
+
+   `report.docx` appears in the folder. Open it in Word. It has your text in the template's formatting, with the table and footnotes in place.
+6. Change something in `report.md`, save and run `quarto render report.md` again. The `.docx` is rebuilt with the change. On Windows, if Word has it open, close it first, because otherwise Quarto can't replace it.
+7. Make a commit with `report.md`, `template.docx` and `report.docx`, and click **Sync Changes**.
+
+**With a document of your own (optional).** Copy one of your `.docx` files into the folder and, in the terminal, run:
+
+```
+quarto pandoc my-document.docx -s -o my-document.md --extract-media=img
+```
+
+With `-s`, the document's title goes into a YAML header at the start of the `.md`. With `--extract-media=img`, the images come out of the `.docx` into the `img/media` folder, so this time they do show up. Then add the `format:` lines from step 4 to the header the `.md` already has (without repeating the lines of dashes) and generate the `.docx` with the template.
+
+::: {.callout-note}
+## Your own template
+If your university or the journal has a Word template, you can use it. What matters is the **styles**, and any text inside it is ignored. Open `template.docx` in Word and, in the styles pane, modify **Normal**, **Body Text** (the one pandoc uses for paragraphs), **Heading 1**, **Heading 2** and any others you like, with right-click → **Modify**. Save it under another name and put that name in `reference-doc:`.
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+If `quarto render` shows an error, copy it and paste it into your AI assistant along with your file's header: *"I'm using Quarto to generate a .docx from this Markdown and got this error. What's wrong?"* It's often an extra space in the header, since YAML is sensitive to indentation.
+:::
+
+## What it costs
+
+Two things. Word comments and tracked changes don't carry over well to Markdown. When converting, pandoc accepts pending changes and leaves comments out, so it's best to resolve them first. And the template takes a while the first time, but after that it works for all your documents.
+
+## Done?
+
+Paste the link to your repository. The checker confirms that it's yours and that it contains a `.docx` file. You need GitHub linked, as in lesson 4.
+
+::: ld-enviar
+:::
+
+## Keep going
+
+Markdown and Word aren't the only options. In the next lesson you generate the same document as a PDF and as a web page, and see when each format makes sense.
