@@ -13,6 +13,8 @@ website:
             text: "2 · Qué hay adentro de un .docx"
           - href: lessons/03-markdown-completo.qmd
             text: "3 · Markdown completo"
+          - href: lessons/04-primer-historial.qmd
+            text: "4 · Primer historial"
   page-footer:
     center:
       - text: "Qué guardo"
@@ -25,7 +27,7 @@ lecciones:
   - { num: 1, zona: 1, archivo: "01-texto-plano", titulo: "Ya escribís texto plano" }
   - { num: 2, zona: 1, archivo: "02-adentro-docx", titulo: "Qué hay adentro de un .docx" }
   - { num: 3, zona: 1, archivo: "03-markdown-completo", titulo: "Markdown completo" }
-  - { num: 4, zona: 1, titulo: "Primer historial" }
+  - { num: 4, zona: 1, archivo: "04-primer-historial", titulo: "Primer historial" }
   - { num: 5, zona: 1, titulo: "Comparar y volver atrás" }
   - { num: 6, zona: 2, titulo: "En tu compu" }
   - { num: 7, zona: 2, titulo: "Word como salida" }

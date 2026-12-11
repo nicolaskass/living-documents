@@ -1,0 +1,87 @@
+---
+title: "Lección 4 · Primer historial"
+leccion: 4
+tiempo: 15
+instalar: "Nada (una cuenta en GitHub)"
+evidencia:
+  tipo: enlace
+  etiqueta: "Pegá el enlace al historial de tu repositorio (github.com/…/commits/main)"
+---
+
+## Para qué te sirve
+
+Hoy, para no perder una versión, guardás una copia con otro nombre: `informe_v2.docx`, `informe_final.docx`, `informe_final_corregido.docx`. A la semana no sabés qué cambió entre una y otra, ni cuál es la buena.
+
+Con un historial, el archivo tiene siempre el mismo nombre. Cada vez que lo cambiás, queda registrado qué cambió, cuándo y por qué, y podés volver a cualquier momento anterior.
+
+## Al terminar vas a poder
+
+**Crear** un repositorio y **guardar** cambios con mensajes (commits) desde el navegador.
+
+## La idea
+
+Un **repositorio** es una carpeta con memoria: guarda tus archivos y todos los cambios que les hiciste. El programa que lleva esa memoria se llama **git**. **GitHub** es un sitio donde podés tener tus repositorios en la nube y usar git desde el navegador, sin instalar nada.
+
+Cada cambio que guardás es un **commit**. Un commit es como una foto de tus archivos en ese momento, con tres datos más: quién lo hizo, cuándo y un mensaje corto que escribís vos. La lista de commits es el **historial**.
+
+En vez de esto:
+
+```
+informe_v2.docx
+informe_final.docx
+informe_final_corregido.docx
+informe_final_corregido_DEFINITIVO.docx
+```
+
+tenés un solo archivo, `informe.md`, y un historial así:
+
+```
+Agrego la nota sobre los juveniles          hace 2 minutos
+Corrijo el total de individuos              hace 1 hora
+Sumo la tabla de abril                      ayer
+Primera versión del informe                 hace 3 días
+```
+
+El mensaje es lo que vas a leer cuando busques un cambio. Escribí qué cambiaste, como si se lo contaras a alguien: «Sumo la tabla de abril», «Corrijo el total de individuos». Dentro de un mes, «cambios» o «arreglos» no te van a decir nada.
+
+Git guarda cualquier archivo, pero con texto plano hace mucho más. Como viste en la lección 2, puede comparar dos versiones de un `.md` línea por línea. De un `.docx` solo sabe que «es distinto».
+
+## Ejercicio
+
+Vas a crear un repositorio, guardar en él el texto de la lección 3 y cambiarlo dos veces más.
+
+1. **Creá una cuenta** en [github.com/signup](https://github.com/signup). Elegí bien el nombre de usuario, porque aparece en las direcciones de tus repositorios y, en la lección 11, en la de tu sitio. Si no querés que tu mail aparezca en los commits, antes de seguir entrá a **Settings → Emails** y activá **Keep my email addresses private**.
+2. **Creá un repositorio.** Arriba a la derecha, el botón **+** → **New repository**. Ponele un nombre, por ejemplo `mi-informe`, dejalo **Public** y apretá **Create repository**.
+3. **Creá el archivo.** En el repositorio vacío, buscá el enlace **creating a new file** (o, si el repositorio ya tiene archivos, **Add file → Create new file**). Llamalo `informe.md` y pegá el texto que escribiste en la lección 3. Si no lo tenés a mano, cualquier texto en Markdown sirve.
+4. **Hacé el primer commit.** Apretá **Commit changes…**, escribí un mensaje, por ejemplo «Primera versión del informe», y confirmá con **Commit changes**.
+5. **Cambialo dos veces más.** Abrí `informe.md`, apretá el lápiz (**Edit this file**), cambiá algo y hacé otro commit con un mensaje que diga qué cambiaste. Repetilo una vez más con otro cambio.
+6. **Mirá el historial.** En la página del repositorio, apretá **Commits** (o el reloj, arriba de la lista de archivos). Ahí están tus tres commits, con su mensaje y su fecha.
+
+::: {.callout-note}
+## Un repositorio público lo ve cualquiera
+Para el curso conviene que sea público, porque así el corrector puede revisarlo. No subas datos sin publicar ni nada que no mostrarías, porque lo que borres después sigue visible en el historial.
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Si GitHub te muestra algo distinto de lo que dice acá (cambia seguido), sacale una captura y pegásela a tu asistente de IA con la pregunta: *«Estoy en GitHub y quiero crear un archivo nuevo en mi repositorio y hacer un commit. ¿Dónde aprieto?»*.
+:::
+
+## Lo que cuesta
+
+Dos cosas. Crear una cuenta más, y acostumbrarte a escribir un mensaje cada vez que guardás. Al principio parece un trámite, pero cuando necesites saber qué cambiaste hace tres semanas, vas a ver para qué sirve.
+
+Todo esto lo hacés a mano, en el navegador, para entender qué es un commit. En la lección 6 vas a ver que tu editor lo hace con un botón, o incluso solo.
+
+## ¿La hiciste?
+
+Para esta lección necesitás tener GitHub vinculado: en el menú de arriba a la derecha, **Seguir con GitHub**. Si ya entraste con Google, en el menú con tu nombre está **Vincular GitHub**.
+
+Pegá el enlace al historial de tu repositorio. El corrector revisa que el repositorio sea tuyo y que tenga al menos tres commits.
+
+::: ld-enviar
+:::
+
+## Para seguir
+
+Ya tenés un historial. En la próxima lección vas a usarlo para comparar dos versiones y ver qué cambió, y para recuperar un párrafo que borraste.

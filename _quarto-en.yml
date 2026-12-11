@@ -14,6 +14,8 @@ website:
             text: "2 · What's inside a .docx"
           - href: lessons/03-markdown-completo.qmd
             text: "3 · Full Markdown"
+          - href: lessons/04-primer-historial.qmd
+            text: "4 · Your first history"
   page-footer:
     center:
       - text: "What I store"
@@ -26,7 +28,7 @@ lecciones:
   - { num: 1, zona: 1, archivo: "01-texto-plano", titulo: "You already write plain text" }
   - { num: 2, zona: 1, archivo: "02-adentro-docx", titulo: "What's inside a .docx" }
   - { num: 3, zona: 1, archivo: "03-markdown-completo", titulo: "Full Markdown" }
-  - { num: 4, zona: 1, titulo: "Your first history" }
+  - { num: 4, zona: 1, archivo: "04-primer-historial", titulo: "Your first history" }
   - { num: 5, zona: 1, titulo: "Compare and go back" }
   - { num: 6, zona: 2, titulo: "On your computer" }
   - { num: 7, zona: 2, titulo: "Word as an output" }
