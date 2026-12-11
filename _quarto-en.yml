@@ -18,6 +18,8 @@ website:
             text: "4 · Your first history"
           - href: lessons/05-comparar-volver.qmd
             text: "5 · Compare and go back"
+          - href: lessons/06-en-tu-compu.qmd
+            text: "6 · On your computer"
   page-footer:
     center:
       - text: "What I store"
@@ -32,7 +34,7 @@ lecciones:
   - { num: 3, zona: 1, archivo: "03-markdown-completo", titulo: "Full Markdown" }
   - { num: 4, zona: 1, archivo: "04-primer-historial", titulo: "Your first history" }
   - { num: 5, zona: 1, archivo: "05-comparar-volver", titulo: "Compare and go back" }
-  - { num: 6, zona: 2, titulo: "On your computer" }
+  - { num: 6, zona: 2, archivo: "06-en-tu-compu", titulo: "On your computer" }
   - { num: 7, zona: 2, titulo: "Word as an output" }
   - { num: 8, zona: 2, titulo: "Beyond Markdown" }
   - { num: 9, zona: 2, titulo: "Collaborate" }
