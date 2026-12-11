@@ -21,6 +21,8 @@ website:
             text: "6 · En tu compu"
           - href: lessons/07-word-salida.qmd
             text: "7 · Word como salida"
+          - href: lessons/08-mas-alla-markdown.qmd
+            text: "8 · Más allá de Markdown"
   page-footer:
     center:
       - text: "Qué guardo"
@@ -37,7 +39,7 @@ lecciones:
   - { num: 5, zona: 1, archivo: "05-comparar-volver", titulo: "Comparar y volver atrás" }
   - { num: 6, zona: 2, archivo: "06-en-tu-compu", titulo: "En tu compu" }
   - { num: 7, zona: 2, archivo: "07-word-salida", titulo: "Word como salida" }
-  - { num: 8, zona: 2, titulo: "Más allá de Markdown" }
+  - { num: 8, zona: 2, archivo: "08-mas-alla-markdown", titulo: "Más allá de Markdown" }
   - { num: 9, zona: 2, titulo: "Colaborar" }
   - { num: 10, zona: 3, titulo: "Los números salen del análisis" }
   - { num: 11, zona: 3, titulo: "Tu propio sitio o libro" }

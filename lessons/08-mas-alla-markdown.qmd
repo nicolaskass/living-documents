@@ -1,0 +1,97 @@
+---
+title: "Lección 8 · Más allá de Markdown"
+leccion: 8
+tiempo: 15
+instalar: "Nada (ya tenés Quarto)"
+evidencia:
+  tipo: enlace
+  etiqueta: "Pegá el enlace a tu repositorio (github.com/tu-usuario/mi-informe)"
+---
+
+## Para qué te sirve
+
+Con el mismo archivo que te dio el `.docx` podés tener también un PDF prolijo y una página web. Solo sumás unas líneas al encabezado, sin escribir nada de nuevo. Y cuando una revista te pida LaTeX, vas a saber qué es y por qué no hace falta empezar por ahí.
+
+## Al terminar vas a poder
+
+**Generar** el mismo documento como PDF y como página web, y **elegir** entre Markdown, LaTeX, Typst y HTML según el caso.
+
+## La idea
+
+Markdown es uno entre varios lenguajes de marcas. Los otros son más potentes y más complicados. Este es el mismo título y la misma negrita en cuatro de ellos:
+
+| Lenguaje | Título | Negrita |
+|---|---|---|
+| Markdown | `# Sitios` | `**marzo**` |
+| LaTeX | `\section{Sitios}` | `\textbf{marzo}` |
+| Typst | `= Sitios` | `*marzo*` |
+| HTML | `<h1>Sitios</h1>` | `<strong>marzo</strong>` |
+
+En Typst la negrita lleva un solo asterisco, como en WhatsApp.
+
+No hace falta que aprendas los otros tres. Quarto los escribe por vos. Cuando le pedís un PDF con `typst`, traduce tu Markdown a **Typst** y Typst arma el PDF. Cuando le pedís una página web con `html`, lo traduce a **HTML**, y vos seguís escribiendo en Markdown.
+
+Así se ve un pedazo del Typst que Quarto escribió a partir del informe de las lecciones anteriores:
+
+```
+= Sitios
+Volvimos a Punta Lara y a Isla Paulino. Contamos 75 individuos en total#footnote[Sin contar los juveniles.].
+
+#table(
+  columns: 2,
+  align: (auto,right,),
+  table.header([Sitio], [Individuos],),
+  table.hline(),
+  [Punta Lara], [42],
+  [Isla Paulino], [33],
+)
+```
+
+### Cuál conviene
+
+- **Markdown con Quarto**, casi siempre. Escribís en un formato simple y sacás `.docx`, PDF o web según quién lo pida.
+- **Typst**, para un PDF con un diseño cuidado, como una tesis, un póster o un programa de materia. Viene con Quarto y arma el PDF sin instalar nada más.
+- **LaTeX**, cuando la revista te da su plantilla en LaTeX, algo común en matemática, física, informática y estadística, y en algunas revistas de biología. Su forma de escribir fórmulas es la misma que usaste en la lección 3 entre signos `$`. Hay que instalarlo aparte (`quarto install tinytex`) y aprenderlo lleva tiempo. Con `pdf` en el `format:`, Quarto te deja escribir en Markdown y generar el PDF con LaTeX.
+- **HTML**, para publicar en la web. Lo leen todos los navegadores, y con Quarto también podés hacer sitios enteros, como este curso. Eso es la lección 11.
+
+## Ejercicio
+
+1. Abrí `informe.md` en VS Code y cambiá el `format:` del encabezado por este:
+
+   ```yaml
+   format:
+     docx:
+       reference-doc: plantilla.docx
+     typst:
+       papersize: a4
+     html:
+       embed-resources: true
+   ```
+
+   `docx`, `typst` y `html` tienen que ir a la misma altura, porque en YAML la sangría tiene significado. La línea `papersize: a4` es para que el PDF salga en A4: si no, sale en tamaño carta.
+2. En la terminal, escribí `quarto render informe.md`. Ahora aparecen tres archivos: `informe.docx`, `informe.pdf` e `informe.html`.
+3. Abrí el PDF y la página web (doble clic en `informe.html`, se abre en el navegador). Es el mismo texto, con la tabla y la nota al pie, en tres formatos.
+4. Si querés ver el Typst que escribe Quarto, corré `quarto render informe.md --to typst -M keep-typ:true` y abrí `informe.typ`.
+5. Hacé un commit con los archivos nuevos y apretá **Sync Changes**.
+
+Con `embed-resources: true` la página web queda en un solo archivo, que podés mandar por mail como un PDF. Sin esa línea, Quarto deja al lado una carpeta con lo que la página necesita.
+
+::: {.callout-tip icon=false}
+## 🤖 ¿Necesitás ayuda?
+Si querés cambiar algo del PDF (la letra, los márgenes, el interlineado), pedíselo a tu asistente de IA: *«Uso Quarto con formato typst. ¿Qué tengo que agregar al encabezado YAML para que el PDF use letra de 12 puntos y márgenes de 3 cm?»*. Probá lo que te dé y fijate si el PDF cambió como esperabas.
+:::
+
+## Lo que cuesta
+
+Typst es nuevo y tiene pocas plantillas de revistas. LaTeX tiene plantillas para muchas revistas, pero se aprende despacio y sus mensajes de error son difíciles de leer. Por eso conviene escribir en Markdown, dejar que Quarto haga la traducción y meterse con LaTeX solo cuando una revista lo exige.
+
+## ¿La hiciste?
+
+Pegá el enlace a tu repositorio. El corrector revisa que sea tuyo y que tenga un archivo `.pdf` y uno `.html`. Necesitás tener GitHub vinculado, como en la lección 4.
+
+::: ld-enviar
+:::
+
+## Para seguir
+
+Hasta acá trabajaste solo. En la próxima lección vas a proponer un cambio en un repositorio ajeno, el de este curso, y vas a ver cómo se trabaja con alguien que sigue usando Word.
