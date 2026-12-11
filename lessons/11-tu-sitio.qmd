@@ -25,7 +25,7 @@ Hasta ahora generabas un archivo por vez: `quarto render pinguinos.qmd`. Para un
 
 El resultado va a una carpeta `docs`. GitHub Pages puede publicar lo que haya en esa carpeta: cada vez que hacés `quarto render`, commit y Sync, el sitio se actualiza en uno o dos minutos.
 
-Lo mismo sirve para un libro. Con `type: book` en vez de `type: website`, cada capítulo es un archivo y Quarto arma el índice, la numeración y una sola lista de referencias, y sirve para escribir una tesis.
+Lo mismo vale para un libro. Con `type: book` en vez de `type: website`, cada capítulo es un archivo y Quarto arma el índice, la numeración y una sola lista de referencias, y sirve para escribir una tesis.
 
 ### Citas
 
