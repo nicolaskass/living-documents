@@ -1,0 +1,103 @@
+---
+title: "Lesson 6 · On your computer"
+translated-from: 65c342d
+leccion: 6
+tiempo: 30
+instalar: "git and VS Code"
+evidencia:
+  tipo: enlace
+  etiqueta: "Paste the link to the commit you made from VS Code (github.com/…/commit/…)"
+---
+
+## Why it matters
+
+So far you've worked on the GitHub website. It's a good way to understand what a commit is, but it's awkward for everyday writing. In this lesson your repository also moves onto your computer. You write in an editor, with `Ctrl + B` for bold, and you save the history with one button.
+
+## By the end you'll be able to
+
+**Sync** a repository between GitHub and your computer, and **make** commits from your editor.
+
+## The idea
+
+You're going to install two programs:
+
+- **git**, the program that keeps the history. On the website you used it without seeing it, because GitHub has it installed. On your computer, you need it yourself.
+- **VS Code**, the editor. It's free and has git built in. It shows you what you've changed and lets you make commits with one button and upload them to GitHub with another.
+
+From now on your repository lives in two places, GitHub and your computer. You work on your computer and, whenever you want, you **sync**. Your commits go up to GitHub and, if you changed something on the website, that change comes down to your computer.
+
+In VS Code, the diff you used to read on GitHub appears next to the file, before you make the commit. That way you can see what you're about to save:
+
+![VS Code with the git panel on the left: the commit message, the Commit button and the changed file. On the right, the diff: the previous version in red and the new one in green.](img/vscode-git.png){fig-alt="Screenshot of VS Code: on the left the Source Control panel with the message «Corrijo el total de individuos» and the Commit button; on the right, informe.md in two columns, with 73 in red and 75 in green, and a new line added."}
+
+If you regret a change before committing it, you can undo it from the panel. The curved arrow next to the file (**Discard Changes**) throws away all its changes. You can't get them back afterwards, so VS Code asks you to confirm. The small arrow between the two columns of the diff undoes just that one change.
+
+## Exercise
+
+**Install.**
+
+1. **git.**
+   - **Windows:** download it from [git-scm.com](https://git-scm.com/downloads) and install it. The installer asks a lot of questions. Accept the defaults by clicking **Next**.
+   - **macOS:** open Terminal, type `git --version` and press Enter. If you don't have it, macOS offers to install the developer tools. Accept with **Install**.
+2. **VS Code.** Download it from [code.visualstudio.com](https://code.visualstudio.com) and install it.
+3. **Bold with `Ctrl + B`.** In VS Code, open the extensions (the icon with four little squares, on the left), search for **Markdown All in One** and install it.
+
+**Tell git who you are.** Every commit carries a name and an email address. In VS Code, open a terminal (menu **Terminal → New Terminal**) and type these two lines, with your details:
+
+```
+git config --global user.name "Your Name"
+git config --global user.email "your-email"
+```
+
+If you turned on the private email option in lesson 4, use the address GitHub shows you under **Settings → Emails**, the one ending in `@users.noreply.github.com`. You only do this once.
+
+**Bring in your repository.**
+
+4. In VS Code, open the git panel (the branch icon, on the left) and click **Clone Repository → Clone from GitHub**. VS Code asks you to sign in to GitHub. Click **Allow**. Your browser opens, you accept there and go back to VS Code.
+5. Choose `my-report` and a folder on your computer to keep it in, such as Documents (on Windows, preferably a folder that isn't synced with OneDrive). When VS Code asks whether you want to open it, click **Open**, and if it asks whether you trust the authors, **Yes, I trust the authors**, because you're the author.
+
+**Work and save.**
+
+6. Open `report.md`, change something and save with `Ctrl + S` (`⌘ + S` on macOS). Try `Ctrl + B` (`⌘ + B` on macOS) on a word.
+7. In the git panel, click the file and you'll see the diff, as in the screenshot.
+8. Write a message and click **Commit**. If VS Code asks whether you want to include all your changes (*stage all your changes*), answer **Yes**.
+9. Click **Sync Changes** to upload the commit to GitHub. If it asks, accept with **OK**.
+10. On GitHub, open your repository's history. The new commit is there. Open it and copy the address.
+
+::: {.callout-note collapse="true"}
+## Optional: writing in Obsidian
+
+If you'd rather see the formatting in the text itself, without a preview alongside, try [Obsidian](https://obsidian.md). In Obsidian, choose **Open folder as vault** and pick the `my-report` folder you cloned. You write in Obsidian and keep making commits from VS Code, because both work on the same files.
+
+<!-- Obsidian screenshot: Nicolás takes it (img/obsidian.png) -->
+
+Obsidian keeps its settings in an `.obsidian` folder, which VS Code will show you as a change. To make git ignore it, create a `.gitignore` file in the repository folder, using VS Code, before your next commit. It needs this line:
+
+```
+.obsidian/
+```
+
+Obsidian also has a plugin, **Obsidian Git**, that makes commits on its own every few minutes if you set it up. On Windows it usually works without extra steps. On macOS it will ask you for a GitHub access token and a couple of terminal commands, so it's best left until you're comfortable with git.
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+If something goes wrong, copy the whole error message and paste it into your AI assistant: *"I'm using git in VS Code and got this error. What does it mean and how do I fix it?"* Git's errors usually say what happened, just in a strange language.
+:::
+
+## What it costs
+
+The first installation. That's two programs, one configuration and one sign-in, and the first time it can take half an hour. After that, each change means saving, writing a message, and clicking **Commit** and then **Sync Changes**.
+
+If you want to go a step further, the **GitDoc** extension for VS Code can make commits on its own every time you save, if you turn it on. Get used to making them by hand first, because each commit's message is what later lets you find a change.
+
+## Done?
+
+Paste the link to the commit you made from VS Code. The checker confirms that the repository is yours and that the commit was made from your computer, not from the GitHub website. You need GitHub linked, as in lesson 4.
+
+::: ld-enviar
+:::
+
+## Keep going
+
+You now have your document in plain text, with a history, on your computer. In the next lesson you turn it into a `.docx` for anyone who asks for it in Word, formatted with a template.
