@@ -55,7 +55,7 @@ Vas a crear un repositorio, guardar en él el texto de la lección 3 y cambiarlo
 3. **Creá el archivo.** En el repositorio vacío, buscá el enlace **creating a new file** (o, si el repositorio ya tiene archivos, **Add file → Create new file**). Llamalo `informe.md` y pegá el texto que escribiste en la lección 3. Si no lo tenés a mano, cualquier texto en Markdown sirve.
 4. **Hacé el primer commit.** Apretá **Commit changes…**, escribí un mensaje, por ejemplo «Primera versión del informe», y confirmá con **Commit changes**.
 5. **Cambialo dos veces más.** Abrí `informe.md`, apretá el lápiz (**Edit this file**), cambiá algo y hacé otro commit con un mensaje que diga qué cambiaste. Repetilo una vez más con otro cambio.
-6. **Mirá el historial.** En la página del repositorio, apretá **Commits** (o el reloj, arriba de la lista de archivos). Ahí están tus tres commits, con su mensaje y su fecha.
+6. **Mirá el historial.** En la página del repositorio, apretá **Commits** (o el reloj, arriba de la lista de archivos). Ahí están tus tres commits, con su mensaje y su fecha. Si al crear el repositorio sumaste un README, vas a ver cuatro.
 
 ::: {.callout-note}
 ## Un repositorio público lo ve cualquiera
