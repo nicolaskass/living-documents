@@ -1,0 +1,94 @@
+---
+title: "Lesson 9 · Collaborate"
+translated-from: d0c1397
+leccion: 9
+tiempo: 20
+instalar: "Nothing"
+evidencia:
+  tipo: enlace
+  etiqueta: "Paste the link to your pull request (github.com/nicolaskass/living-documents/pull/…)"
+---
+
+## Why it matters
+
+Hardly anything gets written alone. There are usually co-authors, a supervisor or reviewers. In this lesson you'll see the two ways of working with other people. With someone who also uses git, you propose changes in their repository. With someone who still works in Word, you send a `.docx`, they send it back with corrections, and you bring their changes into your plain text.
+
+## By the end you'll be able to
+
+**Propose** a change to someone else's repository with a pull request, and **merge in** the corrections of someone who works in Word.
+
+## The idea
+
+### Proposing a change: the pull request
+
+You can't make commits in someone else's repository, because it isn't yours. What you make is a proposal. GitHub copies the repository to your account (that copy is called a **fork**), you make the change in your copy, and you ask the owner to add it to theirs. That request is a **pull request**.
+
+The owner sees the diff of your proposal, can leave you comments on a specific line, like margin comments in Word, and when they're happy with it, accepts it with a button. It's the usual way to contribute to open-source software on GitHub, and it works just as well for a document with co-authors.
+
+### With someone who still uses Word
+
+Your supervisor doesn't need to learn git. The round trip goes like this:
+
+1. You generate the `.docx` with Quarto, as in lesson 7, and send it.
+2. They correct it with Word's **Track Changes** turned on and send it back.
+3. You convert it to Markdown with pandoc, over your `report.md`. Pandoc accepts every tracked change, so the changes arrive already applied, as ordinary text.
+4. VS Code shows you the diff, with each of your supervisor's changes next to your version. With the arrow from lesson 6 you decide which ones stay.
+
+This is how a correction looks in the diff after going through pandoc. Your supervisor changed 75 to 77 and added a sentence:
+
+```diff
+-We went back to Punta Lara and Isla Paulino.
+-We counted 75 individuals in total.
++We went back to Punta Lara and Isla Paulino. We counted 77 individuals in total. The tall grass data is still missing.
+```
+
+Pandoc, not your supervisor, merged the two lines at the top into one. The second part of the exercise lists everything pandoc changes on its own.
+
+## Exercise
+
+**Part one: your name on the graduates list.** This course's repository has an `egresados` folder ("graduates") with one text file per person.
+
+1. Go to [github.com/nicolaskass/living-documents](https://github.com/nicolaskass/living-documents) and open the `egresados` folder.
+2. Click **Add file → Create new file**. Since the repository isn't yours, GitHub tells you your change will go to a copy in your account, which is the fork. If it asks you to create one first, click **Fork this repository**.
+3. Name the file after your GitHub username, ending in `.txt` (for example `your-username.txt`), and write your name inside it the way you want it to appear. Just before the name box you should see `egresados /`; if it isn't there, type `egresados/` at the start of the name.
+4. Click **Commit changes…** and then **Propose changes**.
+5. On the next page, click **Create pull request**, write a short message if you like, and click **Create pull request** again.
+6. Copy the URL of the pull request page. Once it's accepted, you'll see your file in the `egresados` folder.
+
+**Part two: a correction from Word (optional).** Do it with a real person, or play the supervisor yourself.
+
+1. Commit everything you have, so you have something to go back to.
+2. Generate the `.docx` with `quarto render report.md --to docx` and send it to someone who'll correct it in Word with Track Changes on (**Review → Track Changes**).
+3. Save the file they send back in the repository folder, for example as `report-corrected.docx`, and type in the terminal:
+
+   ```
+   quarto pandoc report-corrected.docx -s --wrap=none -o report.md
+   ```
+
+4. In VS Code's git panel, click `report.md`. You'll see every change. Keep the ones you want. Undo the others with the arrow between the two columns.
+5. Commit with a message like "Merge in my supervisor's corrections".
+
+::: {.callout-warning}
+## What pandoc changes on its own
+On the way back from Word, pandoc writes the Markdown its own way. It drops the quotes around the title, puts the sentences of a paragraph on one line, writes tables in a different syntax (they look the same in the document) and, most importantly, replaces the YAML header with one that only has the title, so the `format:` line with your template disappears. Those changes show up in the diff too, mixed in with your supervisor's, and you undo them with the arrow like any other, starting with the header. Margin comments don't come through either, so read them in Word before converting.
+:::
+
+::: {.callout-tip icon=false}
+## 🤖 Need help?
+If the diff has lots of changes and you can't tell which ones are your supervisor's, copy it and paste it into your AI assistant: *"This diff mixes content corrections with formatting changes. Which ones change what the text says?"*. Then decide in VS Code what stays. If the text is unpublished or confidential, don't paste it into an outside service.
+:::
+
+## What it costs
+
+The round trip with Word takes effort. You have to ask the other person to use Track Changes, convert and separate the corrections from the formatting noise, and deal with comments by hand. With two or three co-authors in Word it gets tiring, so it's worth showing them the GitHub workflow. One of them may be willing to send corrections straight as a pull request.
+
+## Done?
+
+Paste the link to your pull request. The checker makes sure it's a pull request to the course repository and that you opened it. You don't have to wait for it to be accepted. You need to have linked your GitHub account, as in lesson 4.
+
+::: ld-enviar
+:::
+
+## Keep going
+
+In the next lesson the numbers in your text stop being copied by hand and come straight from the data analysis.
