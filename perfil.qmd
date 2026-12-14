@@ -1,0 +1,9 @@
+---
+title: "Mi perfil"
+toc: false
+---
+
+Tu perfil es privado: lo ves vos y, desde el panel del curso, yo. No se muestra a otras personas.
+
+::: ld-perfil
+:::

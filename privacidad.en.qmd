@@ -7,9 +7,13 @@ You can do the whole course without logging in. If you log in with Google or Git
 ## If you log in
 
 - **Your name, your email and your GitHub username**, if you log in with GitHub. Google or GitHub hand them over when you accept. Your password never comes through here.
+- **The link to your photo** on Google or GitHub. I don't copy the photo or store it anywhere else: it's loaded straight from Google or GitHub, and you can hide it in your profile.
+- **What you write about yourself** in your profile, if anything (up to 280 characters).
 - **What you send in each lesson:** the lesson number, whatever you write in the box (if anything) and the date.
 
 I use your email only for course matters, like the certificate. I don't share it with anyone or use it for advertising.
+
+Your profile is private: only you can see it, and I can see it from the course panel. It isn't shown to anyone else. The name you enter there is the name on your certificate.
 
 ## If you don't log in
 
@@ -23,11 +27,11 @@ I count visits with [Umami](https://umami.is), running on my own server. It uses
 
 Everything stays on my own server, rented from Hetzner. I keep it while the course is active or until you ask me to delete it.
 
+I make a backup every day and keep each one for 30 days, on the server and on my own computer. If you delete your account or ask me to delete your data, it also disappears from the backups within 31 days at most.
+
 ## See, correct or delete your data
 
-You have the right to see, correct and delete your data (Argentine Personal Data Protection Law 25,326). To delete it now, while logged in:
-
-<button type="button" class="btn btn-outline-danger ld-borrar" data-confirmar="Delete your account, your submissions and your progress? This cannot be undone." data-listo="Done: your data has been deleted.">Delete my data</button>
+You have the right to see, correct and delete your data (Argentine Personal Data Protection Law 25,326). To correct or delete your data, log in and go to [My profile](perfil.qmd).
 
 For anything else, write to me in the [course Discussions](https://github.com/nicolaskass/living-documents/discussions). If I don't answer, you can complain to Argentina's Agency for Access to Public Information, the authority that enforces the law.
 

@@ -488,3 +488,12 @@ body:has(.m-hero) main h2.anchored::before { content: "§ " counter(seccion, dec
 .m-parte.activa { outline: 2px dashed var(--tinta-dura); background: rgba(163,230,53,.22); }
 .m-leyenda li.activa strong { box-shadow: none; background: var(--a3); padding: 0 .2em; margin-left: -.2em; }
 .m-dato { color: var(--a2); }
+
+/* formularios (perfil y envíos): contorno de tinta, como el resto */
+:root body .ld-perfil-form .form-control, :root body .ld-envio .form-control { border: 2px solid var(--tinta-dura); border-radius: 4px; }
+:root body .ld-perfil-form .form-control:focus { box-shadow: 0 0 0 3px rgba(29,78,216,.25); border-color: var(--a1); }
+:root body .ld-perfil-form .form-check-input { border: 2px solid var(--tinta-dura); }
+.ld-perfil-form .ld-msj { margin: .6rem 0 0; }
+.ld-perfil-form > .ld-chico:last-child { margin-top: 1.2rem; }
+:root body .ld-borrar { border: 2px solid #b91c1c; border-radius: 4px; color: #b91c1c; font-weight: 600; box-shadow: 3px 3px 0 #b91c1c; }
+:root body .ld-borrar:hover { background: #b91c1c; color: #fff; }

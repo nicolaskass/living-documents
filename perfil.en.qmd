@@ -1,0 +1,9 @@
+---
+title: "My profile"
+toc: false
+---
+
+Your profile is private: only you can see it, and I can see it from the course panel. It isn't shown to anyone else.
+
+::: ld-perfil
+:::

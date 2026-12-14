@@ -23,6 +23,12 @@
     numero: 'Your number', enlace: 'Paste the link', tallerVacio: 'Write something in the workshop first.', esEjemplo: 'That is still the example text. Replace it with something of your own.',
     empezar: 'This lesson is part of a 12-lesson path. To do it with a certificate, start with lesson 0 →',
     seguir: 'You are on lesson {n} →',
+    perfil: { menu: 'My profile', entrar: 'Log in to see your profile:', foto: 'Your photo comes from Google or GitHub.', sinFoto: 'Your Google or GitHub account has no photo.',
+      ocultar: "Don't show my photo", nombre: 'First name and surname', nombreAyuda: 'This is how it will appear on your certificate.',
+      email: 'Email', emailAyuda: "It comes from Google or GitHub and can't be changed here.", bio: 'About you (optional)',
+      guardar: 'Save', guardando: 'Saving…', guardado: 'Saved.', errNombre: 'Enter your name (up to 120 characters).', errBio: 'The text about you can be up to 280 characters.',
+      cuentas: 'You log in with', borrarTit: 'Delete your account', borrarTxt: "This deletes your profile, your submissions and your progress. It can't be undone.",
+      borrar: 'Delete my account', confirmar: "Delete your account, your submissions and your progress? It can't be undone.", listo: 'Done: your data has been deleted.' },
     privacidad: 'What I store', avisos: { cancelado: 'Login cancelled.', error: 'Login failed. Try again.', vinculada: 'GitHub linked to your account.', 'ya-vinculada': 'That GitHub account was already linked to another person.' }
   } : {
     copiar: 'Copiar', copiado: 'Copiado',
@@ -42,6 +48,12 @@
     numero: 'Tu número', enlace: 'Pegá el enlace', tallerVacio: 'Primero escribí algo en el taller.', esEjemplo: 'Ese es todavía el texto de ejemplo. Cambialo por uno tuyo.',
     empezar: 'Esta lección es parte de un recorrido de 12. Para hacerlo con certificado, empezá por la lección 0 →',
     seguir: 'Vas por la lección {n} →',
+    perfil: { menu: 'Mi perfil', entrar: 'Iniciá sesión para ver tu perfil:', foto: 'Tu foto viene de Google o de GitHub.', sinFoto: 'Tu cuenta de Google o GitHub no tiene foto.',
+      ocultar: 'No mostrar mi foto', nombre: 'Nombre y apellido', nombreAyuda: 'Así va a figurar en tu certificado.',
+      email: 'Mail', emailAyuda: 'Viene de Google o de GitHub y no se puede cambiar acá.', bio: 'Sobre vos (opcional)',
+      guardar: 'Guardar', guardando: 'Guardando…', guardado: 'Guardado.', errNombre: 'Escribí tu nombre (hasta 120 caracteres).', errBio: 'El texto sobre vos puede tener hasta 280 caracteres.',
+      cuentas: 'Entrás con', borrarTit: 'Borrar tu cuenta', borrarTxt: 'Se borran tu perfil, tus envíos y tu avance. No se puede deshacer.',
+      borrar: 'Borrar mi cuenta', confirmar: '¿Borrar tu cuenta, tus envíos y tu avance? No se puede deshacer.', listo: 'Listo: tus datos se borraron.' },
     privacidad: 'Qué guardo', avisos: { cancelado: 'Cancelaste el inicio de sesión.', error: 'No se pudo iniciar sesión. Probá de nuevo.', vinculada: 'GitHub quedó vinculado a tu cuenta.', 'ya-vinculada': 'Esa cuenta de GitHub ya estaba vinculada a otra persona.' }
   };
   var raiz = (function () {
@@ -99,6 +111,7 @@
       titulo = yo.nombre || (yo.cuentas[0] && yo.cuentas[0].usuario) || '👤';
       var tieneGh = yo.cuentas.some(function (c) { return c.proveedor === 'github'; });
       if (!tieneGh) item(T.vincular, function () { api('POST', '/api/vincular').then(function (r) { login('github', '&vincular=' + encodeURIComponent(r.codigo)); }); });
+      item(T.perfil.menu, function () { location.href = raiz + 'perfil.html'; });
       item(T.privacidad, function () { location.href = raiz + 'privacidad.html'; });
       item(T.salir, function () { api('POST', '/api/salir').catch(function () {}).then(function () { localStorage.removeItem('ld-token'); location.reload(); }); });
     } else {
@@ -245,8 +258,61 @@
     });
   }
 
+  // 5. Página «Mi perfil»: <div class="ld-perfil"></div>
+  function perfil(yo) {
+    var caja = document.querySelector('.ld-perfil');
+    if (!caja) return;
+    var P = T.perfil;
+    if (!yo) { caja.appendChild(el('p', { text: P.entrar })); caja.appendChild(botonesLogin()); return; }
+    var largo = function (s) { return Array.from(s).length; };
+    var nombre = el('input', { type: 'text', class: 'form-control', id: 'ld-nombre', maxlength: '120', autocomplete: 'name' });
+    nombre.value = yo.nombre || '';
+    var bio = el('textarea', { class: 'form-control', id: 'ld-bio', rows: '3' });
+    bio.value = yo.bio || '';
+    var cuenta = el('span', { class: 'ld-chico ld-contador', 'aria-live': 'polite' });
+    var contar = function () { var n = largo(bio.value); cuenta.textContent = n + ' / 280'; cuenta.classList.toggle('ld-no', n > 280); };
+    bio.addEventListener('input', contar); contar();
+    var ocultar = el('input', { type: 'checkbox', class: 'form-check-input', id: 'ld-ocultar' });
+    ocultar.checked = !!yo.ocultarFoto;
+    var img = yo.foto ? el('img', { src: yo.foto, alt: '', width: '72', height: '72', referrerpolicy: 'no-referrer', class: 'ld-foto' }) : null;
+    var verFoto = function () { if (img) img.classList.toggle('ld-oculta', ocultar.checked); };
+    ocultar.addEventListener('change', verFoto); verFoto();
+    var msj = el('p', { class: 'ld-msj', role: 'status' });
+    var btn = el('button', { type: 'submit', class: 'btn btn-primary', text: P.guardar });
+    var campo = function (id, etiqueta, control, ayuda) {
+      return el('div', { class: 'ld-campo' }, [el('label', { for: id, class: 'form-label', text: etiqueta }), control, ayuda ? el('div', { class: 'form-text', text: ayuda }) : null]);
+    };
+    var email = el('input', { type: 'text', class: 'form-control', id: 'ld-email', readonly: '' });
+    email.value = yo.email || '';
+    var form = el('form', { class: 'ld-perfil-form', novalidate: '' }, [
+      el('div', { class: 'ld-perfil-foto' }, [img, el('div', {}, [
+        el('p', { class: 'ld-chico', text: yo.foto ? P.foto : P.sinFoto }),
+        yo.foto ? el('div', { class: 'form-check' }, [ocultar, el('label', { class: 'form-check-label', for: 'ld-ocultar', text: P.ocultar })]) : null])]),
+      campo('ld-nombre', P.nombre, nombre, P.nombreAyuda),
+      campo('ld-email', P.email, email, P.emailAyuda),
+      campo('ld-bio', P.bio, bio, null), cuenta,
+      el('div', { class: 'ld-acciones' }, [btn]), msj,
+      el('p', { class: 'ld-chico', text: P.cuentas + ': ' + yo.cuentas.map(function (c) { return (c.proveedor === 'google' ? 'Google' : 'GitHub') + (c.usuario ? ' (' + c.usuario + ')' : ''); }).join(' · ') })
+    ]);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var n = nombre.value.trim();
+      if (!n || largo(n) > 120) { msj.textContent = P.errNombre; nombre.focus(); return; }
+      if (largo(bio.value.trim()) > 280) { msj.textContent = P.errBio; bio.focus(); return; }
+      btn.disabled = true; msj.textContent = P.guardando;
+      api('PATCH', '/api/yo', { nombre: n, bio: bio.value, ocultarFoto: ocultar.checked })
+        .then(function (r) { nombre.value = r.nombre; msj.textContent = P.guardado; })
+        .catch(function (err) { msj.textContent = err.message === '401' ? T.vencida : T.error; })
+        .then(function () { btn.disabled = false; });
+    });
+    caja.appendChild(form);
+    caja.appendChild(el('h2', { text: P.borrarTit }));
+    caja.appendChild(el('p', { text: P.borrarTxt }));
+    caja.appendChild(el('button', { type: 'button', class: 'btn btn-outline-danger ld-borrar', 'data-confirmar': P.confirmar, 'data-listo': P.listo, text: P.borrar }));
+  }
+
   function arrancar(yo) {
-    barra(yo); bloques(yo); recorrido(yo); borrado(); prompts();
+    barra(yo); bloques(yo); recorrido(yo); perfil(yo); borrado(); prompts();
     if (aviso && T.avisos[aviso]) {
       var a = el('div', { class: 'alert alert-info ld-aviso', role: 'status', text: T.avisos[aviso] });
       var main = document.querySelector('main') || document.body;

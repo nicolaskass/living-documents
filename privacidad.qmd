@@ -7,9 +7,13 @@ El curso se puede hacer entero sin iniciar sesión. Si iniciás sesión con Goog
 ## Si iniciás sesión
 
 - **Tu nombre, tu mail y tu usuario de GitHub**, si entrás con GitHub. Me los pasa Google o GitHub cuando aceptás. Tu contraseña nunca pasa por acá.
+- **El enlace a tu foto** de Google o GitHub. No la copio ni la guardo en otro lado: se carga directo desde Google o GitHub, y podés ocultarla en tu perfil.
+- **Lo que escribas sobre vos** en tu perfil, si escribís algo (hasta 280 caracteres).
 - **Lo que enviás en cada lección:** el número de lección, lo que escribas en el cuadro (si escribís algo) y la fecha.
 
 Uso tu mail solo para cosas del curso, como el certificado. No lo comparto con nadie ni lo uso para publicidad.
+
+Tu perfil es privado: lo ves vos y, desde el panel del curso, yo. No se muestra a otras personas. El nombre que cargues ahí es el que va en el certificado.
 
 ## Si no iniciás sesión
 
@@ -23,11 +27,11 @@ Cuento visitas con [Umami](https://umami.is), instalado en un servidor propio. N
 
 Todo queda en un servidor propio, alquilado a Hetzner. Lo guardo mientras el curso esté activo o hasta que pidas que lo borre.
 
+Hago una copia de seguridad por día y guardo cada una 30 días, en el servidor y en mi computadora. Si borrás tu cuenta o me pedís que borre tus datos, desaparecen también de las copias en 31 días como máximo.
+
 ## Ver, corregir o borrar tus datos
 
-Tenés derecho a ver, corregir y borrar tus datos (Ley 25.326 de Protección de los Datos Personales). Para borrarlos ahora, con la sesión iniciada:
-
-<button type="button" class="btn btn-outline-danger ld-borrar" data-confirmar="¿Borrar tu cuenta, tus envíos y tu avance? No se puede deshacer." data-listo="Listo: tus datos se borraron.">Borrar mis datos</button>
+Tenés derecho a ver, corregir y borrar tus datos (Ley 25.326 de Protección de los Datos Personales). Para corregirlos o borrarlos, iniciá sesión y entrá a [Mi perfil](perfil.qmd).
 
 Para cualquier otra consulta, escribime en las [Discussions del curso](https://github.com/nicolaskass/living-documents/discussions). Si no te respondo, podés reclamar ante la Agencia de Acceso a la Información Pública, que es la autoridad de control de la ley.
 
