@@ -10,10 +10,15 @@ website:
 format:
   html:
     theme: cosmo
-    css: styles.css
+    css:
+      - styles.css
+      - assets/letras/letras.css
+      - oceano.css
     toc: true
     include-in-header: umami.html
-    include-after-body: progress.html
+    include-after-body:
+      - progress.html
+      - diseno.html
     filters:
       - leccion.lua
 
