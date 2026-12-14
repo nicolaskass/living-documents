@@ -26,6 +26,17 @@ El formato viene de una **plantilla**: un `.docx` vacío donde están definidos 
 
 Para el curso armé una plantilla genérica: [plantilla.docx](https://nicolaskass.github.io/living-documents/assets/plantilla.docx). Es A4, con márgenes de 2,5 cm, el texto en Georgia y los títulos en Arial, en verde.
 
+### Lo que se arma al generar
+
+En Word, el índice se actualiza con un botón que hay que acordarse de apretar, y la numeración de títulos, figuras y tablas es automática solo si usaste los estilos y las leyendas de Word; si no, se pone a mano. Con Quarto se piden en el encabezado:
+
+```yaml
+toc: true              # índice al principio
+number-sections: true  # secciones numeradas: 1, 1.1, 1.2…
+```
+
+Los números de las secciones, las figuras y las tablas ya vienen puestos en el `.docx`. El índice lo arma Word: al abrir el archivo pregunta si querés actualizar los campos del documento, y al decir que sí aparece. Si el archivo te llegó por mail o lo bajaste de internet, Word lo abre en vista protegida y la pregunta aparece cuando apretás «Habilitar edición». En el texto nombrás cada figura con una etiqueta y Quarto pone el número, así que si agregás una en el medio, al volver a generar los números se corren en todo el documento. Con la bibliografía pasa lo mismo: en la lección 11 vas a citar con una clave y Quarto arma la lista de referencias.
+
 ## Ejercicio
 
 **Instalar.**
@@ -54,7 +65,7 @@ Para el curso armé una plantilla genérica: [plantilla.docx](https://nicolaskas
    quarto render informe.md
    ```
 
-   Aparece `informe.docx` en la carpeta. Abrilo en Word. Tiene tu texto con el formato de la plantilla, con la tabla y las notas al pie en su lugar.
+   Aparece `informe.docx` en la carpeta. Abrilo en Word. Tiene tu texto con el formato de la plantilla, con la tabla y las notas al pie en su lugar. Si dejaste comentarios con `<!-- -->` en la lección 3, fijate que no están.
 6. Cambiá algo en `informe.md`, guardá y volvé a correr `quarto render informe.md`. El `.docx` se arma de nuevo con el cambio. En Windows, si Word lo tiene abierto, cerralo antes, porque si no Quarto no lo puede reemplazar.
 7. Hacé un commit con `informe.md`, `plantilla.docx` e `informe.docx`, y apretá **Sync Changes**.
 
@@ -80,11 +91,33 @@ Si `quarto render` muestra un error, copialo y pegáselo a tu asistente de IA ju
 
 Dos cosas. Los comentarios y el control de cambios de Word no pasan bien a Markdown: al convertir, pandoc acepta los cambios pendientes y deja afuera los comentarios, así que conviene resolverlos antes. Y la plantilla lleva un rato la primera vez, pero después sirve para todos tus documentos.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### La terminal no reconoce `quarto`.
+
+Cerrá VS Code y abrilo de nuevo después de instalar Quarto. Si sigue igual, reiniciá la compu, que en Windows a veces hace falta para que la terminal encuentre un programa nuevo.
+
+### El .docx sale sin el formato de la plantilla.
+
+Revisá que `plantilla.docx` esté en la misma carpeta que `informe.md` y que el encabezado diga `reference-doc: plantilla.docx`, con la sangría del ejemplo.
+
+### ¿Y si me piden cambios en el .docx?
+
+Los hacés en el `.md` y volvés a generar. Si te devuelven el `.docx` corregido, en la lección 9 está cómo traer esos cambios a tu texto.
+:::
+
 ## ¿La hiciste?
 
 Pegá el enlace a tu repositorio. El corrector revisa que sea tuyo y que tenga un archivo `.docx`. Necesitás tener GitHub vinculado, como en la lección 4.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **El `.docx` pasó a ser una salida, como un PDF.** Lo que le cambies a mano se pierde la próxima vez que lo generes, así que los cambios van en el `.md`.
+- **El formato vive en un archivo y el contenido en otro.** Cambiás la plantilla y cambia el aspecto de todos los documentos que generes con ella, sin tocar el texto.
+- **Un comando hace el formato que antes hacías a mano.** Cada vez que lo corrés, da el mismo resultado.
 :::
 
 ## Para seguir

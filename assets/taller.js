@@ -103,6 +103,13 @@ function armar(caja) {
   let modoCambios = false
   let md
 
+  // Los comentarios <!-- … --> no salen en el documento generado: la vista previa tampoco los muestra.
+  // Se respetan los que estén dentro de código (bloques con ``` o ~~~, o entre comillas invertidas).
+  function sinComentarios(t) {
+    return t.split(/(^(?:```|~~~)[^\n]*\n[\s\S]*?^(?:```|~~~)[ \t]*$)/m).map((parte, i) => i % 2 ? parte
+      : parte.split(/(`[^`\n]*`)/).map((x, j) => j % 2 ? x : x.replace(/<!--[\s\S]*?-->/g, '')).join('')).join('')
+  }
+
   function pintar() {
     if (!md) return
     if (modoCambios && automatico !== null) {
@@ -114,7 +121,7 @@ function armar(caja) {
       if (!partes.some(p => p.added || p.removed)) vista.replaceChildren(el('p', 'ld-chico', T.sinCambios))
       vista.classList.add('ld-diff')
     } else {
-      vista.innerHTML = md.render(area.value)
+      vista.innerHTML = md.render(sinComentarios(area.value))
       vista.classList.remove('ld-diff')
     }
   }

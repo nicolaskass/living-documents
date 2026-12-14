@@ -35,9 +35,17 @@ We measured `r nrow(penguins)` penguins.
 
 The `.docx` says "We measured 344 penguins." The 344 comes from counting the rows of the data file. If tomorrow the file has one more row, the document says 345 the next time you generate it. The line `#| include: false` tells Quarto to run the block but leave it out of the document.
 
+Inside a code block, lines that start with `#` (without the vertical bar of `#|`) are **comments**, and R and Python skip them. They explain what each step does, as `<!-- -->` does in the text (lesson 3). Here they don't appear in the document because the block isn't shown; if you showed the code, they'd appear with it.
+
 The data are the Antarctic Peninsula penguins ([palmerpenguins](https://allisonhorst.github.io/palmerpenguins/), public domain): 344 penguins of three species, with their island, bill and flipper measurements, body mass, sex and year. It's a `.csv`, a table in plain text where each row is a penguin and the columns are separated by commas. You can open it in VS Code or in Excel.
 
 You don't need to know how to program in R for this lesson. It's enough to copy the blocks and understand which number comes out of each one.
+
+### What reproducible means here
+
+This is, on a small scale, the reproducible science from lesson 0. If someone else downloads your `penguins.qmd` and your `penguins.csv` and generates the document, they reach the same 344 penguins and the same average as you, without asking you where each number came from. The analysis is written down, next to the text that uses it.
+
+As in lesson 0, the course covers the document. The rest, like publishing the data and noting the versions of R or Python and their packages, is outside it.
 
 ## Exercise
 
@@ -62,6 +70,7 @@ You don't need to know how to program in R for this lesson. It's enough to copy 
    ```{r}
    #| include: false
    penguins <- read.csv("penguins.csv")
+   # Gentoo penguins only
    gentoo <- penguins[penguins$species == "Gentoo", ]
    ```
 
@@ -93,6 +102,7 @@ You can do the same in Python. Instead of R, install Python ([python.org](https:
 #| include: false
 import pandas as pd
 penguins = pd.read_csv("penguins.csv")
+# Gentoo penguins only
 gentoo = penguins[penguins["species"] == "Gentoo"]
 ```
 
@@ -117,11 +127,33 @@ Since the analysis and the text are plain-text files, an AI assistant can read t
 
 You have to install R or Python and learn the bare minimum to read a code block. When the code fails, the document isn't generated and the error shows up in the terminal. The first time takes longer than copying the number by hand, but you get that time back when the data change.
 
+## Common questions
+
+::: ld-faq
+### Quarto can't find R or `rmarkdown`.
+
+Close VS Code and open it again after installing R. If nothing changes, open R and run `install.packages("rmarkdown")` again.
+
+### I prefer Python. Can I use it?
+
+Yes. The blocks use `{python}` instead of `{r}`, and Quarto runs them with Jupyter. The checker accepts inline numbers in R or Python.
+
+### I get a different number of penguins.
+
+Check that the new row is on a line of its own at the end of the file, and that there's no empty line in the middle.
+:::
+
 ## Done?
 
 Paste the link to your repository. The checker looks for a `.csv` and a `.qmd` with at least one inline number, in R or Python.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **The number in the text comes from a calculation on the data.** If the data change and you generate the document again, the number changes, and nobody has to hunt for it.
+- **The `.docx` can be generated again.** With the data and the `.qmd` you can have it back whenever you want, so uploading it to the repository is optional.
+- **The chart came from the data too.** The code draws it every time you generate the document, so with the new data point it was redrawn without you pasting any image.
 :::
 
 ## Keep going

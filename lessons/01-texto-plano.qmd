@@ -35,6 +35,18 @@ No hace falta memorizarlas. Con estas siete escribís la mayor parte de un mensa
 
 Las vas a encontrar en GitHub, Reddit, Discord, Obsidian y Notion, que entienden Markdown con algunas diferencias entre ellos.
 
+### Lo que escribís y lo que mandás
+
+En Word o en Google Docs, el archivo que escribís es el mismo que mandás: lo que ves en pantalla es lo que le llega a tu director. Con Markdown hay un paso más. El archivo que escribís es la **fuente**, y el `.docx`, el PDF o la página web se **generan** a partir de ella con un programa. El comando para hacerlo llega en la lección 7. Hasta entonces, la vista previa de los ejercicios te muestra cómo va quedando.
+
+Ese paso intermedio hace posibles varias cosas del curso:
+
+- De una misma fuente sacás un `.docx`, un PDF y una página web (lecciones 7 y 8).
+- Los números del texto se calculan a partir de los datos al generar el documento (lección 10).
+- Podés dejarte comentarios en la fuente que no aparecen en el `.docx` ni en el PDF (lección 3).
+
+Todo eso ocurre cuando generás el documento, así que si cambiás la fuente, el `.docx` que ya generaste queda como estaba hasta que lo vuelvas a generar.
+
 ### ¿Y el botón de negrita?
 
 Word y Google Docs son editores: programas para escribir que guardan o exportan a `.docx`. Para texto plano también hay editores. El más simple es el Bloc de notas, que no te ayuda en nada. Pero hay otros que se parecen mucho más a Word. Apretás `Ctrl + B` y aparece la negrita. En Obsidian ves el formato en el mismo texto mientras escribís, y en VS Code, en una vista previa al costado.
@@ -47,6 +59,26 @@ En la lección 6 vas a elegir uno, según para qué lo quieras:
 ![VS Code con la extensión Markdown All in One. A la izquierda, el texto con sus marcas, donde `Ctrl + B` puso «Isla Paulino» en negrita. A la derecha, la vista previa.](img/vscode-negrita.png){fig-alt="Captura de VS Code: a la izquierda un informe en Markdown con una línea en negrita; a la derecha, el mismo informe con formato: título, lista, tabla y cita."}
 
 Seguís teniendo el botón, y lo que escribís queda guardado como texto plano.
+
+### Por qué importa que sea texto
+
+Un archivo de texto plano guarda solo letras, una detrás de otra, y por eso cualquier programa puede trabajar con él. Con un texto así, por ejemplo, podés:
+
+- **Buscar** una palabra en cien archivos a la vez y ver en qué línea de cuál aparece.
+- **Reemplazar** un nombre en todos tus documentos de una sola vez.
+- **Contar** cuántas veces citás a un autor o cuántas palabras tiene cada capítulo.
+- **Comparar** dos versiones y ver qué línea cambió. Es lo que hace el historial que armás en la lección 4.
+
+Con un `.docx` o un PDF, parte de eso se puede hacer, pero depende del programa que lo abre. El texto está guardado adentro de otro formato, comprimido o partido en pedazos, y para trabajarlo por fuera hay que sacarlo de ahí.
+
+Con la inteligencia artificial esto pesa todavía más. Un asistente de IA lee y escribe texto. Si tu documento es texto plano, lo lee tal cual, reconoce los títulos, las tablas y las citas por sus marcas, y puede cambiar una línea sin tocar el resto. Con un `.docx` o un PDF primero hay que convertirlo, y la conversión puede arruinar cosas, sobre todo en un PDF, como el orden de las columnas o las tablas. Las herramientas de IA que se usan para programar trabajan así, sobre archivos de texto.
+
+Y hay más ventajas que no tienen que ver con la IA:
+
+- **Dura.** Es un formato abierto que no depende de ninguna empresa ni de una versión de un programa. Un archivo de texto de hace treinta años se abre hoy, aunque las tildes pueden verse mal si cambió la codificación.
+- **Pesa poco.** El texto de una tesis entera ocupa menos que una foto del celular.
+- **Un daño se lleva menos.** Un `.docx` dañado a veces no abre. En un archivo de texto con un error, el resto se sigue leyendo.
+- **Anda en cualquier lado.** Windows, Mac, Linux o el celular, sin licencia ni programa en particular.
 
 ## Ejercicio
 
@@ -80,11 +112,33 @@ Pegale un mensaje tuyo a tu asistente de IA y pedile: *«Pasá este texto a Mark
 
 Aprender siete marcas. Y una trampa: en WhatsApp la negrita va con un asterisco (`*así*`), y en Markdown un asterisco es itálica. La negrita lleva dos (`**así**`). Te vas a equivocar un par de veces y después te sale solo.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### ¿Markdown es igual en todos lados?
+
+La base sí: negrita, itálica, listas y enlaces. Cada programa suma cosas propias y algunas cambian, como la negrita de WhatsApp, que lleva un solo asterisco. Lo que aprendés acá es lo que usa Quarto en el resto del curso.
+
+### ¿Voy a tener que escribir los signos a mano siempre?
+
+No. En la lección 6 instalás VS Code con una extensión donde `Ctrl + B` pone la negrita, como en Word. Los signos quedan igual en el archivo.
+
+### Mi lista no se ve como lista.
+
+Casi siempre falta una línea en blanco antes de la lista o un espacio después del guion. Tiene que ser `- elemento`, con el espacio.
+:::
+
 ## ¿La hiciste?
 
 Cuando apretás «Enviar», el corrector revisa que tu texto tenga negrita, itálica y una lista.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Marcaste qué es cada cosa y dejaste que el programa decida cómo se ve.** Esa separación es la que en la lección 7 te deja sacar un `.docx` con otro formato sin tocar el texto.
+- **Tu texto se abre con cualquier programa.** No hace falta uno especial, y por eso se puede buscar, reemplazar, contar y comparar, y una IA lo puede leer y editar sin convertirlo antes.
+- **Ya usabas un lenguaje de marcas.** El asterisco de WhatsApp es la misma idea que `**negrita**`, y Markdown suma más reglas.
 :::
 
 ## Para seguir

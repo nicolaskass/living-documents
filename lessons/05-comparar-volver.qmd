@@ -75,11 +75,33 @@ Leer un diff lleva práctica. Las primeras veces los colores y los signos distra
 
 Copiar y pegar para recuperar algo es la forma manual. En la lección 6 vas a ver que tu editor muestra el diff al lado del archivo y te deja deshacer un cambio con un clic.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### La dirección para comparar no anda.
+
+Los dos códigos van separados por tres puntos (`...`), y el primero tiene que ser el más viejo.
+
+### Copié el párrafo desde el diff y vino con signos de más.
+
+A veces se copian los `-` del principio de cada línea. Borralos antes del commit.
+
+### ¿No hay un botón para deshacer un commit?
+
+En la página de commits de GitHub no, por eso acá se hace a mano. En la lección 6, desde VS Code, podés deshacer un cambio con un clic antes de hacer el commit.
+:::
+
 ## ¿La hiciste?
 
 Pegá el enlace al commit donde recuperaste el párrafo. El corrector revisa que el repositorio sea tuyo, que el commit no sea el primero y que agregue texto. Necesitás tener GitHub vinculado, como en la lección 4.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Al recuperar el párrafo, el historial siguió completo.** Quedaron el commit que lo sacó y el que lo devolvió. Con copias sueltas, recuperar es pisar un archivo con otro.
+- **Leíste qué cambió sin releer todo el documento.** El diff es como el control de cambios de Word, pero lo podés pedir entre dos momentos cualquiera del historial.
+- **El mensaje de un commit es lo que te deja encontrarlo.** Con «Saco el párrafo de…» ubicás el commit que lo borró sin abrir archivos.
 :::
 
 ## Para seguir

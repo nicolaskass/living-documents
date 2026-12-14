@@ -14,6 +14,8 @@ evidencia:
 
 Antes de cambiar nada, conviene medir. En esta lección vas a ponerle un número a ese desorden. Al final del curso vas a volver a mirarlo.
 
+El curso también es un primer paso hacia la **ciencia reproducible**. Que un análisis sea reproducible quiere decir que, con los mismos datos y el mismo código, cualquiera puede rehacerlo y llegar a los mismos resultados, incluido vos dentro de cinco años. Replicable es otra cosa: repetir el estudio con datos nuevos y ver si da algo parecido. El curso cubre la parte del documento. Los números del texto que calculás salen de los datos, y queda registrado qué cambió y cuándo. Que un trabajo entero sea reproducible depende además de publicar los datos, anotar las versiones de los programas y otras cosas que quedan fuera del curso.
+
 ## Al terminar vas a poder
 
 **Identificar** cuánto te cuesta hoy manejar las versiones de tus documentos.
@@ -23,7 +25,7 @@ Antes de cambiar nada, conviene medir. En esta lección vas a ponerle un número
 - **Son 12 lecciones cortas**, de la 0 a la 11. Cada una tiene un ejercicio de 10 a 30 minutos. Las primeras seis no piden instalar nada.
 - **No te pido que dejes Word.** Tu director, tu revista o tu jefa van a seguir recibiendo un `.docx`. Lo que cambia es de dónde sale.
 - **Cada lección termina con un envío.** Al apretar «Enviar», una corrección automática te dice qué está bien y qué falta. Nadie lo corrige a mano y no hay nota. Si falta algo, te dice qué agregar.
-- **Si querés certificado, iniciá sesión** (con Google o con GitHub). Tu avance queda guardado y cada lección se habilita cuando aprobás la anterior. Sin sesión podés hacer todo igual, y el avance queda solo en tu navegador.
+- **Si querés certificado, iniciá sesión** (con Google o con GitHub). Tu avance queda guardado, cada lección se habilita cuando aprobás la anterior y, al terminar la 11, recibís el certificado. Sin sesión podés leer todo y hacer los ejercicios, y el avance queda solo en tu navegador. Desde la lección 4, el corrector te pide tener GitHub vinculado para comprobar que el repositorio es tuyo.
 - **Si te trabás, consultá a una IA.** Es parte del método. En cada lección hay un recuadro como este:
 
 ::: {.callout-tip icon=false}
@@ -53,12 +55,30 @@ Si no encontrás cómo buscar en tu sistema, preguntale a tu asistente de IA: *�
 
 Nada. Diez minutos y un poco de vergüenza.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### No encontré ningún archivo con «final». ¿Está mal?
+
+No. Poné 0 y seguí. Probá buscar también `v2`, `corregido` o `nuevo`: muchas veces el mismo desorden aparece con otro nombre.
+
+### ¿Tengo que buscar en toda la computadora?
+
+No. Alcanza con la carpeta donde guardás tus documentos de trabajo. Si los tenés repartidos, elegí la que más usás.
+:::
+
 ## ¿La hiciste?
 
 ::: ld-enviar
 :::
 
 Anotá el número en algún lado. En la lección 5 vas a ver cómo se recupera una versión vieja sin tener ni un solo archivo que diga «final».
+
+::: ld-aprendiste
+- **Mediste antes de cambiar.** El número que anotaste es tu punto de partida, como la línea de base de un experimento. Sin ese número, después no podrías decir si algo cambió.
+- **Cada `_final_v2` es un historial hecho a mano.** Te dice que hubo un cambio, pero no qué cambió ni por qué. Esas dos preguntas son las que responde git desde la lección 4.
+- **Con tantos archivos «final», cuál es el último lo decidís cada vez.** Hay que abrirlos o fiarse de la fecha, y eso se repite cada vez que lo buscás.
+:::
 
 ## Para seguir
 

@@ -86,11 +86,33 @@ If you want to change something in the PDF (the font, the margins, the line spac
 
 Typst is new and has few journal templates. LaTeX has templates for many journals, but it takes a long time to learn and its error messages are hard to read. That's why it's best to write in Markdown and let Quarto do the translating, and to get into LaTeX only when a journal requires it.
 
+## Common questions
+
+::: ld-faq
+### I get a YAML error.
+
+It's almost always the indentation. `docx`, `typst` and `html` must start in the same column, with spaces, because tabs cause an error.
+
+### The PDF isn't generated.
+
+Read the error in the terminal. If you wrote `pdf` instead of `typst`, that format needs LaTeX. Go back to `typst` or install LaTeX with `quarto install tinytex`. If the error mentions Typst, update Quarto, which includes it.
+
+### Do I need to learn LaTeX?
+
+No, unless a journal asks for its LaTeX template. Even then, you can write in Markdown and let Quarto translate it.
+:::
+
 ## Done?
 
 Paste the link to your repository. The checker confirms that it's yours and that it contains a `.pdf` file and an `.html` file. You need GitHub linked, as in lesson 4.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **From the same text you generated three formats.** Which one to use is decided at the end, depending on who will read it.
+- **You used languages you never learned.** Quarto wrote the Typst and the HTML for you. Knowing they exist and what they're for is enough to choose.
+- **In YAML, indentation changes the meaning.** If `typst` sits further in than `docx`, Quarto reads it as an option of `docx` instead of a separate format.
 :::
 
 ## Keep going

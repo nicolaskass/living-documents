@@ -81,11 +81,33 @@ Si el diff tiene muchos cambios y no sabés cuáles son de tu director, copialo 
 
 El ida y vuelta con Word tiene fricción. Hay que pedirle al otro que use el control de cambios, convertir y separar las correcciones del ruido de formato, y resolver los comentarios a mano. Con dos o tres coautores en Word se vuelve trabajoso. Por eso vale la pena mostrarles el flujo de GitHub: quizás alguno se anime a corregir directamente con un pull request.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### No me aparece **Propose changes**.
+
+Fijate que estés creando el archivo en el repositorio del curso (`nicolaskass/living-documents`). Si GitHub te pide hacer el fork antes, aceptá y volvé a crear el archivo.
+
+### ¿Cuándo se acepta mi pull request?
+
+Los reviso a mano, así que puede tardar unos días. Para aprobar la lección no hace falta esperar: alcanza con que esté abierto.
+
+### Al traer las correcciones de Word cambió todo el archivo.
+
+Pandoc reescribe el Markdown a su manera. Junta las líneas de cada párrafo, cambia las tablas y reemplaza el encabezado. Por eso el primer paso es hacer un commit: así ves el diff completo y deshacés lo que no venga de tu director.
+:::
+
 ## ¿La hiciste?
 
 Pegá el enlace a tu pull request. El corrector revisa que sea un pull request al repositorio del curso y que lo hayas abierto vos. No hace falta esperar a que lo acepte. Necesitás tener GitHub vinculado, como en la lección 4.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Propusiste un cambio en un repositorio que no es tuyo.** Lo hiciste en tu copia (el fork) y el dueño decide si lo suma. Si hay comentarios, quedan escritos al lado del cambio.
+- **Si hiciste la segunda parte, alguien que sigue en Word pudo corregirte igual.** El `.docx` sale y vuelve, y tu fuente sigue siendo el `.md`.
+- **Si hiciste la segunda parte, guardaste un punto al que volver.** Hiciste un commit antes de traer las correcciones: si el resultado sale mal, volvés ahí.
 :::
 
 ## Para seguir

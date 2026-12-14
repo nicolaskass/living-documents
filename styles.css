@@ -85,3 +85,19 @@
 .ld-op-gracias { font-weight: 700; }
 .ld-trampa { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .ld-op-msj { margin-top: .75rem; font-weight: 600; }
+
+/* Preguntas frecuentes por lección: cada pregunta plegable */
+.ld-faq details { border: 2px solid var(--tinta-dura, #1e293b); border-radius: 6px; margin: .6rem 0; background: #fff; }
+.ld-faq summary { cursor: pointer; padding: .6rem .9rem; font-weight: 600; }
+.ld-faq details[open] summary { border-bottom: 1px solid #cbd5e1; }
+.ld-faq details > div { padding: .7rem .9rem .1rem; }
+
+/* «Lo que aprendiste»: cerrado hasta aprobar */
+.ld-aprendiste { margin: 2rem 0; padding: 1rem 1.2rem; border: 2px dashed #94a3b8; border-radius: 8px; }
+.ld-ap-tit { font-weight: 700; font-size: 1.15rem; margin-bottom: .4rem; }
+.ld-ap-espera { color: #475569; margin: 0; }
+.ld-ap-cuerpo { display: none; }
+.ld-aprendiste.ld-visible { border-style: solid; border-color: var(--tinta-dura, #1e293b); background: #f0fdf4; box-shadow: 4px 4px 0 var(--tinta-dura, #1e293b); }
+.ld-aprendiste.ld-visible .ld-ap-espera { display: none; }
+.ld-aprendiste.ld-visible .ld-ap-cuerpo { display: block; }
+.ld-ap-cuerpo > :last-child { margin-bottom: 0; }

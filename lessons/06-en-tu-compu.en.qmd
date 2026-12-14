@@ -91,11 +91,33 @@ The first installation. That's two programs, one configuration and one sign-in, 
 
 If you want to go a step further, the **GitDoc** extension for VS Code can make commits on its own every time you save, if you turn it on. Get used to making them by hand first, because each commit's message is what later lets you find a change.
 
+## Common questions
+
+::: ld-faq
+### VS Code can't find git.
+
+If you installed git with VS Code open, close it and open it again. If nothing changes, type `git --version` in the terminal. If it doesn't print a version number, the installation didn't finish properly.
+
+### **Sync Changes** gives me an error.
+
+It usually happens when there's something on GitHub that isn't on your computer, such as a change you made on the website. If the error mentions a conflict, copy it and ask your AI assistant what to do.
+
+### Can I keep the repository in OneDrive or Dropbox?
+
+Better not. Those programs sync git's internal files while git is using them, and they can break the repository. GitHub is already your backup.
+:::
+
 ## Done?
 
 Paste the link to the commit you made from VS Code. The checker confirms that the repository is yours and that the commit was made from your computer, not from the GitHub website. You need GitHub linked, as in lesson 4.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **You now have a backup.** Your repository exists twice, on your computer and on GitHub. If your computer breaks, you clone it again and get back everything you synced, with its history.
+- **You saw the diff before committing.** In VS Code it appears next to the file, so you check what you're about to save.
+- **You set your name and email once.** From then on every commit records who made it, and with co-authors that tells you who changed what.
 :::
 
 ## Keep going

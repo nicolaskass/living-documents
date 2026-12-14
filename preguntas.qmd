@@ -1,0 +1,58 @@
+---
+title: "Preguntas frecuentes"
+toc: false
+---
+
+Cada lección tiene además sus propias preguntas, al final. Si tu duda no está, preguntá en las [Discussions del curso](https://github.com/nicolaskass/living-documents/discussions) o escribime desde [Contacto](contacto.qmd). Lo que se pregunta seguido pasa a esta página.
+
+::: ld-faq
+
+### ¿Cuesta algo?
+
+No. El curso, el certificado y todos los programas que se usan son gratis. Hace falta una cuenta de GitHub desde la lección 4, que también es gratis.
+
+### ¿Necesito saber programar?
+
+No. El curso está pensado para quien escribe informes, tesis o clases y no viene de la informática. En la lección 10 hay unas líneas de código en R, pero alcanza con copiarlas y entender qué número sale de cada una.
+
+### ¿Tengo que instalar algo?
+
+Las primeras seis lecciones (de la 0 a la 5) se hacen en el navegador, sin instalar nada. Desde la 6 instalás git y VS Code, en la 7 Quarto y en la 10 R. Todos son gratis.
+
+### ¿Cuánto tiempo lleva?
+
+Unas cuatro horas en total. Cada lección tiene un ejercicio de 10 a 30 minutos, y las que piden instalar algo pueden llevar más la primera vez. No hay fechas: lo hacés a tu ritmo.
+
+### En mi trabajo todos usan Word. ¿Me sirve igual?
+
+Sí, y está pensado para eso. Escribís en texto plano y generás el `.docx` cuando te lo piden, así que nadie más tiene que cambiar nada. En la lección 9 ves cómo traer a tu texto las correcciones que alguien hizo en Word.
+
+### ¿Sirve con Windows, Mac o Linux?
+
+Con los tres. Cuando un paso cambia según el sistema, la lección lo explica para cada uno.
+
+### ¿Tengo que iniciar sesión?
+
+Para leer y hacer los ejercicios, no. Sin sesión, el corrector aprueba las lecciones 0 a 3 y tu avance queda en tu navegador. Desde la 4 trabajás en GitHub, y para que el corrector compruebe que el repositorio es tuyo tenés que entrar con GitHub. Con sesión, además, tu avance queda guardado y sirve para el certificado. Qué guardo y para qué está en [Qué guardo](privacidad.qmd).
+
+### ¿Cómo consigo el certificado?
+
+Iniciá sesión con Google o con GitHub y aprobá las lecciones en orden, de la 0 a la 11. Al terminar la 11 recibís el certificado con el nombre que figura en [Mi perfil](perfil.qmd).
+
+### ¿Puedo usar IA para hacer las lecciones?
+
+Sí, es parte del método. Cada lección tiene un recuadro «¿Necesitás ayuda?» con una pregunta para hacerle a tu asistente. Lo que conviene es que, después de la respuesta, hagas el paso vos y lo compares con la lección.
+
+### ¿Qué hago si me trabo?
+
+Primero, consultale a una IA. Si no alcanza, mirá las preguntas frecuentes de la lección y las de esta página. Si tampoco, preguntá en las [Discussions](https://github.com/nicolaskass/living-documents/discussions), donde la respuesta le sirve también a quien viene después. Para lo que no querés que sea público, escribime desde [Contacto](contacto.qmd).
+
+### ¿Puedo usar el material en mis clases?
+
+Sí. Las lecciones tienen licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es): podés usarlas y adaptarlas si citás la fuente y compartís tu versión con la misma licencia, pero no venderlas. El código y los archivos de ejemplo tienen licencia MIT: copialos sin preguntar.
+
+### ¿Quién hace el curso?
+
+Yo, Nicolás Kass. Soy biólogo y docente en la Universidad Nacional de La Plata desde 2010, y escribo mis papers, mi tesis y mis clases en texto plano.
+
+:::

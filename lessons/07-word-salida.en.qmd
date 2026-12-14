@@ -27,6 +27,17 @@ The formatting comes from a **template**, an empty `.docx` where the styles are 
 
 I've made a generic template for the course: [template.docx](https://nicolaskass.github.io/living-documents/assets/template.docx). It's A4, with 2.5 cm margins, the text in Georgia and the headings in green Arial.
 
+### What gets built when you generate
+
+In Word, the table of contents is updated with a button you have to remember to press. Numbering of headings, figures and tables is automatic only if you used Word's styles and captions, and otherwise it's done by hand. With Quarto you ask for them in the header:
+
+```yaml
+toc: true              # table of contents at the start
+number-sections: true  # numbered sections: 1, 1.1, 1.2…
+```
+
+The numbers of sections, figures and tables are already in the `.docx`. The table of contents is built by Word: when you open the file it asks whether to update the document's fields, and when you say yes it appears. If the file reached you by email or you downloaded it, Word opens it in Protected View and the question appears when you click “Enable Editing”. In the text you refer to each figure by a label and Quarto adds the number, so if you add one in the middle, the numbers shift across the whole document when you generate it again. The bibliography works the same way: in lesson 11 you'll cite with a key and Quarto builds the reference list.
+
 ## Exercise
 
 **Install.**
@@ -55,7 +66,7 @@ I've made a generic template for the course: [template.docx](https://nicolaskass
    quarto render report.md
    ```
 
-   `report.docx` appears in the folder. Open it in Word. It has your text in the template's formatting, with the table and footnotes in place.
+   `report.docx` appears in the folder. Open it in Word. It has your text in the template's formatting, with the table and footnotes in place. If you left comments with `<!-- -->` in lesson 3, check that they don't appear.
 6. Change something in `report.md`, save and run `quarto render report.md` again. The `.docx` is rebuilt with the change. On Windows, if Word has it open, close it first, because otherwise Quarto can't replace it.
 7. Make a commit with `report.md`, `template.docx` and `report.docx`, and click **Sync Changes**.
 
@@ -81,11 +92,33 @@ If `quarto render` shows an error, copy it and paste it into your AI assistant a
 
 Two things. Word comments and tracked changes don't carry over well to Markdown. When converting, pandoc accepts pending changes and leaves comments out, so it's best to resolve them first. And the template takes a while the first time, but after that it works for all your documents.
 
+## Common questions
+
+::: ld-faq
+### The terminal doesn't recognise `quarto`.
+
+Close VS Code and open it again after installing Quarto. If nothing changes, restart your computer, which Windows sometimes needs before the terminal finds a new program.
+
+### The .docx comes out without the template's formatting.
+
+Check that `template.docx` is in the same folder as `report.md` and that the header says `reference-doc: template.docx`, indented as in the example.
+
+### What if someone asks for changes in the .docx?
+
+You make them in the `.md` and generate it again. If they send the `.docx` back with corrections, lesson 9 shows how to bring those changes into your text.
+:::
+
 ## Done?
 
 Paste the link to your repository. The checker confirms that it's yours and that it contains a `.docx` file. You need GitHub linked, as in lesson 4.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **The `.docx` became an output, like a PDF.** Whatever you change by hand is lost the next time you generate it, so changes go in the `.md`.
+- **The layout lives in one file and the content in another.** Change the template and every document you generate with it looks different, without touching the text.
+- **One command does the formatting you used to do by hand.** Every time you run it, you get the same result.
 :::
 
 ## Keep going

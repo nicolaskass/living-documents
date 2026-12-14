@@ -20,7 +20,20 @@ Con un historial, el archivo tiene siempre el mismo nombre. Cada vez que lo camb
 
 ## La idea
 
-Un **repositorio** es una carpeta con memoria: guarda tus archivos y todos los cambios que les hiciste. El programa que lleva esa memoria se llama **git**. **GitHub** es un sitio donde podés tener tus repositorios en la nube y usar git desde el navegador, sin instalar nada.
+Un **repositorio** es una carpeta con memoria: guarda tus archivos y todos los cambios que les hiciste.
+
+### Git y GitHub: qué es cada uno
+
+Se nombran juntos y se confunden, pero son dos cosas distintas.
+
+- **git** es un programa. Es el que lleva la memoria del repositorio: registra cada cambio, compara versiones y te deja volver atrás. Es libre y gratuito, funciona en tu computadora y no necesita internet ni una cuenta.
+- **GitHub** es un sitio web, de Microsoft, que guarda repositorios de git en la nube. Suma lo que git solo no tiene: ver el historial en el navegador, compartir un repositorio, recibir propuestas de cambios de otras personas (lección 9) y publicar un sitio (lección 11).
+
+Para compararlo con algo conocido: git es el que guarda las versiones, y GitHub es como un Google Drive hecho para repositorios de git. Hay otros sitios parecidos, como GitLab o Codeberg, y un repositorio se puede pasar de uno a otro con todo su historial, porque el historial es de git.
+
+Los dos funcionan juntos. Desde la lección 6 vas a tener git en tu computadora y el mismo repositorio en GitHub: hacés commits en la compu y los subís, o los hacés en la web y los bajás, siempre sobre un solo historial guardado en dos lugares.
+
+Empezamos directamente en GitHub porque no hay que instalar nada. GitHub ya tiene git adentro y lo usás desde el navegador, así que ves qué es un commit antes de lidiar con instalaciones. Y para compartir y publicar lo vas a necesitar igual.
 
 Cada cambio que guardás es un **commit**. Un commit es como una foto de tus archivos en ese momento, con tres datos más: quién lo hizo, cuándo y un mensaje corto que escribís vos. La lista de commits es el **historial**.
 
@@ -62,6 +75,11 @@ Vas a crear un repositorio, guardar en él el texto de la lección 3 y cambiarlo
 Para el curso conviene que sea público, porque así el corrector puede revisarlo. No subas datos sin publicar ni nada que no mostrarías, porque lo que borres después sigue visible en el historial.
 :::
 
+::: {.callout-note icon=false}
+## 🎓 Si estudiás o das clases
+Los repositorios privados son gratis para cualquier cuenta. Además, si estudiás o das clases, podés pedir [GitHub Education](https://education.github.com/benefits), también gratis. Te da GitHub Pro, que entre otras cosas permite publicar un sitio desde un repositorio privado, y [GitHub Copilot](https://github.com/features/copilot), el asistente de IA de GitHub. Para pedirlo completás un formulario: sumás tu mail institucional a la cuenta, elegís si sos estudiante o docente y subís una foto o un PDF que lo pruebe, como la libreta o un certificado de alumno regular. La aprobación puede tardar unos días, y los requisitos cambian cada tanto: mirá la página de GitHub Education antes de empezar.
+:::
+
 ::: {.callout-tip icon=false}
 ## 🤖 ¿Necesitás ayuda?
 Si GitHub te muestra algo distinto de lo que dice acá (cambia seguido), sacale una captura y pegásela a tu asistente de IA con la pregunta: *«Estoy en GitHub y quiero crear un archivo nuevo en mi repositorio y hacer un commit. ¿Dónde aprieto?»*.
@@ -73,6 +91,22 @@ Dos cosas. Crear una cuenta más, y acostumbrarte a escribir un mensaje cada vez
 
 Todo esto lo hacés a mano, en el navegador, para entender qué es un commit. En la lección 6 vas a ver que tu editor lo hace con un botón, o incluso solo.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### ¿Mi repositorio tiene que ser público?
+
+Para el curso sí, porque el corrector tiene que verlo. Para tus documentos podés usar repositorios privados, que en GitHub también son gratis.
+
+### ¿Qué pongo en el mensaje del commit?
+
+Qué cambiaste, en una frase, como si se lo contaras a alguien: «Sumo la tabla de abril». «Cambios» o «versión nueva» no te van a decir nada dentro de un mes.
+
+### El corrector dice que no tengo tres commits.
+
+Mirá en **Commits** cuántos aparecen. Cada vez que apretás **Commit changes** se suma uno. Si cambiaste varias cosas y guardaste una sola vez, es un solo commit.
+:::
+
 ## ¿La hiciste?
 
 Para esta lección necesitás tener GitHub vinculado: en el menú de arriba a la derecha, **Seguir con GitHub**. Si ya entraste con Google, en el menú con tu nombre está **Vincular GitHub**.
@@ -80,6 +114,12 @@ Para esta lección necesitás tener GitHub vinculado: en el menú de arriba a la
 Pegá el enlace al historial de tu repositorio. El corrector revisa que el repositorio sea tuyo y que tenga al menos tres commits.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Al escribir el mensaje dijiste qué cambiaste mientras te acordabas.** Dentro de un mes, ese mensaje es lo que vas a leer para encontrar el cambio.
+- **El nombre del archivo dejó de cargar información.** `informe.md` se llama siempre igual. La versión, la fecha y el motivo están en el historial, no en el nombre.
+- **Un commit guarda todo el repositorio, no solo el archivo que tocaste.** Por eso más adelante vas a poder ver cómo estaba todo un día cualquiera.
 :::
 
 ## Para seguir

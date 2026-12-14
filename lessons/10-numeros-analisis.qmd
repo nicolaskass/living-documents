@@ -34,9 +34,17 @@ Medimos `r nrow(pinguinos)` pingüinos.
 
 En el `.docx` dice «Medimos 344 pingüinos.». El 344 sale de contar las filas del archivo de datos. Si mañana el archivo tiene una fila más, el documento dice 345 la próxima vez que lo generes. La línea `#| include: false` le dice a Quarto que corra el bloque pero que no lo muestre en el documento.
 
+Dentro de un bloque de código, las líneas que empiezan con `#` (sin la barra vertical de `#|`) son **comentarios**, y R y Python las saltean. Sirven para explicar qué hace cada paso, como los `<!-- -->` de la lección 3 en el texto. Acá no salen en el documento porque el bloque no se muestra; si mostraras el código, saldrían con él.
+
 Los datos son los de los pingüinos de la península antártica ([palmerpenguins](https://allisonhorst.github.io/palmerpenguins/), de dominio público): 344 pingüinos de tres especies, con su isla, las medidas del pico y la aleta, el peso, el sexo y el año. Es un `.csv`, una tabla en texto plano: cada renglón es un pingüino y las columnas van separadas por comas. Lo podés abrir con VS Code o con Excel.
 
 No hace falta saber programar en R para esta lección. Alcanza con copiar los bloques y entender qué número sale de cada uno.
+
+### Reproducible, con un ejemplo
+
+Esto es, en chico, la ciencia reproducible de la lección 0. Si otra persona baja tu `pinguinos.qmd` y tu `pinguinos.csv` y genera el documento, llega a los mismos 344 pingüinos y al mismo promedio que vos, sin preguntarte de dónde salió cada número. El análisis está escrito, al lado del texto que lo usa.
+
+El curso cubre esa parte, la del documento. Para que un trabajo entero sea reproducible hace falta además publicar los datos, anotar las versiones de R o de Python y de los paquetes, y otras cosas que quedan fuera de acá.
 
 ## Ejercicio
 
@@ -61,6 +69,7 @@ No hace falta saber programar en R para esta lección. Alcanza con copiar los bl
    ```{r}
    #| include: false
    pinguinos <- read.csv("pinguinos.csv")
+   # solo los papúa (Gentoo)
    papua <- pinguinos[pinguinos$species == "Gentoo", ]
    ```
 
@@ -92,6 +101,7 @@ Lo mismo se hace en Python. En vez de R, instalá Python ([python.org](https://w
 #| include: false
 import pandas as pd
 pinguinos = pd.read_csv("pinguinos.csv")
+# solo los papúa (Gentoo)
 papua = pinguinos[pinguinos["species"] == "Gentoo"]
 ```
 
@@ -116,11 +126,33 @@ Como el análisis y el texto son archivos de texto plano, un asistente de IA los
 
 Hay que instalar R o Python y aprender lo mínimo para leer un bloque de código. Cuando el código falla, el documento no se genera y el error aparece en la terminal, casi siempre en inglés. La primera vez lleva más tiempo que copiar el número a mano, pero lo recuperás cuando cambian los datos.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### Quarto no encuentra R o `rmarkdown`.
+
+Cerrá VS Code y abrilo de nuevo después de instalar R. Si sigue, abrí R y volvé a correr `install.packages("rmarkdown")`.
+
+### Prefiero Python. ¿Puedo?
+
+Sí. Los bloques van con `{python}` en vez de `{r}`, y Quarto los corre con Jupyter. El corrector acepta números en línea de R o de Python.
+
+### Me da otra cantidad de pingüinos.
+
+Revisá que la fila nueva haya quedado en un renglón propio, al final del archivo, y que no haya un renglón vacío en el medio.
+:::
+
 ## ¿La hiciste?
 
 Pegá el enlace a tu repositorio. El corrector revisa que tenga un `.csv` y un `.qmd` con al menos un número en línea, de R o de Python.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **El número del texto sale de una cuenta sobre los datos.** Si cambian los datos y volvés a generar el documento, cambia el número, y nadie tiene que buscarlo.
+- **El `.docx` se puede volver a generar.** Con los datos y el `.qmd` lo tenés de nuevo cuando quieras, así que subirlo al repositorio es opcional.
+- **El gráfico también salió de los datos.** Lo dibuja el código cada vez que generás el documento, así que con el dato nuevo se redibujó sin que pegues ninguna imagen.
 :::
 
 ## Para seguir

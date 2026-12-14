@@ -18,6 +18,10 @@
 --     Con `docx="si"` suma el botón para traer un .docx.
 --   * `::: ld-mapa` + `:::`  -> en la portada, las 12 lecciones por zona, con título
 --     (progress.html marca las hechas y ofrece seguir donde quedaste).
+--   * `::: ld-faq` con un `### Pregunta` por duda -> cada una plegable (<details>),
+--     sin entrar al índice de la página.
+--   * `::: ld-aprendiste` -> «Lo que aprendiste»: oculto hasta aprobar la lección
+--     (progress.html le suma .ld-visible).
 
 local meta = {}
 
@@ -263,6 +267,32 @@ local function Div(d)
   if d.classes:includes('m-funciona') then return funciona(d) end
   if d.classes:includes('m-autor') then
     local out = { pandoc.RawBlock('html', '<div class="m-autor"><span class="m-avatar" aria-hidden="true">NK</span><div>') }
+    for _, b in ipairs(d.content) do table.insert(out, b) end
+    table.insert(out, pandoc.RawBlock('html', '</div></div>'))
+    return out
+  end
+  if d.classes:includes('ld-faq') then
+    local out, abierto = { pandoc.RawBlock('html', '<div class="ld-faq">') }, false
+    for _, b in ipairs(d.content) do
+      if b.t == 'Header' then
+        if abierto then table.insert(out, pandoc.RawBlock('html', '</div></details>')) end
+        table.insert(out, pandoc.RawBlock('html', '<details><summary>' .. html_inl(b.content):gsub('^<p>', ''):gsub('</p>%s*$', '') .. '</summary><div>'))
+        abierto = true
+      else
+        table.insert(out, b)
+      end
+    end
+    if abierto then table.insert(out, pandoc.RawBlock('html', '</div></details>')) end
+    table.insert(out, pandoc.RawBlock('html', '</div>'))
+    return out
+  end
+  if d.classes:includes('ld-aprendiste') then
+    local tit = en() and 'What you learned' or 'Lo que aprendiste'
+    local espera = en() and 'Pass the lesson and this section opens: a few things you did without noticing.'
+      or 'Aprobá la lección y se abre esta parte: algunas cosas que hiciste sin darte cuenta.'
+    local out = { pandoc.RawBlock('html', string.format(
+      '<div class="ld-aprendiste" data-lesson="%s"><p class="ld-ap-tit">💡 %s</p><p class="ld-ap-espera">%s</p><div class="ld-ap-cuerpo">',
+      esc(txt(meta.leccion)), tit, espera)) }
     for _, b in ipairs(d.content) do table.insert(out, b) end
     table.insert(out, pandoc.RawBlock('html', '</div></div>'))
     return out

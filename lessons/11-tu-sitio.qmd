@@ -107,13 +107,35 @@ Si `quarto render` da un error en `_quarto.yml`, casi siempre es la sangría. Pe
 
 ## Lo que cuesta
 
-El repositorio guarda, además de tus archivos, el sitio generado en `docs`, y cada `quarto render` cambia muchos archivos de esa carpeta: el historial se llena de cambios que no escribiste vos. Hay formas de publicar sin guardar `docs` en el repositorio, como un comando de Quarto o GitHub Actions, pero suman pasos. Y el sitio es público, como el repositorio: no subas un texto inédito que todavía no querés mostrar.
+El repositorio guarda, además de tus archivos, el sitio generado en `docs`, y cada `quarto render` cambia muchos archivos de esa carpeta: el historial se llena de cambios que no escribiste vos. Hay formas de publicar sin guardar `docs` en el repositorio, como un comando de Quarto o GitHub Actions, pero suman pasos. Y el sitio es público, aunque el repositorio sea privado, así que no subas un texto inédito que todavía no querés mostrar.
+
+## Preguntas frecuentes
+
+::: ld-faq
+### Mi sitio da error 404.
+
+Esperá un par de minutos después de guardar en **Settings → Pages**. Si sigue, revisá que hayas elegido la carpeta **/docs** y que la carpeta `docs` esté en GitHub, no solo en tu compu.
+
+### Las citas aparecen como `@gorman2014`.
+
+Fijate que `referencias.bib` esté en la carpeta y que `_quarto.yml` diga `bibliography: referencias.bib`. Después corré `quarto render` de nuevo.
+
+### ¿Puedo tener el sitio privado?
+
+No. En una cuenta personal, el sitio de GitHub Pages lo puede ver cualquiera. Con una cuenta gratuita, además, el repositorio tiene que ser público. Con GitHub Pro, que es gratis con GitHub Education (lección 4), el repositorio puede ser privado, pero el sitio publicado sigue siendo público. No subas textos que todavía no querés mostrar.
+:::
 
 ## ¿La hiciste?
 
 Pegá la dirección de tu sitio. El corrector revisa que sea un sitio de tu cuenta en `github.io` y que responda.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Tu documento tiene una dirección.** Quien la abre ve la última versión publicada, y no la que le llegó por mail.
+- **La lista de referencias sale del archivo `.bib`.** Vos solo escribiste las claves en el texto y Quarto armó la lista, igual que los números salen de los datos.
+- **Recorriste el flujo completo.** Escribiste en texto plano, guardaste con historial, calculaste desde los datos y publicaste, y podés mandar un `.docx` cuando te lo pidan.
 :::
 
 ## Para seguir

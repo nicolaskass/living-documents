@@ -2,7 +2,7 @@
 title: "What I store and why"
 ---
 
-You can do the whole course without logging in. If you log in with Google or GitHub, I keep a little information to follow your progress and give you the certificate at the end.
+You can read the lessons and do the exercises without logging in. If you log in with Google or GitHub, I keep the information listed below to track your progress and give you the certificate.
 
 ## If you log in
 
@@ -29,7 +29,7 @@ I count visits with [Umami](https://umami.is), running on my own server. It uses
 
 ## Where it lives and for how long
 
-Everything stays on my own server, rented from Hetzner. I keep it while the course is active or until you ask me to delete it.
+Everything stays on my own server, rented from Hetzner. The only exception is the email notices of the messages you send me, which go through Resend, as explained above. I keep it while the course is active or until you ask me to delete it.
 
 I make a backup every day and keep each one for 30 days, on the server and on my own computer. If you delete your account or ask me to delete your data, it also disappears from the backups within 31 days at most.
 

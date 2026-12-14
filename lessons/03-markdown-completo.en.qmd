@@ -70,6 +70,16 @@ When the document is displayed, the note shows up numbered at the bottom of the 
 
 **Formulas.** If your report has formulas, they go between `$` signs, in LaTeX notation: `$\bar{x} = \frac{1}{n}\sum x_i$` turns into $\bar{x} = \frac{1}{n}\sum x_i$. You won't need them in this course, but they're there.
 
+**Comments that don't appear.** Whatever you write between `<!--` and `-->` stays in the file but doesn't appear in the preview or in the `.docx` or PDF you generate:
+
+```markdown
+We counted 73 individuals. <!-- check: 2019 n is missing -->
+
+<!-- I dropped station 4 because the GPS failed that day. -->
+```
+
+They're useful for explaining a decision or an analysis next to the text, for leaving yourself to-dos (“check”, “can't remember the citation”) and for notes to whoever writes with you. Word comments travel inside the `.docx` and reach your supervisor if you forget to delete them. These stay in the source and in the git history. On a web page they're not visible either, but they stay in the page's code, so if you're going to publish it, don't write anything private there. And if your repository is public, anyone who opens it can read them too.
+
 ### Your .docx, turned into Markdown
 
 The editor below has a button to bring in one of your `.docx` files. A program called **pandoc** converts it to Markdown right there in your browser, and the `.docx` never leaves your computer. You'll see your original document, the Markdown that came out and how it looks.
@@ -91,6 +101,7 @@ You're going to turn one page of a report, an assignment or any document of your
    - **By hand:** delete the example text and type or paste one page of your document.
 2. Check that it has **a heading**, **a table**, **a link** and **a footnote**. If any of them is missing, add it. A three-row table is enough, and the link can point to the source of a data point.
 3. Look at the preview and fix whatever didn't come out right.
+4. Leave yourself a comment with `<!--` and `-->`, such as a to-do, and check that it doesn't appear in the preview.
 
 ::: {.ld-taller docx="si"}
 ```
@@ -118,11 +129,33 @@ If the table won't come out right, paste your data into your AI assistant and as
 
 Tables. A simple one is quick to write, but one with merged cells or long paragraphs inside is awkward in Markdown, and sometimes there's no tidy way to do it. In lesson 8 you'll see other formats, such as LaTeX or Typst, that handle them better.
 
+## Common questions
+
+::: ld-faq
+### I brought in my .docx and odd things appeared in curly brackets.
+
+That's information pandoc kept from Word, such as an image's size (`{width="2.5in"}`). You can delete it.
+
+### My table doesn't show up as a table.
+
+Check that it has the row of dashes under the headings (`|---|---|`) and a blank line before it. Every row needs the same number of `|`.
+
+### The footnote doesn't appear.
+
+The mark in the text and the note need the same name: `[^1]` in the text and `[^1]:` at the start of the note.
+:::
+
 ## Done?
 
 When you press "Send", the checker makes sure your text has a heading, a table, a link and a footnote.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **If you brought in a `.docx`, you saw which headings were real headings.** The ones made with bold and large type came out as ordinary paragraphs, bold but without the size.
+- **Footnotes number themselves.** You link the `[^1]` mark to its note by name and the program adds the numbers. If you add one in the middle, the rest are renumbered.
+- **A report page with a table, a link and a footnote can be a plain text file.** That's the file you'll keep with a history in the next lesson.
 :::
 
 ## Keep going

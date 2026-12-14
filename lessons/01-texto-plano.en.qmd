@@ -36,6 +36,18 @@ You don't need to memorize them. With these seven you can write most of a messag
 
 You'll find them on GitHub, Reddit, Discord, Obsidian and Notion, which understand Markdown with some differences between them.
 
+### What you write and what you send
+
+In Word or Google Docs, the file you write is the file you send, so what you see on screen is what reaches your supervisor. With Markdown there's one more step. The file you write is the **source**, and the `.docx`, the PDF or the web page are **generated** from it by a program. The command to do that comes in lesson 7. Until then, the preview in the exercises shows you how it's looking.
+
+That intermediate step makes several things in the course possible:
+
+- From one source you get a `.docx`, a PDF and a web page (lessons 7 and 8).
+- The numbers in the text are calculated from the data when you generate the document (lesson 10).
+- You can leave yourself comments in the source that don't appear in the `.docx` or the PDF (lesson 3).
+
+All of that happens when you generate the document, so if you change the source, the `.docx` you already generated stays as it was until you generate it again.
+
 ### What about the bold button?
 
 Word and Google Docs are editors: programs for writing that save or export to `.docx`. Plain text has editors too. The simplest is Notepad, which doesn't help you at all. But others feel much more like Word. You press `Ctrl + B` and the text turns bold. In Obsidian you see the formatting in the text itself as you type, and in VS Code in a preview next to it.
@@ -48,6 +60,26 @@ In lesson 6 you'll pick one, depending on what you want it for:
 ![VS Code with the Markdown All in One extension. On the left, the text with its marks, where `Ctrl + B` made "Isla Paulino" bold. On the right, the preview.](img/vscode-negrita.png){fig-alt="Screenshot of VS Code: on the left a report in Markdown with one line in bold; on the right, the same report formatted, with a heading, a list, a table and a quote."}
 
 So you keep the button, and the file stays plain text.
+
+### Why it matters that it's text
+
+A plain text file holds only characters, one after another, so any program can work with it. With text like that you can, for example:
+
+- **Search** for a word in a hundred files at once and see which line of which file it's on.
+- **Replace** a name in all your documents in one go.
+- **Count** how many times you cite an author, or how many words each chapter has.
+- **Compare** two versions and see which line changed. That's what the history you set up in lesson 4 does.
+
+With a `.docx` or a PDF you can do some of this, but it depends on the program that opens it. The text is stored inside another format, compressed or split into pieces, and to work with it from outside you have to get it out first.
+
+This matters even more when you work with an AI assistant. An AI assistant reads and writes text. If your document is plain text, it reads it as it is, recognises headings, tables and citations by their marks, and can change one line without touching the rest. A `.docx` or a PDF is usually converted first, and the conversion can scramble things, especially in a PDF, where the order of columns or the tables can get mixed up. The AI tools used for programming work this way, on text files.
+
+And there are more advantages that have nothing to do with AI:
+
+- **It lasts.** It's an open format that doesn't depend on any company or on a version of a program. A text file from thirty years ago still opens today, although accented letters may look wrong if the encoding has changed.
+- **It's small.** The text of a whole thesis takes up less space than a phone photo.
+- **Damage stays local.** A damaged `.docx` sometimes won't open. In a text file with an error, the rest can still be read.
+- **It works anywhere.** Windows, Mac, Linux or your phone, with no licence or particular program.
 
 ## Exercise
 
@@ -81,11 +113,33 @@ Paste one of your messages into your AI assistant and ask: *"Turn this text into
 
 Learning seven marks. And one trap: in WhatsApp bold takes one asterisk (`*like this*`), while in Markdown one asterisk means italics. Bold takes two (`**like this**`). You'll get it wrong a couple of times and then it becomes automatic.
 
+## Common questions
+
+::: ld-faq
+### Is Markdown the same everywhere?
+
+The basics are the same: bold, italics, lists and links. Each program adds its own extras and some things differ, like bold in WhatsApp, which takes a single asterisk. What you learn here is what Quarto uses for the rest of the course.
+
+### Will I always have to type the symbols by hand?
+
+No. In lesson 6 you install VS Code with an extension where `Ctrl + B` makes text bold, as in Word. The symbols still end up in the file.
+
+### My list doesn't show up as a list.
+
+Usually there's no blank line before the list, or no space after the dash. It has to be `- item`, with the space.
+:::
+
 ## Done?
 
 When you press "Send", the checker makes sure your text has bold, italics and a list.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **You marked what each thing is and let the program decide how it looks.** That separation is what lets you produce a `.docx` with a different layout in lesson 7 without touching the text.
+- **Your text opens in any program**, so it can be searched, replaced, counted and compared, and an AI can read and edit it without converting it first.
+- **You were already using a markup language.** The WhatsApp asterisk is the same idea as `**bold**`, and Markdown adds a few more rules.
 :::
 
 ## Keep going

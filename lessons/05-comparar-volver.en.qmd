@@ -76,11 +76,33 @@ Reading a diff takes practice. The first few times, the colours and symbols get 
 
 Copying and pasting to recover something is the manual way. In lesson 6 you'll see your editor show the diff next to the file and let you undo a change with one click.
 
+## Common questions
+
+::: ld-faq
+### The comparison address doesn't work.
+
+The two codes are separated by three dots (`...`), and the first one has to be the older one.
+
+### I copied the paragraph from the diff and it came with extra symbols.
+
+Sometimes the `-` at the start of each line gets copied too. Delete them before you commit.
+
+### Isn't there a button to undo a commit?
+
+Not on the commits page of the GitHub website, which is why you do it by hand here. In lesson 6, in VS Code, you can undo a change with one click before you commit it.
+:::
+
 ## Done?
 
 Paste the link to the commit where you recovered the paragraph. The checker confirms that the repository is yours, that the commit isn't the first one and that it adds text. You need GitHub linked, as in lesson 4.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **When you recovered the paragraph, the history stayed complete.** Both commits are there: the one that removed it and the one that brought it back. With loose copies, recovering means overwriting one file with another.
+- **You read what changed without rereading the whole document.** A diff is like Word's track changes, but you can ask for it between any two points in the history.
+- **A good commit message is how you find a change later.** With “Remove the paragraph about…” you can spot the commit that deleted it without opening any files.
 :::
 
 ## Keep going

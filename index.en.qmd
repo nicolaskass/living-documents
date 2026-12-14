@@ -23,7 +23,7 @@ I'm not asking you to give up Word. Your supervisor, your journal or your boss w
 ::: m-cifras
 - **12** lessons with an exercise
 - **~4 h** in total
-- **Free** certificate if you log in
+- **Free**, with a certificate
 - **6** lessons with nothing to install
 :::
 
@@ -50,7 +50,7 @@ Each lesson has a short exercise, 10 to 30 minutes long. The whole course takes 
 
 ::: m-funciona
 - **Every lesson ends with a submission.** An automatic check tells you what's right and what's missing. There's no grade and nobody marks it by hand.
-- **If you want a certificate, log in** with Google or GitHub. Your progress is saved and, when you finish lesson 11, you get a certificate of completion. You can do everything without logging in too, and your progress stays in your browser.
+- **If you want a certificate, log in** with Google or GitHub. Your progress is saved and, when you finish lesson 11, you get the certificate. Without logging in you can read everything and do the exercises, and the checker passes lessons 0 to 3 with your progress saved only in your browser. From lesson 4 you work on GitHub, and to check that the repository is yours the checker needs your GitHub account linked.
 - **If you get stuck, ask an AI.** It's part of the method, and each lesson tells you what to ask it. If that isn't enough, ask in the [course Discussions](https://github.com/nicolaskass/living-documents/discussions).
 :::
 

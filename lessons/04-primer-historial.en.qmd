@@ -21,7 +21,20 @@ With a history, the file keeps the same name. Every time you change it, what cha
 
 ## The idea
 
-A **repository** is a folder with a memory: it keeps your files and every change you've made to them. The program that keeps that memory is called **git**. **GitHub** is a website where you can keep your repositories online and use git from your browser, without installing anything.
+A **repository** is a folder with a memory: it keeps your files and every change you've made to them.
+
+### Git and GitHub: what each one is
+
+They're mentioned together and often confused, but they're two different things.
+
+- **git** is a program. It keeps the repository's memory. It records every change and lets you compare versions or go back. It's free and open source, runs on your computer and needs neither internet nor an account.
+- **GitHub** is a website, owned by Microsoft, that stores git repositories online. It adds what git alone doesn't have: seeing the history in your browser, sharing a repository, receiving changes proposed by other people (lesson 9) and publishing a site (lesson 11).
+
+Think of GitHub as a Google Drive built for git repositories, while git is what keeps the versions. There are similar sites, such as GitLab or Codeberg, and a repository can move from one to another with its whole history, because the history belongs to git.
+
+The two work together. From lesson 6 you'll have git on your computer and the same repository on GitHub: you commit on your computer and send the changes to GitHub, or commit on the website and bring them down, always working on a single history kept in two places.
+
+You start straight on GitHub because there's nothing to install. GitHub already has git inside and you use it from your browser, so you see what a commit is before you have to install anything. And you'll need it anyway to share and publish.
 
 Each change you save is a **commit**. A commit is like a snapshot of your files at that moment, with three extra details: who made it, when, and a short message you write yourself. The list of commits is the **history**.
 
@@ -63,6 +76,11 @@ You're going to create a repository, save the text from lesson 3 in it and chang
 For the course it's best to make it public, so the checker can look at it. Don't upload unpublished data or anything you wouldn't show, because whatever you delete later can still be seen in the history.
 :::
 
+::: {.callout-note icon=false}
+## 🎓 If you study or teach
+Private repositories are free for any account. If you study or teach, you can also apply for [GitHub Education](https://education.github.com/benefits), which is free too. It gives you GitHub Pro, which among other things lets you publish a site from a private repository, and [GitHub Copilot](https://github.com/features/copilot), GitHub's AI assistant. To apply, add your institutional email to your account, say whether you're a student or a teacher and upload a photo or PDF that proves it, such as a student card or an enrolment certificate. Approval can take a few days, and the requirements change from time to time, so check the GitHub Education page before you start.
+:::
+
 ::: {.callout-tip icon=false}
 ## 🤖 Need help?
 If GitHub shows you something different from what it says here (it changes often), take a screenshot, paste it into your AI assistant and ask: *"I'm on GitHub and I want to create a new file in my repository and make a commit. Where do I click?"*
@@ -74,6 +92,22 @@ Two things. Creating one more account, and getting used to writing a message eve
 
 You're doing all this by hand, in the browser, to understand what a commit is. In lesson 6 you'll see your editor do it with one button, or even on its own.
 
+## Common questions
+
+::: ld-faq
+### Does my repository have to be public?
+
+For the course, yes, because the checker needs to see it. For your own documents you can use private repositories, which are also free on GitHub.
+
+### What do I write in the commit message?
+
+What you changed, in one sentence, as if you were telling someone: “Add the April table”. “Changes” or “new version” won't tell you anything a month from now.
+
+### The checker says I don't have three commits.
+
+Look at **Commits** and count them. Each time you press **Commit changes** you add one. If you changed several things and saved once, that's a single commit.
+:::
+
 ## Done?
 
 For this lesson you need GitHub linked. In the top-right menu, choose **Continue with GitHub**. If you've already logged in with Google, **Link GitHub** is in the menu with your name.
@@ -81,6 +115,12 @@ For this lesson you need GitHub linked. In the top-right menu, choose **Continue
 Paste the link to your repository's history. The checker confirms that the repository is yours and has at least three commits.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Writing the message made you say what you changed while you still remembered.** A month from now, that message is what you'll read to find the change.
+- **The file name stopped carrying information.** The file is always `report.md`. The version, the date and the reason are in the history, not in the name.
+- **A commit saves the whole repository, including the files you didn't touch.** That's why you'll later be able to see how everything looked on any given day.
 :::
 
 ## Keep going

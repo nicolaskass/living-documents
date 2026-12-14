@@ -35,7 +35,7 @@ website:
       - text: "What I store"
         href: privacidad.qmd
       - text: "Questions"
-        href: https://github.com/nicolaskass/living-documents/discussions
+        href: preguntas.qmd
       - text: "Contact"
         href: contacto.qmd
 

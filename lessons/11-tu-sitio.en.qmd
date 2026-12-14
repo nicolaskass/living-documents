@@ -108,13 +108,35 @@ If `quarto render` shows an error in `_quarto.yml`, it's almost always the inden
 
 ## What it costs
 
-Besides your own files, the repository stores the generated site in `docs`, and every `quarto render` changes lots of files in that folder, so the history fills up with changes you didn't write. There are ways to publish without keeping `docs` in the repository, such as a Quarto command or GitHub Actions, but they add steps. And the site is public, like the repository, so don't upload anything unpublished that you're not ready to show.
+Besides your own files, the repository stores the generated site in `docs`, and every `quarto render` changes lots of files in that folder, so the history fills up with changes you didn't write. There are ways to publish without keeping `docs` in the repository, such as a Quarto command or GitHub Actions, but they add steps. And the site is public even if the repository is private, so only publish what you're ready to show.
+
+## Common questions
+
+::: ld-faq
+### My site gives a 404 error.
+
+Wait a couple of minutes after saving in **Settings → Pages**. If it persists, check that you chose the **/docs** folder and that the `docs` folder is on GitHub, not just on your computer.
+
+### Citations show up as `@gorman2014`.
+
+Check that `references.bib` is in the folder and that `_quarto.yml` says `bibliography: references.bib`. Then run `quarto render` again.
+
+### Can my site be private?
+
+No. On a personal account, a GitHub Pages site can be seen by anyone. With a free account, the repository also has to be public. With GitHub Pro, which is free through GitHub Education (lesson 4), the repository can be private, but the published site is still public. Don't upload texts you're not ready to show.
+:::
 
 ## Done?
 
 Paste your site's address. The checker looks for a site on your `github.io` account that responds.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Your document has an address.** Whoever opens it sees the latest published version, instead of an old copy from an email.
+- **The reference list comes from the `.bib` file.** You only wrote the keys in the text and Quarto built the list, just as the numbers come from the data.
+- **You went through the whole workflow, from plain text to a published site.** You can still send a `.docx` when someone asks for one.
 :::
 
 ## Keep going

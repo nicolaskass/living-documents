@@ -15,6 +15,8 @@ evidencia:
 
 Before changing anything, it helps to measure. In this lesson you'll put a number on that mess. At the end of the course you'll look at it again.
 
+The course is also a first step towards **reproducible science**. An analysis is reproducible when, with the same data and the same code, anyone can redo it and reach the same results, including you five years from now. Replication means repeating the study with new data to see whether it gives something similar. The course covers the document side. The numbers you calculate in the text come from the data, and what changed and when is recorded. Making a whole piece of work reproducible also depends on publishing the data, noting the versions of the software and other things the course doesn't cover.
+
 ## By the end you'll be able to
 
 **Identify** how much managing versions of your documents costs you today.
@@ -24,7 +26,7 @@ Before changing anything, it helps to measure. In this lesson you'll put a numbe
 - **There are 12 short lessons**, from 0 to 11. Each one has an exercise that takes 10 to 30 minutes. The first six need nothing installed.
 - **I'm not asking you to give up Word.** Your supervisor, your journal or your boss will keep getting a `.docx`. What changes is where it comes from.
 - **Each lesson ends with a submission.** When you press "Send", an automatic check tells you what's right and what's missing. Nobody grades it by hand and there's no mark. If something is missing, it tells you what to add.
-- **If you want a certificate, log in** (with Google or GitHub). Your progress is saved and each lesson unlocks when you pass the previous one. You can still do everything without logging in, but your progress stays only in your browser.
+- **If you want a certificate, log in** (with Google or GitHub). Your progress is saved and each lesson unlocks when you pass the previous one. When you finish lesson 11, you get the certificate. Without logging in you can read everything and do the exercises, and your progress stays only in your browser. From lesson 4, the checker needs your GitHub account linked to check that the repository is yours.
 - **If you get stuck, ask an AI.** It's part of the method. Every lesson has a box like this one:
 
 ::: {.callout-tip icon=false}
@@ -54,12 +56,30 @@ If you don't know how to search on your system, ask your AI assistant: *"How do 
 
 Nothing. Ten minutes and a little embarrassment.
 
+## Common questions
+
+::: ld-faq
+### I didn't find any file with “final”. Is that wrong?
+
+No. Enter 0 and carry on. Try searching for `v2`, `corrected` or `new` too: the same mess often turns up under another name.
+
+### Do I have to search the whole computer?
+
+No. The folder where you keep your work documents is enough. If they're spread around, pick the one you use most.
+:::
+
 ## Done?
 
 ::: ld-enviar
 :::
 
 Write the number down somewhere. In lesson 5 you'll see how to get an old version back without a single file called "final".
+
+::: ld-aprendiste
+- **You measured before changing anything.** The number you wrote down is your starting point, like the baseline of an experiment. Without it, you couldn't tell later whether anything changed.
+- **Every `_final_v2` is a hand-made history.** It tells you there was a change, but not what changed or why. Those are the two questions git answers from lesson 4 on.
+- **With so many “final” files, you have to work out which is the latest.** You open them or trust the date, and you do it again each time you look for it.
+:::
 
 ## Keep going
 

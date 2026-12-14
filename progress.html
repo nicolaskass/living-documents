@@ -154,9 +154,9 @@
       };
       var anterior = Number(n) - 1;
       var bloqueada = !!(yo && anterior >= 0 && !(yo.envios[anterior] && yo.envios[anterior].aprobado));
-      if (previo && previo.aprobado) msj.textContent = T.yaAprobada.replace('{f}', fecha(previo.creado));
+      if (previo && previo.aprobado) { msj.textContent = T.yaAprobada.replace('{f}', fecha(previo.creado)); revelar(); }
       else if (previo) mostrar(previo, '');
-      else if (!yo && localStorage.getItem(clave) === '1') msj.textContent = T.aprobadaLocal.replace('{n}', n);
+      else if (!yo && localStorage.getItem(clave) === '1') { msj.textContent = T.aprobadaLocal.replace('{n}', n); revelar(); }
       var btn = el('button', { type: 'button', class: 'btn btn-primary', text: previo ? T.reenviar : T.enviar });
       btn.addEventListener('click', function () {
         if (tipo === 'taller' && !valor().trim()) { msj.textContent = T.tallerVacio; return; }
@@ -167,7 +167,7 @@
         api('POST', token ? '/api/envios' : '/api/revisar', cuerpo)
           .then(function (r) {
             if (r.aprobado) {
-              localStorage.setItem(clave, '1'); marcar(n);
+              localStorage.setItem(clave, '1'); marcar(n); revelar(true);
               if (window.umami) window.umami.track('lesson-done', { lesson: n, lang: EN ? 'en' : 'es', sesion: token ? 'si' : 'no' });
             }
             mostrar(r, (token ? T.aprobadaSesion : T.aprobadaLocal).replace('{n}', n));
@@ -191,6 +191,14 @@
       caja.appendChild(msj);
       caja.appendChild(lista);
       if (!yo) caja.appendChild(el('p', { class: 'ld-chico' }, [document.createTextNode(T.invita + ' '), botonesLogin()]));
+    });
+  }
+
+  // 3a. «Lo que aprendiste»: se abre al aprobar (recién aprobada: además lo lleva a la vista)
+  function revelar(ahora) {
+    document.querySelectorAll('.ld-aprendiste').forEach(function (a) {
+      a.classList.add('ld-visible');
+      if (ahora) setTimeout(function () { a.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 600);
     });
   }
 

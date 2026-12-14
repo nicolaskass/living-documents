@@ -2,7 +2,7 @@
 title: "Qué guardo y para qué"
 ---
 
-El curso se puede hacer entero sin iniciar sesión. Si iniciás sesión con Google o con GitHub, guardo un poco de información para seguir tu avance y poder darte el certificado al final.
+Las lecciones se pueden leer, y los ejercicios hacer, sin iniciar sesión. Si iniciás sesión con Google o con GitHub, guardo la información que detallo abajo, para seguir tu avance y darte el certificado al final.
 
 ## Si iniciás sesión
 
@@ -29,7 +29,7 @@ Cuento visitas con [Umami](https://umami.is), instalado en un servidor propio. N
 
 ## Dónde queda y cuánto tiempo
 
-Todo queda en un servidor propio, alquilado a Hetzner. Lo guardo mientras el curso esté activo o hasta que pidas que lo borre.
+Todo queda en un servidor propio, alquilado a Hetzner. La única excepción son los avisos por mail de los mensajes que me escribís, que pasan por Resend, como dice más arriba. Lo guardo mientras el curso esté activo o hasta que pidas que lo borre.
 
 Hago una copia de seguridad por día y guardo cada una 30 días, en el servidor y en mi computadora. Si borrás tu cuenta o me pedís que borre tus datos, desaparecen también de las copias en 31 días como máximo.
 

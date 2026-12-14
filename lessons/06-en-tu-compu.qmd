@@ -90,11 +90,33 @@ La primera instalación. Son dos programas, una configuración y un inicio de se
 
 Si querés ir un paso más allá, la extensión **GitDoc** de VS Code puede hacer los commits sola cada vez que guardás, si la activás. Primero acostumbrate a hacerlos a mano, porque el mensaje de cada commit es lo que después te deja encontrar un cambio.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### VS Code no encuentra git.
+
+Si instalaste git con VS Code abierto, cerralo y abrilo de nuevo. Si sigue igual, escribí `git --version` en la terminal: si no responde, la instalación no terminó bien.
+
+### **Sync Changes** me da un error.
+
+Suele pasar cuando hay algo en GitHub que no tenés en la compu, por ejemplo un cambio que hiciste en la web. Si el error habla de un conflicto, copialo y consultale a tu asistente de IA qué hacer.
+
+### ¿Puedo guardar el repositorio en OneDrive o Dropbox?
+
+Mejor no. Esos programas mueven los archivos internos de git mientras git los usa, y pueden romper el repositorio. El respaldo ya lo tenés en GitHub.
+:::
+
 ## ¿La hiciste?
 
 Pegá el enlace al commit que hiciste desde VS Code. El corrector revisa que el repositorio sea tuyo y que el commit se haya hecho desde tu compu, no desde la web de GitHub. Necesitás tener GitHub vinculado, como en la lección 4.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Ya tenés un respaldo.** Tu repositorio existe dos veces, en tu compu y en GitHub. Si se rompe la compu, lo clonás de nuevo y recuperás todo lo que sincronizaste, con su historial.
+- **Viste el diff antes de hacer el commit.** En VS Code aparece al lado del archivo, y así revisás qué vas a guardar.
+- **Configuraste tu nombre y tu mail una sola vez.** Desde ahí cada commit lleva quién lo hizo, y con coautores eso sirve para saber quién cambió qué.
 :::
 
 ## Para seguir

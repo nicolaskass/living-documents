@@ -82,11 +82,33 @@ If the diff has lots of changes and you can't tell which ones are your superviso
 
 The round trip with Word takes effort. You have to ask the other person to use Track Changes, convert and separate the corrections from the formatting noise, and deal with comments by hand. With two or three co-authors in Word it gets tiring, so it's worth showing them the GitHub workflow. One of them may be willing to send corrections straight as a pull request.
 
+## Common questions
+
+::: ld-faq
+### I don't see **Propose changes**.
+
+Check that you're creating the file in the course repository (`nicolaskass/living-documents`). If GitHub asks you to fork it first, accept and create the file again.
+
+### When will my pull request be accepted?
+
+I review them by hand, so it may take a few days. You don't need to wait to pass the lesson: it's enough that it's open.
+
+### Bringing in the Word corrections changed the whole file.
+
+Pandoc rewrites the Markdown its own way. It joins the lines of each paragraph, changes the tables and replaces the header. That's why the first step is a commit: you see the full diff and undo whatever didn't come from your supervisor.
+:::
+
 ## Done?
 
 Paste the link to your pull request. The checker makes sure it's a pull request to the course repository and that you opened it. You don't have to wait for it to be accepted. You need to have linked your GitHub account, as in lesson 4.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **You proposed a change to a repository that isn't yours.** You made it in your copy (the fork) and the owner decides whether to add it. Any comments are kept next to the change.
+- **If you did the second part, someone who still uses Word could correct you anyway.** The `.docx` goes out and comes back, and your source is still the `.md`.
+- **The second part also left you a point to go back to.** You committed before bringing in the corrections: if the result goes wrong, you go back there.
 :::
 
 ## Keep going

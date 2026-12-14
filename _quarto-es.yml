@@ -34,7 +34,7 @@ website:
       - text: "Qué guardo"
         href: privacidad.qmd
       - text: "Preguntas"
-        href: https://github.com/nicolaskass/living-documents/discussions
+        href: preguntas.qmd
       - text: "Contacto"
         href: contacto.qmd
 

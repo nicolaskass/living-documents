@@ -66,7 +66,7 @@ Binary files a/march.docx and b/march.docx differ
 
 For the `.md`, git tells you which line changed and how. For the `.docx`, only that it "differs". It's the same with your `report_final_v2.docx`. You know something changed, but not what.
 
-With plain text you can also replace a word in a hundred files at once, count how many times you cite an author, or build the final `.docx` or a PDF with one command. With a `.docx` you have to open Word, one file at a time.
+With plain text you can also replace a word in a hundred files at once, count how many times you cite an author, or build the final `.docx` or a PDF with one command (the `.docx` comes in lesson 7 and the PDF in lesson 8). With a `.docx` you have to open Word, one file at a time.
 
 ### What if I ask an AI?
 
@@ -93,11 +93,33 @@ If the XML looks unreadable, paste a piece into your AI assistant and ask: *"Wha
 
 Nothing, apart from renaming a file and some time looking at tags. The only catch is that Windows hides extensions by default, so you have to turn them on once.
 
+## Common questions
+
+::: ld-faq
+### On Windows I can't change the extension to .zip.
+
+Extensions are hidden by default. Do the **Show → File name extensions** step first. Otherwise the file ends up as `report.zip.docx` and won't open.
+
+### I can't find my sentence in document.xml.
+
+It may be split between tags, like the sentence about March in the example. Search for a single unusual word from the sentence instead of the whole sentence.
+
+### Will this change my original file?
+
+No, as long as you worked on a copy. That's why the first step is to copy it.
+:::
+
 ## Done?
 
 Paste a piece of `document.xml` where a sentence from your document shows up. The checker makes sure it has a Word text tag (`<w:t`).
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **A `.docx` is a bundle of files.** You opened it as a `.zip` and found several inside. Your text was in one of them, mixed with formatting tags.
+- **A sentence can end up split into pieces.** The March sentence was split into five. That's why searching or comparing versions of a `.docx` with text tools works so badly.
+- **A `.md` works with tools that a `.docx` doesn't.** `grep` finds the text and git shows the line that changed.
 :::
 
 ## Keep going

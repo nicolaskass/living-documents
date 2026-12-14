@@ -65,7 +65,7 @@ Binary files a/marzo.docx and b/marzo.docx differ
 
 Del `.md`, git te dice qué línea cambió y cómo. Del `.docx`, solo que «es distinto». Es lo mismo que te pasa a vos con `informe_final_v2.docx`: sabés que cambió algo, pero no qué.
 
-Con texto plano también podés reemplazar una palabra en cien archivos de una vez, contar cuántas veces citás a un autor, armar el `.docx` final o un PDF con un comando. Sobre un `.docx` hay que abrir Word, archivo por archivo.
+Con texto plano también podés reemplazar una palabra en cien archivos de una vez, contar cuántas veces citás a un autor, armar el `.docx` final o un PDF con un comando (el `.docx` llega en la lección 7 y el PDF en la 8). Sobre un `.docx` hay que abrir Word, archivo por archivo.
 
 ### ¿Y si se lo pido a una IA?
 
@@ -92,11 +92,33 @@ Si el XML te resulta ilegible, pegale un pedazo a tu asistente de IA y preguntal
 
 Nada: un cambio de nombre y un rato mirando etiquetas. Lo único es que en Windows las extensiones vienen escondidas, y hay que mostrarlas una vez.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### En Windows no puedo cambiar la extensión a .zip.
+
+Las extensiones vienen escondidas. Hacé primero el paso de **Mostrar → Extensiones de nombre de archivo**. Si no, el archivo queda como `informe.zip.docx` y no se abre.
+
+### No encuentro mi frase en el document.xml.
+
+Puede estar partida entre etiquetas, como la de «marzo» en el ejemplo. Buscá una sola palabra poco común de la frase en vez de la frase entera.
+
+### ¿Esto le hace algo a mi archivo?
+
+No, si trabajaste sobre una copia. Por eso el primer paso es copiarlo.
+:::
+
 ## ¿La hiciste?
 
 Pegá un pedazo del `document.xml` donde aparezca una frase de tu documento. El corrector revisa que tenga una etiqueta de texto de Word (`<w:t`).
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Un `.docx` es un paquete de archivos.** Lo abriste como un `.zip` y adentro había varios. Tu texto estaba en uno, mezclado con etiquetas de formato.
+- **Una frase puede quedar partida en pedazos.** La de «marzo» quedó en cinco. Por eso buscar o comparar versiones de un `.docx` con herramientas de texto anda tan mal.
+- **Si un programa no puede con tu archivo, a veces la causa es el formato.** Con un `.md`, `grep` y git hacen lo que con un `.docx` no pueden.
 :::
 
 ## Para seguir

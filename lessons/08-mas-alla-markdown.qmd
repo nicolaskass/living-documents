@@ -85,11 +85,33 @@ Si querés cambiar algo del PDF (la letra, los márgenes, el interlineado), ped�
 
 Typst es nuevo y tiene pocas plantillas de revistas. LaTeX tiene plantillas para muchas revistas, pero se aprende despacio y sus mensajes de error son difíciles de leer. Por eso conviene escribir en Markdown, dejar que Quarto haga la traducción y meterse con LaTeX solo cuando una revista lo exige.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### Me da un error de YAML.
+
+Casi siempre es la sangría. `docx`, `typst` y `html` tienen que empezar en la misma columna, con espacios, porque las tabulaciones dan error.
+
+### No se genera el PDF.
+
+Mirá el error en la terminal. Si pusiste `pdf` en vez de `typst`, ese formato necesita LaTeX. Volvé a `typst` o instalalo con `quarto install tinytex`. Si el error habla de Typst, actualizá Quarto, que lo trae adentro.
+
+### ¿Tengo que aprender LaTeX?
+
+No, salvo que una revista te pida su plantilla en LaTeX. Y aun así podés escribir en Markdown y dejar que Quarto lo traduzca.
+:::
+
 ## ¿La hiciste?
 
 Pegá el enlace a tu repositorio. El corrector revisa que sea tuyo y que tenga un archivo `.pdf` y uno `.html`. Necesitás tener GitHub vinculado, como en la lección 4.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Con el mismo texto generaste tres formatos.** Cuál usar se decide al final, según quién lo lea.
+- **Usaste lenguajes que no aprendiste.** Quarto escribió el Typst y el HTML por vos. Saber que existen y para qué sirven alcanza para elegir.
+- **En YAML la sangría tiene significado.** Si `typst` queda más adentro que `docx`, Quarto lo lee como una opción de `docx` y no como otro formato.
 :::
 
 ## Para seguir

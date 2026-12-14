@@ -69,6 +69,16 @@ Al mostrar el documento, la nota aparece numerada al final de la página o del d
 
 **Fórmulas.** Si tu informe tiene fórmulas, van entre signos `$`, con la notación de LaTeX: `$\bar{x} = \frac{1}{n}\sum x_i$` se ve como $\bar{x} = \frac{1}{n}\sum x_i$. No las vas a necesitar en este curso, pero existen.
 
+**Comentarios que no salen.** Lo que escribas entre `<!--` y `-->` queda en el archivo, pero no aparece en la vista previa ni en el `.docx` o el PDF que generes:
+
+```markdown
+Contamos 73 individuos. <!-- revisar: falta el n de 2019 -->
+
+<!-- Saqué la estación 4 porque ese día falló el GPS. -->
+```
+
+Sirven para explicar una decisión o un análisis al lado del texto, para dejarte pendientes («revisar», «no recuerdo la cita») y para notas a quien escribe con vos. Los comentarios de Word viajan adentro del `.docx` y le llegan a tu director si no te acordás de borrarlos. Estos quedan en la fuente y en el historial de git. En una página web tampoco se ven, pero quedan en el código de la página, así que si la vas a publicar no escribas ahí nada privado. Y si tu repositorio es público, cualquiera que lo abra también los lee.
+
 ### Tu .docx, pasado a Markdown
 
 En el editor de abajo tenés un botón para traer un `.docx` tuyo. Un programa que se llama **pandoc** lo convierte a Markdown ahí mismo, en tu navegador, y el `.docx` no sale de tu computadora. Vas a ver tu documento original, el Markdown que salió y cómo queda.
@@ -90,6 +100,7 @@ Vas a pasar a Markdown una página de un informe, un trabajo práctico o cualqui
    - **A mano:** borrá el texto de ejemplo y escribí o pegá una página de tu documento.
 2. Revisá que tenga **un título**, **una tabla**, **un enlace** y **una nota al pie**. Si tu página no tiene alguna, agregala. Una tabla de tres filas alcanza, y el enlace puede ser a la fuente de un dato.
 3. Mirá la vista previa y corregí lo que no quedó bien.
+4. Dejate un comentario con `<!--` y `-->`, por ejemplo un pendiente, y fijate que no aparece en la vista previa.
 
 ::: {.ld-taller docx="si"}
 ```
@@ -117,11 +128,33 @@ Si la tabla no te sale, pegale los datos a tu asistente de IA y pedile: *«Armá
 
 Las tablas. Una tabla simple se escribe rápido, pero una con celdas combinadas o con párrafos largos adentro es incómoda en Markdown, y a veces no hay forma prolija de hacerla. En la lección 8 vas a ver otros formatos, como LaTeX o Typst, que las resuelven mejor.
 
+## Preguntas frecuentes
+
+::: ld-faq
+### Traje mi .docx y aparecieron cosas raras entre llaves.
+
+Son datos que pandoc conservó de Word, como el tamaño de una imagen (`{width="2.5in"}`). Los podés borrar.
+
+### Mi tabla no se ve como tabla.
+
+Revisá que tenga la fila de guiones debajo de los títulos (`|---|---|`) y una línea en blanco antes. Todas las filas tienen que tener la misma cantidad de `|`.
+
+### La nota al pie no aparece.
+
+La marca en el texto y la nota tienen que tener el mismo nombre: `[^1]` en el texto y `[^1]:` al principio de la nota.
+:::
+
 ## ¿La hiciste?
 
 Cuando apretás «Enviar», el corrector revisa que tu texto tenga un título, una tabla, un enlace y una nota al pie.
 
 ::: ld-enviar
+:::
+
+::: ld-aprendiste
+- **Si trajiste un `.docx`, viste qué títulos eran títulos de verdad.** Los hechos con negrita y letra grande salieron como párrafos comunes, con la negrita y sin el tamaño.
+- **Las notas al pie se numeran solas.** Unís la marca `[^1]` con su nota por el nombre y el programa pone los números. Si agregás una en el medio, las demás se renumeran.
+- **Una página de informe con tabla, enlace y nota al pie cabe en un archivo de texto plano.** Es el archivo que vas a guardar con historial en la próxima lección.
 :::
 
 ## Para seguir

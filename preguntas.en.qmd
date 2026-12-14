@@ -1,0 +1,58 @@
+---
+title: "Common questions"
+toc: false
+---
+
+Each lesson also has its own questions, near the end. If yours isn't here, ask in the [course Discussions](https://github.com/nicolaskass/living-documents/discussions) or write to me through the [Contact](contacto.qmd) page. Questions that come up often end up on this page.
+
+::: ld-faq
+
+### Does it cost anything?
+
+No. The course, the certificate and every program it uses are free. From lesson 4 on you need a GitHub account, which is free too.
+
+### Do I need to know how to code?
+
+No. The course is for people who write reports, theses or lessons and don't come from computing. Lesson 10 has a few lines of R code, but copying them and understanding which number comes out of each is enough.
+
+### Do I have to install anything?
+
+The first six lessons (0 to 5) are done in the browser, with nothing to install. From lesson 6 you install git and VS Code, Quarto in lesson 7 and R in lesson 10. All of them are free.
+
+### How long does it take?
+
+About four hours in total. Each lesson has a 10 to 30 minute exercise, and the ones that involve installing something may take longer the first time. There are no deadlines: you go at your own pace.
+
+### Everyone at work uses Word. Is this still useful?
+
+Yes, and it's designed for that. You write in plain text and generate the `.docx` when someone asks for it, so nobody else has to change anything. Lesson 9 shows how to bring corrections someone made in Word back into your text.
+
+### Does it work on Windows, Mac or Linux?
+
+On all three. When a step depends on the system, the lesson explains it for each one.
+
+### Do I have to log in?
+
+Not to read and do the exercises. Without logging in, the checker passes lessons 0 to 3 and your progress stays in your browser. From lesson 4 you work on GitHub, and to check that the repository is yours the checker needs your GitHub account linked. When you're logged in, your progress is also saved and counts towards the certificate. What I store and why is on the [What I store](privacidad.qmd) page.
+
+### How do I get the certificate?
+
+Log in with Google or GitHub and pass the lessons in order, from 0 to 11. When you finish lesson 11 you get the certificate with the name shown in [My profile](perfil.qmd).
+
+### Can I use AI for the lessons?
+
+Yes, it's part of the method. Each lesson has a “Need help?” box with a question to ask your assistant. After the answer, do the step yourself and compare it with the lesson.
+
+### What do I do if I get stuck?
+
+First, ask an AI. If that's not enough, look at the lesson's common questions and the ones on this page. If you're still stuck, ask in the [Discussions](https://github.com/nicolaskass/living-documents/discussions), where the answer also helps whoever comes next. For anything you'd rather not make public, write to me through the [Contact](contacto.qmd) page.
+
+### Can I use the material in my classes?
+
+Yes. The lessons are licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you can use and adapt them if you credit the source and share your version under the same licence, but you can't sell them. The code and example files are MIT-licensed: copy them without asking.
+
+### Who made the course?
+
+I did. I'm Nicolás Kass, a biologist who has taught at the Universidad Nacional de La Plata (Argentina) since 2010, and I write my papers, my thesis and my lessons in plain text.
+
+:::
