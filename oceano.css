@@ -11,7 +11,7 @@
 }
 :root body {
   --a1: #2563eb; --a2: #06b6d4; --a3: #84cc16;
-  --z1: #2563eb; --z2: #0891b2; --z3: #65a30d;
+  --z1: #2563eb; --z2: #0e7490; --z3: #4d7c0f;
   --ia: #c026d3;
 }
 body {
@@ -77,7 +77,7 @@ a { color: var(--a1); text-decoration-thickness: 1.5px; text-underline-offset: 3
 .m-qmd-barra i:nth-child(3) { background: #28c840; margin-right: .5rem; }
 .m-qmd pre { margin: 0; padding: 1rem 1.1rem 1.3rem; background: transparent !important; border: 0 !important; color: inherit; font-size: .84rem; line-height: 1.65; }
 .m-qmd .k { color: #c4b5fd; } .m-qmd .s { color: #fbcfe8; } .m-qmd .r { color: #fcd34d; background: rgba(252,211,77,.1); border-radius: 4px; padding: 0 .2rem; }
-.m-qmd .h { color: #ffffff; font-weight: 700; } .m-qmd .c { color: #7c789a; }
+.m-qmd .h { color: #ffffff; font-weight: 700; } .m-qmd .c { color: #9aa5bd; }
 .m-cursor { display: inline-block; width: .5rem; height: 1rem; background: var(--a2); vertical-align: -.15rem; animation: m-parpadea 1s steps(1) infinite; }
 @keyframes m-parpadea { 50% { opacity: 0; } }
 .m-salida { position: absolute; right: 0; display: flex; align-items: center; gap: .75rem; background: var(--tarjeta); border: 1px solid var(--borde);
@@ -229,8 +229,8 @@ code, pre, .m-qmd pre { font-family: "JetBrains Mono", ui-monospace, monospace; 
 /* Océano v2: va después de moderno.css, con :root body. Menos «plantilla»: plano, contornos de tinta,
    sombras duras, papel milimetrado, rótulos en monoespaciada y el mapa como líneas de subte. */
 :root body {
-  --a1: #1d4ed8; --a2: #0891b2; --a3: #a3e635;
-  --z1: #1d4ed8; --z2: #0891b2; --z3: #65a30d;
+  --a1: #1d4ed8; --a2: #0e7490; --a3: #a3e635;
+  --z1: #1d4ed8; --z2: #0e7490; --z3: #4d7c0f;
   --ia: #c026d3;
   --tinta-dura: #0b1b33;
   --fondo: #f6f9fb; --tarjeta: #ffffff; --borde: #0b1b33; --tinta: #1f2d44; --fuerte: #0b1b33; --suave: #51607a;
@@ -480,3 +480,11 @@ body:has(.m-hero) main h2.anchored::before { content: "§ " counter(seccion, dec
 /* celular: si el nombre de una zona ocupa más renglones, las líneas igual quedan a la misma altura */
 :root body .m-leccion-cab .ld-zona { justify-content: flex-end; }
 @media (max-width: 600px) { :root body .m-leccion-cab .ld-zona-nombre { font-size: .62rem !important; line-height: 1.2; } }
+
+/* ===== contraste (auditoría 2026-12-14) =====
+   Cian y verde pasan a sus tonos 700 (texto blanco encima: 5,4:1 y 5:1). El lima solo va sobre tinta
+   o con texto en tinta encima; como marca sobre papel no se ve (1,5:1), así que ahí lo acompaña la tinta. */
+:root body #TOC .nav-link.active { border-left-color: var(--a1) !important; }
+.m-parte.activa { outline: 2px dashed var(--tinta-dura); background: rgba(163,230,53,.22); }
+.m-leyenda li.activa strong { box-shadow: none; background: var(--a3); padding: 0 .2em; margin-left: -.2em; }
+.m-dato { color: var(--a2); }
