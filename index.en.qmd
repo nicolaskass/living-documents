@@ -1,7 +1,7 @@
 ---
 title: "Living documents"
 subtitle: "A free course on writing your research documents in plain text, with git and Quarto"
-translated-from: 17c68f1
+translated-from: 98a51f8
 toc: false
 resaltado: "Living"
 ---
