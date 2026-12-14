@@ -1,0 +1,13 @@
+---
+title: "Contact"
+toc: false
+---
+
+Write to me about anything: something that wasn't clear, a mistake in a lesson, an idea or a request about your personal data. Only I read it.
+
+If you want a reply, leave your email. If you don't, the message arrives anonymously.
+
+For questions that might help other people, the [course Discussions](https://github.com/nicolaskass/living-documents/discussions) are a better place, because they stay visible and anyone can answer.
+
+::: ld-contacto
+:::

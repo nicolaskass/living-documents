@@ -19,6 +19,10 @@ Your profile is private: only you can see it, and I can see it from the course p
 
 Your progress stays in your browser only. Nothing that identifies you reaches me.
 
+## If you write to me
+
+At the end of each lesson you can tell me whether it was useful, and on the [Contact](contacto.qmd) page you can write to me about anything. I keep what you write, the lesson, the language, the date and your email if you leave one. It isn't linked to your account, even if you're logged in. I get an email notice with the message, sent through [Resend](https://resend.com), an email delivery service. On the server, the message is deleted automatically after a year.
+
 ## Visits
 
 I count visits with [Umami](https://umami.is), running on my own server. It uses no cookies and stores no personal data. It only records how many people visit, which page, from which country and which site they came from (LinkedIn, for example).
@@ -33,6 +37,6 @@ I make a backup every day and keep each one for 30 days, on the server and on my
 
 You have the right to see, correct and delete your data (Argentine Personal Data Protection Law 25,326). To correct or delete your data, log in and go to [My profile](perfil.qmd).
 
-For anything else, write to me in the [course Discussions](https://github.com/nicolaskass/living-documents/discussions). If I don't answer, you can complain to Argentina's Agency for Access to Public Information, the authority that enforces the law.
+To see your data, delete a message you sent me or ask anything else, write to me through the [Contact](contacto.qmd) page and leave your email so I can reply. If I don't answer, you can complain to Argentina's Agency for Access to Public Information, the authority that enforces the law.
 
 Controller: Nicolás Kass.

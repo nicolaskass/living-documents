@@ -295,6 +295,7 @@ return {
     Pandoc = function(doc)
       if meta.leccion then
         doc.blocks:insert(1, curva(tonumber(txt(meta.leccion))))
+        doc.blocks:insert(pandoc.RawBlock('html', '<div class="ld-opinion" data-lesson="' .. tonumber(txt(meta.leccion)) .. '"></div>'))
       end
       return doc
     end,

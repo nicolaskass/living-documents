@@ -1,0 +1,13 @@
+---
+title: "Contacto"
+toc: false
+---
+
+Escribime lo que quieras: algo que no se entendió, un error en una lección, una idea, o un pedido sobre tus datos personales. Solo lo leo yo.
+
+Si querés que te responda, dejá tu mail. Si no, el mensaje llega anónimo.
+
+Para preguntas que le pueden servir a otras personas, mejor usá las [Discussions del curso](https://github.com/nicolaskass/living-documents/discussions), porque ahí quedan a la vista y cualquiera puede responder.
+
+::: ld-contacto
+:::

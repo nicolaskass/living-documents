@@ -29,6 +29,10 @@
       guardar: 'Save', guardando: 'Saving…', guardado: 'Saved.', errNombre: 'Enter your name (up to 120 characters).', errBio: 'The text about you can be up to 280 characters.',
       cuentas: 'You log in with', borrarTit: 'Delete your account', borrarTxt: "This deletes your profile, your submissions and your progress. It can't be undone.",
       borrar: 'Delete my account', confirmar: "Delete your account, your submissions and your progress? It can't be undone.", listo: 'Done: your data has been deleted.' },
+    op: { pregunta: 'Was this lesson useful?', si: 'Yes', no: 'No', siTxt: 'Anything you want to tell me? (optional)', noTxt: 'What was missing, or what would you change? (optional)',
+      mensaje: 'Your message', email: 'Your email, if you want a reply (optional)', enviar: 'Send', enviando: 'Sending…',
+      gracias: 'Thanks! I got it.', anonimo: "It isn't linked to your account. If you leave no email, it's anonymous.", vacio: 'Write your message first.',
+      errEmail: "That email doesn't look right.", errLargo: 'Up to 2000 characters.', demasiadas: 'Too many messages in a row. Try again in a few minutes.' },
     privacidad: 'What I store', avisos: { cancelado: 'Login cancelled.', error: 'Login failed. Try again.', vinculada: 'GitHub linked to your account.', 'ya-vinculada': 'That GitHub account was already linked to another person.' }
   } : {
     copiar: 'Copiar', copiado: 'Copiado',
@@ -54,6 +58,10 @@
       guardar: 'Guardar', guardando: 'Guardando…', guardado: 'Guardado.', errNombre: 'Escribí tu nombre (hasta 120 caracteres).', errBio: 'El texto sobre vos puede tener hasta 280 caracteres.',
       cuentas: 'Entrás con', borrarTit: 'Borrar tu cuenta', borrarTxt: 'Se borran tu perfil, tus envíos y tu avance. No se puede deshacer.',
       borrar: 'Borrar mi cuenta', confirmar: '¿Borrar tu cuenta, tus envíos y tu avance? No se puede deshacer.', listo: 'Listo: tus datos se borraron.' },
+    op: { pregunta: '¿Te sirvió esta lección?', si: 'Sí', no: 'No', siTxt: '¿Algo que quieras contarme? (opcional)', noTxt: '¿Qué te faltó o qué cambiarías? (opcional)',
+      mensaje: 'Tu mensaje', email: 'Tu mail, si querés que te responda (opcional)', enviar: 'Enviar', enviando: 'Enviando…',
+      gracias: '¡Gracias! Me llegó.', anonimo: 'No queda atado a tu cuenta. Si no dejás mail, es anónimo.', vacio: 'Primero escribí tu mensaje.',
+      errEmail: 'Ese mail no parece válido.', errLargo: 'Hasta 2000 caracteres.', demasiadas: 'Mandaste varios seguidos. Probá de nuevo en unos minutos.' },
     privacidad: 'Qué guardo', avisos: { cancelado: 'Cancelaste el inicio de sesión.', error: 'No se pudo iniciar sesión. Probá de nuevo.', vinculada: 'GitHub quedó vinculado a tu cuenta.', 'ya-vinculada': 'Esa cuenta de GitHub ya estaba vinculada a otra persona.' }
   };
   var raiz = (function () {
@@ -311,8 +319,61 @@
     caja.appendChild(el('button', { type: 'button', class: 'btn btn-outline-danger ld-borrar', 'data-confirmar': P.confirmar, 'data-listo': P.listo, text: P.borrar }));
   }
 
+  // 6. Opiniones: al final de cada lección (.ld-opinion) y en la página de contacto (.ld-contacto).
+  //    No mandan el token: quedan sueltas, sin atarse a la cuenta.
+  function opiniones() {
+    var O = T.op, n = 0;
+    var armar = function (caja, tipo) {
+      n++;
+      var util = null, form = el('form', { class: 'ld-op-form', novalidate: '' });
+      var txt = el('textarea', { class: 'form-control', rows: tipo === 'contacto' ? '6' : '3', maxlength: '2000', id: 'ld-op-t' + n });
+      var mail = el('input', { type: 'email', class: 'form-control', maxlength: '254', autocomplete: 'email', id: 'ld-op-m' + n });
+      var trampa = el('input', { type: 'text', name: 'web', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true', class: 'ld-trampa' });
+      var etTxt = el('label', { for: 'ld-op-t' + n, text: tipo === 'contacto' ? O.mensaje : O.siTxt });
+      var msj = el('p', { class: 'ld-op-msj', role: 'status' });
+      var btn = el('button', { type: 'submit', class: 'btn btn-primary', text: O.enviar });
+      form.append(el('div', { class: 'ld-campo' }, [etTxt, txt]), el('div', { class: 'ld-campo' }, [el('label', { for: 'ld-op-m' + n, text: O.email }), mail]), trampa,
+        el('div', { class: 'ld-acciones' }, [btn, el('span', { class: 'ld-chico' }, [document.createTextNode(O.anonimo + ' '), el('a', { href: raiz + 'privacidad.html', text: T.privacidad })])]), msj);
+      if (tipo === 'leccion') {
+        form.hidden = true;
+        var votos = el('div', { class: 'ld-votos', role: 'group', 'aria-label': O.pregunta });
+        [[true, '👍 ' + O.si], [false, '👎 ' + O.no]].forEach(function (v) {
+          votos.appendChild(el('button', { type: 'button', class: 'btn btn-outline-secondary', 'aria-pressed': 'false', text: v[1], onclick: function (e) {
+            util = v[0];
+            votos.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === e.currentTarget)); });
+            etTxt.textContent = util ? O.siTxt : O.noTxt;
+            form.hidden = false; txt.focus();
+          } }));
+        });
+        caja.append(el('p', { class: 'ld-op-pregunta', text: O.pregunta }), votos);
+      }
+      caja.appendChild(form);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var t = txt.value.trim(), m = mail.value.trim();
+        if (tipo === 'contacto' && t.length < 3) { msj.textContent = O.vacio; txt.focus(); return; }
+        if (Array.from(t).length > 2000) { msj.textContent = O.errLargo; return; }
+        if (m && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { msj.textContent = O.errEmail; mail.focus(); return; }
+        btn.disabled = true; msj.textContent = O.enviando;
+        fetch(API + '/api/opinion', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tipo: tipo, leccion: tipo === 'leccion' ? Number(caja.dataset.lesson) : undefined, util: util, texto: t, email: m, web: trampa.value, lang: EN ? 'en' : 'es', pagina: location.href.split('#')[0] })
+        }).then(function (r) {
+          if (r.status === 429) throw new Error('429');
+          if (!r.ok) throw new Error(String(r.status));
+          caja.replaceChildren(el('p', { class: 'ld-op-gracias', role: 'status', text: O.gracias }));
+        }).catch(function (err) {
+          msj.textContent = err.message === '429' ? O.demasiadas : T.error;
+          btn.disabled = false;
+        });
+      });
+    };
+    document.querySelectorAll('.ld-opinion').forEach(function (c) { armar(c, 'leccion'); });
+    document.querySelectorAll('.ld-contacto').forEach(function (c) { armar(c, 'contacto'); });
+  }
+
   function arrancar(yo) {
-    barra(yo); bloques(yo); recorrido(yo); perfil(yo); borrado(); prompts();
+    barra(yo); bloques(yo); recorrido(yo); perfil(yo); borrado(); prompts(); opiniones();
     if (aviso && T.avisos[aviso]) {
       var a = el('div', { class: 'alert alert-info ld-aviso', role: 'status', text: T.avisos[aviso] });
       var main = document.querySelector('main') || document.body;

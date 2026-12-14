@@ -19,6 +19,10 @@ Tu perfil es privado: lo ves vos y, desde el panel del curso, yo. No se muestra 
 
 Tu avance queda guardado solo en tu navegador. No me llega nada que te identifique.
 
+## Si me escribís
+
+Al final de cada lección podés contarme si te sirvió, y en [Contacto](contacto.qmd) podés escribirme lo que quieras. De eso guardo lo que escribas, la lección, el idioma, la fecha y tu mail si lo dejás. No queda atado a tu cuenta, aunque hayas iniciado sesión. Me llega un aviso por mail con el mensaje, que manda [Resend](https://resend.com), un servicio de envío de mails. Del servidor, el mensaje se borra solo al año.
+
 ## Visitas
 
 Cuento visitas con [Umami](https://umami.is), instalado en un servidor propio. No usa cookies ni guarda datos personales. Solo cuenta cuántas personas entran, a qué página, desde qué país y desde qué sitio llegaron (por ejemplo, LinkedIn).
@@ -33,6 +37,6 @@ Hago una copia de seguridad por día y guardo cada una 30 días, en el servidor 
 
 Tenés derecho a ver, corregir y borrar tus datos (Ley 25.326 de Protección de los Datos Personales). Para corregirlos o borrarlos, iniciá sesión y entrá a [Mi perfil](perfil.qmd).
 
-Para cualquier otra consulta, escribime en las [Discussions del curso](https://github.com/nicolaskass/living-documents/discussions). Si no te respondo, podés reclamar ante la Agencia de Acceso a la Información Pública, que es la autoridad de control de la ley.
+Para ver tus datos, borrar un mensaje que me mandaste o hacer cualquier otra consulta, escribime desde [Contacto](contacto.qmd) y dejá tu mail para que te responda. Si no te respondo, podés reclamar ante la Agencia de Acceso a la Información Pública, que es la autoridad de control de la ley.
 
 Responsable: Nicolás Kass.

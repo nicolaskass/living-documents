@@ -35,6 +35,8 @@ website:
         href: privacidad.qmd
       - text: "Preguntas"
         href: https://github.com/nicolaskass/living-documents/discussions
+      - text: "Contacto"
+        href: contacto.qmd
 
 lecciones:
   - { num: 0, zona: 1, archivo: "00-donde-estas", titulo: "Dónde estás" }

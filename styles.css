@@ -73,3 +73,15 @@
 .ld-campo { margin-bottom: 1rem; }
 .ld-contador { display: block; text-align: right; margin: -.6rem 0 1rem; }
 .ld-perfil-form input[readonly] { background: #eef2f7; }
+
+/* Opiniones al final de cada lección y página de contacto */
+.ld-opinion { margin-top: 3rem; padding-top: 1.25rem; border-top: 2px solid var(--tinta-dura, #1e293b); }
+.ld-op-pregunta { font-weight: 700; margin-bottom: .5rem; }
+.ld-votos { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.ld-votos .btn[aria-pressed="true"] { background: var(--tinta-dura, #1e293b); color: #fff; border-color: var(--tinta-dura, #1e293b); }
+.ld-op-form .form-control { border: 2px solid var(--tinta-dura, #1e293b); }
+.ld-op-form label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.ld-op-msj:empty { display: none; }
+.ld-op-gracias { font-weight: 700; }
+.ld-trampa { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ld-op-msj { margin-top: .75rem; font-weight: 600; }
