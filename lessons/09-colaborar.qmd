@@ -52,7 +52,7 @@ Las dos líneas de arriba quedaron en una sola: eso lo hizo pandoc, no tu direct
 3. Llamá al archivo con tu usuario de GitHub, terminado en `.txt` (por ejemplo `tu-usuario.txt`), y escribí adentro tu nombre como querés que aparezca. Justo antes del casillero del nombre tiene que figurar `egresados /`; si no está, escribí `egresados/` al principio del nombre.
 4. Apretá **Commit changes…** y después **Propose changes**.
 5. En la página siguiente, apretá **Create pull request**, escribí un mensaje corto si querés, y otra vez **Create pull request**.
-6. Copiá la dirección de la página del pull request. Cuando lo acepte, vas a ver tu archivo en la carpeta `egresados`.
+6. Copiá la dirección de la página del pull request. Cuando se acepte, vas a ver tu archivo en la carpeta `egresados`.
 
 **Segunda parte: una corrección desde Word (optativa).** Hacela con alguien de verdad, o haciendo vos de director.
 
@@ -90,7 +90,7 @@ Fijate que estés creando el archivo en el repositorio del curso (`nicolaskass/l
 
 ### ¿Cuándo se acepta mi pull request?
 
-Los reviso a mano, así que puede tardar unos días. Para aprobar la lección no hace falta esperar: alcanza con que esté abierto.
+Si solo agregaste tu archivo en `egresados/`, con tu usuario como nombre y tu nombre adentro, se acepta automáticamente en un par de minutos. Si algo no cumple, te queda un comentario en el pull request que dice qué arreglar, y lo corregís ahí mismo y se vuelve a revisar. Si cambiaste otra cosa, lo reviso yo y puede tardar unos días. Para aprobar la lección alcanza con que el pull request esté abierto.
 
 ### Al traer las correcciones de Word cambió todo el archivo.
 

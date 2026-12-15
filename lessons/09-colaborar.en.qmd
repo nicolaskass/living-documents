@@ -91,7 +91,7 @@ Check that you're creating the file in the course repository (`nicolaskass/livin
 
 ### When will my pull request be accepted?
 
-I review them by hand, so it may take a few days. You don't need to wait to pass the lesson: it's enough that it's open.
+If you only added your file in `egresados/`, named after your username with your name inside, it's accepted automatically within a couple of minutes. If something is wrong, a comment on the pull request says what to fix. Fix it there and it's checked again. If you changed anything else, I review it myself, which may take a few days. To pass the lesson, it's enough for the pull request to be open.
 
 ### Bringing in the Word corrections changed the whole file.
 

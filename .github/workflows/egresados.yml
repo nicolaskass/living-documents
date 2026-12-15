@@ -1,0 +1,33 @@
+name: Egresados
+
+# pull_request_target corre con el código de main, nunca con el del pull request.
+# El script solo lee el diff por la API: no hace checkout del pull request.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: egresados-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  revisar:
+    if: github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/egresados.mjs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
